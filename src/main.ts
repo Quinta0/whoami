@@ -188,13 +188,14 @@ let inner = [{ x: 0, y: 0, a: 0 }]
   inner = ring
 })
 
-// wrapped: one slide, re-dressed by five seeds as the scroll runs: a field, a width on the Archivo axis, an alignment and a number style
+// wrapped: one slide, re-dressed by five seeds as the scroll runs: a Wada paint, roman or italic, an alignment and a number style
 const slide = $$('.slide')[0], seedSay = $$('#seed-say')[0]
-const looks = [['4f1a', 'ink', 62, 'start', 'solid'], ['b83c', 'ochre', 125, 'center', 'outline'], ['e051', 'paper', 88, 'end', 'echo'], ['97d2', 'indigo', 110, 'start', 'outline'], ['2c6e', 'moss', 74, 'center', 'solid']] as const
+const looks = [['4f1a', 'infrared', 'normal', 'start', 'solid'], ['b83c', 'tigereye', 'italic', 'center', 'outline'], ['e051', 'paper', 'normal', 'end', 'echo'], ['97d2', 'structural', 'italic', 'start', 'outline'], ['2c6e', 'nori', 'normal', 'center', 'solid']] as const
+const names: Record<string, string> = { infrared: 'infrared', tigereye: 'tiger eye', paper: 'washi', structural: 'structural', nori: 'nori' }
 function seed(p: number) {
-  const [id, field, w, al, fx] = looks[Math.min(looks.length - 1, Math.floor(seg(p, .05, .95) * looks.length))]
-  slide.className = `slide f-${field}`; slide.dataset.fx = fx; slide.style.cssText = `--w:${w};--al:${al}`
-  seedSay.textContent = `Seed ${id}: ${field}, width ${w}, ${fx} figures.`
+  const [id, field, fs, al, fx] = looks[Math.min(looks.length - 1, Math.floor(seg(p, .05, .95) * looks.length))]
+  slide.className = `slide f-${field}`; slide.dataset.fx = fx; slide.style.cssText = `--fs:${fs};--al:${al}`
+  seedSay.textContent = `Seed ${id}: ${names[field]}, ${fs === 'italic' ? 'italic' : 'roman'}, ${fx} figures.`
 }
 
 // nargothrond: a dot rides each route on the plan. The request reaches Immich; the bulb meets the VLAN boundary and turns back
@@ -228,7 +229,7 @@ if (motion) {
     d.innerHTML = `<span>${Array.from({ length: n + 1 }, (_, k) => `<b>${n - k}</b>`).join('')}</span>`
   })
 
-  const fields = $$('main > section').map(el => ({ el, field: [...el.classList].find(c => c.startsWith('f-'))! }))
+  const fields = $$('main > section').map(el => ({ el, field: [...el.classList].filter(c => /^(f-|p-|night$)/.test(c)).join(' ') }))
   const nav = $$('.nav')[0]
   const scenes = $$('.hero, .track, .contact').map(box => ({ box, host: box.closest<HTMLElement>('section')!, p: -1, e: '', enter: box.classList.contains('contact'),
     counts: $$('[data-count]', box).map(el => ({ el, v: pair(el.dataset.count!), r: pair(el.dataset.range!) })),
@@ -252,7 +253,7 @@ if (motion) {
       on[s.host.id]?.(p)
     }
     const under = fields.find(f => { const r = f.el.getBoundingClientRect(); return r.top <= 36 && r.bottom > 36 })
-    if (under && !nav.classList.contains(under.field)) nav.className = `nav ${under.field}`
+    if (under && nav.className !== `nav ${under.field}`) nav.className = `nav ${under.field}` // the nav takes the scene's field and paint
     root.style.setProperty('--scroll', (scrollY / Math.max(1, root.scrollHeight - vh)).toFixed(4))
     if (moving) kick()
   }

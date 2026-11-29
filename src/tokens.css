@@ -1,38 +1,52 @@
+/* Kanso v1.0: warm paper, black ink and one colour of light. Every hex is a Wada colour or a labelled mix of them.
+   Paint is Structural (No. 126, dark No. 139), shown only as light: the active line, the focus ring, the drawn figures. */
 :root {
-  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
-  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-  --text-section: clamp(2.25rem, 4.6vw, 4.5rem);
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px; --space-2xl: 48px; --space-3xl: 96px; --space-4xl: 128px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.25rem; --text-2xl: 2rem; --text-3xl: 2.5rem;
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.25rem);
+  --text-section: clamp(2.5rem, 4.6vw, 4.5rem);
   /* the poster sizes follow the screen, and stop growing at 1440 */
   --text-poster: clamp(1.5rem, 7.6vw, 7.25rem);
   --text-mega: clamp(4.5rem, min(26vw, 42svh), 23rem);
   --text-mega-s: clamp(3.5rem, min(13vw, 17svh), 12rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
-  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
-  --nav-height: 72px;
+  /* launch enters, glide moves, brake exits; no springs */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1); --ease-in: cubic-bezier(0.4, 0, 1, 1); --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-micro: 140ms; --dur-short: 220ms; --dur-long: 360ms;
+  --color-error: #AB2439; --color-success: #437742;
+  --container: 1440px; --gutter: 96px; --gap-columns: 24px; --section-gap-s: 96px; --section-gap: 128px; --section-gap-l: 160px;
+  --nav-height: 64px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
 
-  /* full palette, earth pigments: washi paper and sumi ink, and four pigment fields */
-  --color-paper: oklch(94% 0.018 85); --color-paper-2: oklch(89.5% 0.024 82); --color-paper-3: oklch(84% 0.03 80);
-  --color-ink: oklch(21% 0.012 60); --color-ink-2: oklch(33% 0.015 60); --color-muted: oklch(47% 0.018 65);
-  --color-rule: oklch(21% 0.012 60 / 0.24);
-  --color-accent: oklch(35% 0.075 256); --color-accent-ink: oklch(94% 0.018 85); --color-focus: oklch(38% 0.18 256); /* indigo, the dye */
-  --color-ochre: oklch(78% 0.115 82);  /* ochre */
-  --color-kaki: oklch(63% 0.13 42);    /* persimmon */
-  --color-moss: oklch(44% 0.055 128);  /* moss */
-  --color-cal-0: color-mix(in oklab, var(--color-ochre) 9%, var(--color-ink)); --color-cal-1: color-mix(in oklab, var(--color-ochre) 34%, var(--color-ink)); --color-cal-2: color-mix(in oklab, var(--color-ochre) 56%, var(--color-ink)); --color-cal-3: color-mix(in oklab, var(--color-ochre) 78%, var(--color-ink)); --color-cal-4: var(--color-ochre);
+  /* body, light (washi) and dark (sumi) */
+  --color-paper: #FDFBF2;   /* canvas: White + 22% Sulpher Yellow */
+  --color-ink: #111314;     /* Black, No. 52 */
+  --color-muted: #34454C;   /* Slate Color */
 
-  --font-display: "Archivo", "Arial Narrow", ui-sans-serif, system-ui, sans-serif; --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; --font-outlier: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; /* one role: characters as material, the drawing and the packet */
-  --radius-card: 0px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
-  --tracking-display: -0.03em;
+  --font-display: "Instrument Serif", "Libre Caslon Display", Georgia, serif;
+  --font-body: "Jost", "Futura PT", "Avenir Next", system-ui, sans-serif;
+  --font-outlier: "Geist Mono", "SF Mono", ui-monospace, monospace; /* one role: characters as material, the drawing and the packet */
+  --radius-card: 12px; --radius-input: 6px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.02em;
 }
 
-/* the fields: each section sets its ground, its ink and a focus ring that shows on it */
-.f-paper { --bg: var(--color-paper); --fg: var(--color-ink); --color-focus: var(--color-accent); }
-.f-indigo { --bg: var(--color-accent); --fg: var(--color-accent-ink); --color-focus: var(--color-ochre); }
-.f-ochre { --bg: var(--color-ochre); --fg: var(--color-ink); --color-focus: var(--color-ink); }
-.f-kaki { --bg: var(--color-kaki); --fg: var(--color-ink); --color-focus: var(--color-ink); }
-.f-moss { --bg: var(--color-moss); --fg: var(--color-paper); --color-focus: var(--color-ochre); }
-.f-ink { --bg: var(--color-ink); --fg: var(--color-paper); --color-focus: var(--color-ochre); }
+/* the two fields: each section sets its ground, its ink, its quiet surfaces and the paint it lights things with */
+.f-paper { --bg: #FDFBF2; --fg: #111314; --muted: #34454C; --surface: #FFFFFF; --sunken: #FAF6E4; --line: #E1DFD7; --line-strong: #848E8E; --steel: #B6BFC1; --paint: #1C4286; --paint-soft: #F0F0EC; --color-focus: #1C4286; }
+.f-ink { --bg: #111314; --fg: #FCFAF0; --muted: #B6BFC1; --surface: #171C1E; --sunken: #1D2428; --line: #2A2D2E; --line-strong: #64696A; --steel: #64696A; --paint: #97ACC8; --paint-soft: #051230; --color-focus: #97ACC8; }
+/* the wrapped slide alone wears a whole paint: it pictures another program's generated output */
+.f-structural { --bg: #1C4286; --fg: #FFFFFF; }
+.f-tigereye { --bg: #BB7125; --fg: #111314; }
+.f-nori { --bg: #004F46; --fg: #EBD3A2; }
+.f-infrared { --bg: #A62C37; --fg: #FFFFFF; }
+
+/* paints: one per scene, assigned by what the work is about. Structural is the default; values are paint-text, which reads as text and as line */
+.f-paper.p-tigereye { --paint: #AE5224; --paint-soft: #F8F0E2; --color-focus: #AE5224; } /* No. 33: performance, the numbers that fell */
+.f-ink.p-tigereye { --paint: #EEB480; --paint-soft: #242E33; --color-focus: #EEB480; }
+.f-paper.p-nori { --paint: #004F46; --paint-soft: #EBEFE6; --color-focus: #004F46; }         /* No. 94: music, the calm pieces */
+.f-ink.p-nori { --paint: #EBD3A2; --paint-soft: #112F2C; --color-focus: #EBD3A2; }
+.f-paper.p-infrared { --paint: #A62C37; --paint-soft: #F7EDE5; --color-focus: #A62C37; }     /* No. 221: power tools, never on numbers */
+.f-ink.p-infrared { --paint: #F58E84; --paint-soft: #242E33; --color-focus: #F58E84; }
+/* the one brand moment per flow: the contact scene sits on Structural's night canvas */
+.night { --bg: #051230; --surface: #0B1B3D; --line: #1E2B48; }
+/* data colours, Wada No. 312, for categories: Helvetia Blue, Burnt Sienna and Yellow Orange (Artemesia Green reads as grey on sumi) */
+.f-paper { --d1: #005B8D; --d2: #AE5224; --d3: #71502F; }
+.f-ink { --d1: #5994B5; --d2: #CA8F71; --d3: #FBBF6B; }

@@ -6,15 +6,15 @@
   <title>Pietro Quintavalle, infrastructure and systems engineer</title>
   <meta name="description" content="Pietro Quintavalle is an infrastructure and systems engineer in Ticino, Switzerland, and a creative developer: Linux servers, zero-trust networks, performance work on a live game server, and interactive motion built in code." />
   <meta name="author" content="Pietro Quintavalle" />
-  <meta name="theme-color" content="#f1ebdf" />
+  <meta name="theme-color" content="#FDFBF2" />
   <meta property="og:title" content="Pietro Quintavalle, infrastructure and systems engineer" />
   <meta property="og:description" content="Systems that hold, screens that move: 747 milliseconds to 66 on a live game server, 85 watts to 17, and motion built in code." />
   <meta property="og:site_name" content="Pietro Quintavalle" />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23d9a441'/%3E%3Crect x='12' y='12' width='14' height='40' fill='%231f1b17'/%3E%3Crect x='38' y='44' width='14' height='8' fill='%231f1b17'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FDFBF2'/%3E%3Crect x='12' y='12' width='14' height='40' fill='%23111314'/%3E%3Crect x='38' y='48' width='14' height='4' fill='%231C4286'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
   <!-- motion only runs for people who have not asked for less of it; without this script the page is the finished, still layout -->
   <script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
 </head>
@@ -57,28 +57,29 @@
       <div class="track"><div class="stage"><div class="container stage__in">
         <h2>What I know, and where I learned it.</h2>
         <ul class="fig mosaic">
-            <li class="tile f-ochre xl" style="--c:4;--r:2"><b>Linux</b><small>Five years, every day: CachyOS on the desktop, four servers in production</small></li>
-            <li class="tile f-paper v" style="--c:1;--r:3;--mr:2"><b>BIOS</b></li>
-            <li class="tile f-kaki" style="--c:3;--r:1"><b>C++</b><small>A live game server, profiled and made faster</small></li>
-            <li class="tile f-moss" style="--c:4;--r:1;--mc:3"><b>Python</b><small>Ainulindale, navidrome-wrapped and Nargothrond Watch</small></li>
-            <li class="tile f-indigo xl" style="--c:4;--r:2"><b>Hardware</b><small>Six years at the bench: 25+ systems built, upgraded and repaired</small></li>
-            <li class="tile f-paper" style="--c:2;--r:1"><b>C</b><small>A mouse driver from USB captures</small></li>
-            <li class="tile f-ochre" style="--c:2;--r:1"><b>Rust</b><small>riptune, a terminal music client</small></li>
-            <li class="tile f-moss" style="--c:2;--r:1"><b>ZFS</b><small>TrueNAS, RAID 10, offsite snapshots</small></li>
-            <li class="tile f-kaki v" style="--c:1;--r:2"><b>Firmware</b></li>
-            <li class="tile f-indigo" style="--c:3;--r:1;--mc:4"><b>Ansible</b><small>Four hosts rebuilt from bare metal in under 30 minutes</small></li>
-            <li class="tile f-paper" style="--c:4;--r:1"><b>Networking</b><small>Zero-trust: tunnels, WireGuard, Tailscale, VLANs</small></li>
-            <li class="tile f-ochre" style="--c:2;--r:1"><b>Docker</b><small>Nargothrond, Ainulindale and navidrome-wrapped</small></li>
-            <li class="tile f-kaki" style="--c:3;--r:1"><b>TypeScript</b><small>This site and VALGO</small></li>
-            <li class="tile f-moss" style="--c:2;--r:1;--mc:3"><b>Java</b><small>Spring Boot, for the city simulator</small></li>
-            <li class="tile f-indigo" style="--c:2;--r:1"><b>Vala</b><small>ProtonPlus, two PRs merged</small></li>
-            <li class="tile f-paper" style="--c:3;--r:1;--mc:4"><b>GitHub Actions</b><small>CI from thirty minutes to one</small></li>
-            <li class="tile f-ochre" style="--c:3;--r:1"><b>Proxmox</b><small>Virtual machines and containers</small></li>
-            <li class="tile f-kaki" style="--c:4;--r:1;--mc:3"><b>Bash</b><small>Ainulindale’s start-up and health checks</small></li>
+            <li class="tile xl" data-k="sys" style="--c:4;--r:2"><b>Linux</b><small>Five years, every day: CachyOS on the desktop, four servers in production</small></li>
+            <li class="tile v" data-k="hw" style="--c:1;--r:3;--mr:2"><b>BIOS</b></li>
+            <li class="tile" data-k="code" style="--c:3;--r:1"><b>C++</b><small>A live game server, profiled and made faster</small></li>
+            <li class="tile" data-k="code" style="--c:4;--r:1;--mc:3"><b>Python</b><small>Ainulindale, navidrome-wrapped and Nargothrond Watch</small></li>
+            <li class="tile xl" data-k="hw" style="--c:4;--r:2"><b>Hardware</b><small>Six years at the bench: 25+ systems built, upgraded and repaired</small></li>
+            <li class="tile" data-k="code" style="--c:2;--r:1"><b>C</b><small>A mouse driver from USB captures</small></li>
+            <li class="tile" data-k="code" style="--c:2;--r:1"><b>Rust</b><small>riptune, a terminal music client</small></li>
+            <li class="tile" data-k="sys" style="--c:2;--r:1"><b>ZFS</b><small>TrueNAS, RAID 10, offsite snapshots</small></li>
+            <li class="tile v" data-k="hw" style="--c:1;--r:2"><b>Firmware</b></li>
+            <li class="tile" data-k="sys" style="--c:3;--r:1;--mc:4"><b>Ansible</b><small>Four hosts rebuilt from bare metal in under 30 minutes</small></li>
+            <li class="tile" data-k="sys" style="--c:4;--r:1"><b>Networking</b><small>Zero-trust: tunnels, WireGuard, Tailscale, VLANs</small></li>
+            <li class="tile" data-k="sys" style="--c:2;--r:1"><b>Docker</b><small>Nargothrond, Ainulindale and navidrome-wrapped</small></li>
+            <li class="tile" data-k="code" style="--c:3;--r:1"><b>TypeScript</b><small>This site and VALGO</small></li>
+            <li class="tile" data-k="code" style="--c:2;--r:1;--mc:3"><b>Java</b><small>Spring Boot, for the city simulator</small></li>
+            <li class="tile" data-k="code" style="--c:2;--r:1"><b>Vala</b><small>ProtonPlus, two PRs merged</small></li>
+            <li class="tile" data-k="sys" style="--c:3;--r:1;--mc:4"><b>GitHub Actions</b><small>CI from thirty minutes to one</small></li>
+            <li class="tile" data-k="sys" style="--c:3;--r:1"><b>Proxmox</b><small>Virtual machines and containers</small></li>
+            <li class="tile" data-k="code" style="--c:4;--r:1;--mc:3"><b>Bash</b><small>Ainulindale’s start-up and health checks</small></li>
         </ul>
       </div></div></div>
       <div class="container notes">
         <p>I work from the solder joint up: component-level diagnostics and BIOS tuning at one end, a profiler on someone else’s C++ at the other, and the Linux, storage and networks in between. Each tile above names where the skill was used; the scenes that follow show the work.</p>
+        <ul class="key" aria-label="Tile colours"><li data-k="sys">Systems and infrastructure</li><li data-k="hw">Hardware and firmware</li><li data-k="code">Languages</li></ul>
         <ul class="stats">
           <li><b>6</b> <span>years at the bench: hardware, diagnostics and repair for clients across Ticino</span></li>
           <li><b>5</b> <span>years on Linux, on the desktop and on the servers</span></li>
@@ -87,7 +88,7 @@
       </div>
     </section>
 
-    <section class="scene f-kaki" id="latency">
+    <section class="scene f-paper p-tigereye" id="latency">
       <div class="track"><div class="stage"><div class="container stage__in">
         <h2>747 milliseconds, now 66.</h2>
         <div class="fig race">
@@ -111,7 +112,7 @@
       </div>
     </section>
 
-    <section class="scene f-moss" id="ci">
+    <section class="scene f-ink p-tigereye" id="ci">
       <div class="track"><div class="stage"><div class="container stage__in">
         <h2>Thirty minutes of CI, now one.</h2>
         <div class="fig ci" aria-hidden="true">
@@ -129,7 +130,7 @@
       </div>
     </section>
 
-    <section class="scene f-indigo" id="ports">
+    <section class="scene f-paper" id="ports">
       <div class="track"><div class="stage"><div class="container stage__in">
         <h2>65,536 ports. None of them open.</h2>
         <div class="fig odo-fig" aria-hidden="true">
@@ -148,7 +149,7 @@
       </div>
     </section>
 
-    <section class="scene f-ochre" id="watts">
+    <section class="scene f-ink p-tigereye" id="watts">
       <div class="track"><div class="stage"><div class="container stage__in">
         <h2>85 watts of idle, cut to 17.</h2>
         <div class="fig watts" aria-hidden="true">
@@ -169,7 +170,7 @@
       </div>
     </section>
 
-    <section class="scene f-moss" id="nargothrond">
+    <section class="scene f-paper" id="nargothrond">
       <div class="track"><div class="stage"><div class="container stage__in">
         <h2>One request’s trip through Nargothrond.</h2>
         <div class="fig fig--fill" aria-hidden="true">
@@ -204,7 +205,7 @@
       </div>
     </section>
 
-    <section class="scene f-indigo" id="ainulindale">
+    <section class="scene f-ink p-nori" id="ainulindale">
       <div class="track"><div class="stage"><div class="container stage__in">
         <h2>New music every day, with nobody at the wheel.</h2>
         <div class="fig fig--fill" aria-hidden="true">
@@ -238,11 +239,11 @@
       </div></div></div>
     </section>
 
-    <section class="scene f-kaki" id="wrapped">
+    <section class="scene f-ink p-nori" id="wrapped">
       <div class="track"><div class="stage"><div class="container stage__in">
         <h2>A year in music that designs itself.</h2>
         <div class="fig fig--fill" aria-hidden="true">
-          <div class="slide f-ink"><p class="slide__k">Minutes listened this year</p><p class="slide__v">41,280</p><p class="slide__k">About 28 days, end to end.</p></div>
+          <div class="slide f-nori"><p class="slide__k">Minutes listened this year</p><p class="slide__v">41,280</p><p class="slide__k">About 28 days, end to end.</p></div>
           <p class="unit" id="seed-say">One slide, five seeds.</p>
         </div>
       </div></div></div>
@@ -258,7 +259,7 @@
       </div>
     </section>
 
-    <section class="scene f-ochre" id="valgo">
+    <section class="scene f-paper p-infrared" id="valgo">
       <div class="track"><div class="stage"><div class="container stage__in">
         <h2>Sorting, narrated step by step.</h2>
         <div class="fig fig--fill" aria-hidden="true">
@@ -284,11 +285,11 @@
       </div>
     </section>
 
-    <section class="scene f-moss" id="benthic">
+    <section class="scene f-ink p-nori" id="benthic">
       <div class="track"><div class="stage"><div class="container stage__in">
         <h2>Wallpapers that move, on screens that last.</h2>
         <div class="fig fig--fill" aria-hidden="true">
-          <div class="barrier"><span>Wallpaper one</span><span>Wallpaper two</span></div>
+          <div class="wall"><span>Wallpaper one</span><span>Wallpaper two</span></div>
           <p class="unit" id="bb-say">Idle dimming: the background fades until you are back.</p>
         </div>
       </div></div></div>
@@ -303,7 +304,7 @@
       </div>
     </section>
 
-    <section class="scene f-kaki" id="hitscan">
+    <section class="scene f-paper p-infrared" id="hitscan">
       <div class="track"><div class="stage"><div class="container stage__in">
         <h2>From a USB capture to a Linux driver.</h2>
         <div class="fig packet" aria-hidden="true">
@@ -328,30 +329,30 @@
       </div>
     </section>
 
-    <section class="scene f-paper" id="labs">
+    <section class="scene f-ink" id="labs">
       <div class="track"><div class="stage"><div class="container stage__in bench">
         <h2>The rest of the bench.</h2>
-        <div class="bench__note" aria-hidden="true"></div>
+        <div class="bench__note lb" aria-hidden="true"></div>
         <ul class="works">
-          <li><h3><b>City simulator</b></h3><p>A USI group project. Coordinated a twelve-person Scrum team building a full-stack city simulation. Owned the Spring Boot backend and its integration with the web frontend. Java, Spring Boot, JavaScript.</p></li>
-          <li><h3><b>Turnkey TrueNAS rack</b></h3><p>A 19-inch cabinet for a private client: patch panels, nine drive bays, every cable run dressed and labelled. ZFS RAID 10, per-user ACLs and offsite snapshots.</p></li>
-          <li><h3><b>Nargothrond Watch</b></h3><p>Scheduled health checks for a home server: container status, ZFS pool health, CrowdSec events and Traefik routes, with email and Discord alerts. Python, no daemon.</p></li>
-          <li><h3><a href="https://github.com/Quinta0/riptune" target="_blank" rel="noopener">riptune</a></h3><p>A terminal-native music client in Rust for Subsonic-compatible servers.</p></li>
-          <li><h3><a href="https://github.com/Quinta0/ObsidianSetup" target="_blank" rel="noopener">ObsidianSetup, 27 stars</a></h3><p>Cross-platform provisioning for Obsidian and its plugins. PowerShell.</p></li>
-          <li><h3><a href="https://github.com/Quinta0/gravity" target="_blank" rel="noopener">3D gravity simulator</a></h3><p>Orbiting bodies with trajectories and a grid, in real time. C++, OpenGL, GLFW.</p></li>
-          <li><h3><a href="https://github.com/Quinta0/forestfirecpp" target="_blank" rel="noopener">Forest fire simulation</a></h3><p>Fire spreading over a grid of forest, with vegetation types, elevation, wind, humidity and spontaneous ignition; zoom and pan. C++ and SFML, after <a href="https://github.com/Quinta0/ForestFire" target="_blank" rel="noopener">a Python version</a> for Probability and Statistics at USI.</p></li>
-          <li><h3><a href="https://github.com/Quinta0/BostonHousing" target="_blank" rel="noopener">Boston housing</a></h3><p>A machine-learning model that predicts housing prices in Boston, for the same course at USI. Python, Jupyter.</p></li>
-          <li><h3><a href="https://github.com/Quinta0/Mandelbrot" target="_blank" rel="noopener">Mandelbrot</a> <a href="https://github.com/Quinta0/MonteCarlo" target="_blank" rel="noopener">and Monte Carlo π</a></h3><p>Generative visuals and a random-sampling estimate of pi. Python, NumPy, Matplotlib.</p></li>
-          <li><h3><a href="https://github.com/Quinta0/dispatch" target="_blank" rel="noopener">Dispatch</a></h3><p>A self-hosted RSS reader: three panes on desktop, a stacked view to swipe on mobile. React.</p></li>
-          <li><h3><a href="https://github.com/Quinta0/PyColors" target="_blank" rel="noopener">PyColors</a></h3><p>Helps people with colour blindness recognise the colours in an image. Python.</p></li>
-          <li><h3><a href="https://github.com/Quinta0/Aurora-Twilight" target="_blank" rel="noopener">Obsidian themes</a></h3><p>Light and dark themes with their own type and colour: Aurora-Twilight and Chiaroscuro Flow. CSS.</p></li>
-          <li><h3><a href="https://github.com/Quinta0/dots" target="_blank" rel="noopener">dots</a></h3><p>A Wayland desktop shell that mixes GNOME’s ease with KDE’s customisation. Quickshell and Niri.</p></li>
-          <li><h3><b>CorrelateD</b></h3><p>Seven markets and a drill-down correlation matrix, with loading, empty and error states. Private; a screen recording on request.</p></li>
+          <li class="lb"><h3><b>City simulator</b></h3><p>A USI group project. Coordinated a twelve-person Scrum team building a full-stack city simulation. Owned the Spring Boot backend and its integration with the web frontend. Java, Spring Boot, JavaScript.</p></li>
+          <li class="lb"><h3><b>Turnkey TrueNAS rack</b></h3><p>A 19-inch cabinet for a private client: patch panels, nine drive bays, every cable run dressed and labelled. ZFS RAID 10, per-user ACLs and offsite snapshots.</p></li>
+          <li class="lb"><h3><b>Nargothrond Watch</b></h3><p>Scheduled health checks for a home server: container status, ZFS pool health, CrowdSec events and Traefik routes, with email and Discord alerts. Python, no daemon.</p></li>
+          <li class="lb"><h3><a href="https://github.com/Quinta0/riptune" target="_blank" rel="noopener">riptune</a></h3><p>A terminal-native music client in Rust for Subsonic-compatible servers.</p></li>
+          <li class="lb"><h3><a href="https://github.com/Quinta0/ObsidianSetup" target="_blank" rel="noopener">ObsidianSetup, 27 stars</a></h3><p>Cross-platform provisioning for Obsidian and its plugins. PowerShell.</p></li>
+          <li class="lb"><h3><a href="https://github.com/Quinta0/gravity" target="_blank" rel="noopener">3D gravity simulator</a></h3><p>Orbiting bodies with trajectories and a grid, in real time. C++, OpenGL, GLFW.</p></li>
+          <li class="lb"><h3><a href="https://github.com/Quinta0/forestfirecpp" target="_blank" rel="noopener">Forest fire simulation</a></h3><p>Fire spreading over a grid of forest, with vegetation types, elevation, wind, humidity and spontaneous ignition; zoom and pan. C++ and SFML, after <a href="https://github.com/Quinta0/ForestFire" target="_blank" rel="noopener">a Python version</a> for Probability and Statistics at USI.</p></li>
+          <li class="lb"><h3><a href="https://github.com/Quinta0/BostonHousing" target="_blank" rel="noopener">Boston housing</a></h3><p>A machine-learning model that predicts housing prices in Boston, for the same course at USI. Python, Jupyter.</p></li>
+          <li class="lb"><h3><a href="https://github.com/Quinta0/Mandelbrot" target="_blank" rel="noopener">Mandelbrot</a> <a href="https://github.com/Quinta0/MonteCarlo" target="_blank" rel="noopener">and Monte Carlo π</a></h3><p>Generative visuals and a random-sampling estimate of pi. Python, NumPy, Matplotlib.</p></li>
+          <li class="lb"><h3><a href="https://github.com/Quinta0/dispatch" target="_blank" rel="noopener">Dispatch</a></h3><p>A self-hosted RSS reader: three panes on desktop, a stacked view to swipe on mobile. React.</p></li>
+          <li class="lb"><h3><a href="https://github.com/Quinta0/PyColors" target="_blank" rel="noopener">PyColors</a></h3><p>Helps people with colour blindness recognise the colours in an image. Python.</p></li>
+          <li class="lb"><h3><a href="https://github.com/Quinta0/Aurora-Twilight" target="_blank" rel="noopener">Obsidian themes</a></h3><p>Light and dark themes with their own type and colour: Aurora-Twilight and Chiaroscuro Flow. CSS.</p></li>
+          <li class="lb"><h3><a href="https://github.com/Quinta0/dots" target="_blank" rel="noopener">dots</a></h3><p>A Wayland desktop shell that mixes GNOME’s ease with KDE’s customisation. Quickshell and Niri.</p></li>
+          <li class="lb"><h3><b>CorrelateD</b></h3><p>Seven markets and a drill-down correlation matrix, with loading, empty and error states. Private; a screen recording on request.</p></li>
         </ul>
       </div></div></div>
     </section>
 
-    <section class="scene f-ink" id="github">
+    <section class="scene f-paper" id="github">
       <div class="track"><div class="stage"><div class="container stage__in">
         <h2>GitHub since 2023, one turn a year.</h2>
         <div class="fig year-fig">
@@ -364,16 +365,16 @@
       </div></div></div>
       <div class="container notes notes--works">
         <ul class="works">
-          <li><h3><a href="https://github.com/Vysp3r/ProtonPlus/pull/1260" target="_blank" rel="noopener">ProtonPlus, PR 1260</a> <a href="https://github.com/Vysp3r/ProtonPlus/pull/1341" target="_blank" rel="noopener">and 1341</a></h3><p>Diagnostics for incomplete Steam compatibility tools, after tracing crashes in the Steam Linux Runtime to unwritten manifest files. Then about 160 fewer lines of Vala: hand-rolled copies swapped for Gee and the language, dead classes and single-use indirection removed, no change in behaviour. Both merged.</p></li>
-          <li><h3><a href="https://github.com/Recol/DLSS-Updater/pull/283" target="_blank" rel="noopener">DLSS-Updater, four PRs</a></h3><p>Version chips for DLSS, FSR and XeSS on game cards, backed by <a href="https://github.com/Recol/DLSS-Updater-DLLs/pull/3" target="_blank" rel="noopener">a version manifest</a> in the DLL repository, plus button, hover and alignment fixes, all merged. Two bug reports there as well, one <a href="https://github.com/Recol/DLSS-Updater/issues/240" target="_blank" rel="noopener">traced to a Windows-only os.O_BINARY</a> that broke every update on Linux; both fixed.</p></li>
-          <li><h3><a href="https://github.com/Sultech/simple-taskbar/pull/41" target="_blank" rel="noopener">Simple Taskbar, PR 41</a></h3><p>Italian and German translations for the GNOME Shell taskbar, merged.</p></li>
-          <li><h3><a href="https://github.com/optiscaler/OptiScaler/issues/882" target="_blank" rel="noopener">OptiScaler, issue 882</a></h3><p>FSR on Vulkan failing in DOOM: The Dark Ages on an RX 9070 XT under RADV, reported down to a queue-family mismatch; closed once it was traced to extensions Wine and Proton do not have yet.</p></li>
-          <li><h3><a href="https://github.com/wllclngn/PANDEMONIUM/issues/18" target="_blank" rel="noopener">scx_pandemonium, issue 18</a></h3><p>A whole-system hang under a sched_ext scheduler, reported down to the starved per-CPU kworkers.</p></li>
+          <li class="lb"><h3><a href="https://github.com/Vysp3r/ProtonPlus/pull/1260" target="_blank" rel="noopener">ProtonPlus, PR 1260</a> <a href="https://github.com/Vysp3r/ProtonPlus/pull/1341" target="_blank" rel="noopener">and 1341</a></h3><p>Diagnostics for incomplete Steam compatibility tools, after tracing crashes in the Steam Linux Runtime to unwritten manifest files. Then about 160 fewer lines of Vala: hand-rolled copies swapped for Gee and the language, dead classes and single-use indirection removed, no change in behaviour. Both merged.</p></li>
+          <li class="lb"><h3><a href="https://github.com/Recol/DLSS-Updater/pull/283" target="_blank" rel="noopener">DLSS-Updater, four PRs</a></h3><p>Version chips for DLSS, FSR and XeSS on game cards, backed by <a href="https://github.com/Recol/DLSS-Updater-DLLs/pull/3" target="_blank" rel="noopener">a version manifest</a> in the DLL repository, plus button, hover and alignment fixes, all merged. Two bug reports there as well, one <a href="https://github.com/Recol/DLSS-Updater/issues/240" target="_blank" rel="noopener">traced to a Windows-only os.O_BINARY</a> that broke every update on Linux; both fixed.</p></li>
+          <li class="lb"><h3><a href="https://github.com/Sultech/simple-taskbar/pull/41" target="_blank" rel="noopener">Simple Taskbar, PR 41</a></h3><p>Italian and German translations for the GNOME Shell taskbar, merged.</p></li>
+          <li class="lb"><h3><a href="https://github.com/optiscaler/OptiScaler/issues/882" target="_blank" rel="noopener">OptiScaler, issue 882</a></h3><p>FSR on Vulkan failing in DOOM: The Dark Ages on an RX 9070 XT under RADV, reported down to a queue-family mismatch; closed once it was traced to extensions Wine and Proton do not have yet.</p></li>
+          <li class="lb"><h3><a href="https://github.com/wllclngn/PANDEMONIUM/issues/18" target="_blank" rel="noopener">scx_pandemonium, issue 18</a></h3><p>A whole-system hang under a sched_ext scheduler, reported down to the starved per-CPU kworkers.</p></li>
         </ul>
       </div>
     </section>
 
-    <section class="contact f-indigo" id="contact">
+    <section class="contact f-ink night" id="contact">
       <div class="container contact__in">
         <h2>What should move next?</h2>
         <a class="mail" href="mailto:0pietroquintavalle0@gmail.com">0pietroquintavalle0@gmail.com</a>
