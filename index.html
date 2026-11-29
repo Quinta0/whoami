@@ -45,7 +45,8 @@
             <tr><th scope="row"><a href="#latency">Brave Frontier Revival</a></th><td>A live game server: p95 latency from 747 ms to 66, then twice the capacity</td></tr>
             <tr><th scope="row"><a href="#ports">Homelab</a></th><td>Four servers, twelve daily users, no open ports</td></tr>
             <tr><th scope="row"><a href="#watts">Idle power</a></th><td>One server, from 85 watts to 17</td></tr>
-            <tr><th scope="row"><a href="#whoami">Motion in code</a></th><td>A particle portfolio, narrated sorting, live wallpapers</td></tr>
+            <tr><th scope="row"><a href="#ainulindale">Ainulindale</a></th><td>Music discovery that runs itself: five mixes, fetched in lossless, one container</td></tr>
+            <tr><th scope="row"><a href="#wrapped">navidrome-wrapped</a></th><td>A year-in-music recap that designs itself, on Unraid Community Apps</td></tr>
             <tr><th scope="row"><a href="#hitscan">Hitscan Hyperlight</a></th><td>A USB capture, decoded into a Linux driver</td></tr>
           </tbody>
         </table>
@@ -59,7 +60,7 @@
             <li class="tile f-ochre xl" style="--c:4;--r:2"><b>Linux</b><small>Five years, every day: CachyOS on the desktop, four servers in production</small></li>
             <li class="tile f-paper v" style="--c:1;--r:3;--mr:2"><b>BIOS</b></li>
             <li class="tile f-kaki" style="--c:3;--r:1"><b>C++</b><small>A live game server, profiled and made faster</small></li>
-            <li class="tile f-moss" style="--c:4;--r:1;--mc:3"><b>Python</b><small>Ainulindale and Nargothrond Watch</small></li>
+            <li class="tile f-moss" style="--c:4;--r:1;--mc:3"><b>Python</b><small>Ainulindale, navidrome-wrapped and Nargothrond Watch</small></li>
             <li class="tile f-indigo xl" style="--c:4;--r:2"><b>Hardware</b><small>Six years at the bench: 25+ systems built, upgraded and repaired</small></li>
             <li class="tile f-paper" style="--c:2;--r:1"><b>C</b><small>A mouse driver from USB captures</small></li>
             <li class="tile f-ochre" style="--c:2;--r:1"><b>Rust</b><small>riptune, a terminal music client</small></li>
@@ -67,13 +68,13 @@
             <li class="tile f-kaki v" style="--c:1;--r:2"><b>Firmware</b></li>
             <li class="tile f-indigo" style="--c:3;--r:1;--mc:4"><b>Ansible</b><small>Four hosts rebuilt from bare metal in under 30 minutes</small></li>
             <li class="tile f-paper" style="--c:4;--r:1"><b>Networking</b><small>Zero-trust: tunnels, WireGuard, Tailscale, VLANs</small></li>
-            <li class="tile f-ochre" style="--c:2;--r:1"><b>Docker</b><small>The whole Nargothrond stack</small></li>
-            <li class="tile f-kaki" style="--c:3;--r:1"><b>TypeScript</b><small>This site, VALGO and whoami</small></li>
+            <li class="tile f-ochre" style="--c:2;--r:1"><b>Docker</b><small>Nargothrond, Ainulindale and navidrome-wrapped</small></li>
+            <li class="tile f-kaki" style="--c:3;--r:1"><b>TypeScript</b><small>This site and VALGO</small></li>
             <li class="tile f-moss" style="--c:2;--r:1;--mc:3"><b>Java</b><small>Spring Boot, for the city simulator</small></li>
-            <li class="tile f-indigo" style="--c:2;--r:1"><b>Three.js</b><small>Particles and my own shaders</small></li>
+            <li class="tile f-indigo" style="--c:2;--r:1"><b>Vala</b><small>ProtonPlus, two PRs merged</small></li>
             <li class="tile f-paper" style="--c:3;--r:1;--mc:4"><b>GitHub Actions</b><small>CI from thirty minutes to one</small></li>
             <li class="tile f-ochre" style="--c:3;--r:1"><b>Proxmox</b><small>Virtual machines and containers</small></li>
-            <li class="tile f-kaki" style="--c:4;--r:1;--mc:3"><b>Bash</b></li>
+            <li class="tile f-kaki" style="--c:4;--r:1;--mc:3"><b>Bash</b><small>Ainulindale’s start-up and health checks</small></li>
         </ul>
       </div></div></div>
       <div class="container notes">
@@ -168,12 +169,28 @@
       </div>
     </section>
 
-    <section class="scene f-ink" id="nargothrond">
+    <section class="scene f-moss" id="nargothrond">
       <div class="track"><div class="stage"><div class="container stage__in">
         <h2>One request’s trip through Nargothrond.</h2>
-        <div class="fig trip" aria-hidden="true">
-          <div class="hop"><span>Phone</span><span>Tunnel</span><span>Traefik</span><span>Immich</span><i></i></div>
-          <div class="hop hop--no"><span>Smart bulb</span><span class="vlan">VLAN boundary</span><span>Photos and passwords</span><i></i></div>
+        <div class="fig fig--fill" aria-hidden="true">
+          <svg class="plan" viewBox="0 0 720 440">
+            <text x="20" y="80">Phone, outside</text>
+            <path class="tube" d="M110 100H250M110 120H250" />
+            <text x="20" y="160">tunnel, dialled</text><text x="20" y="182">from inside</text>
+            <rect class="barrier" x="180" y="20" width="12" height="400" />
+            <text x="20" y="410">Router: 0 ports</text>
+            <rect x="250" y="85" width="110" height="50" /><text x="305" y="117" text-anchor="middle">Traefik</text>
+            <g class="app" id="immich"><rect x="400" y="30" width="140" height="60" /><text x="470" y="67" text-anchor="middle">Immich</text></g>
+            <g class="app"><rect x="560" y="30" width="140" height="60" /><text x="630" y="67" text-anchor="middle">Vaultwarden</text></g>
+            <g class="app"><rect x="400" y="110" width="140" height="60" /><text x="470" y="147" text-anchor="middle">Jellyfin</text></g>
+            <g class="app"><rect x="560" y="110" width="140" height="60" /><text x="630" y="147" text-anchor="middle">Navidrome</text></g>
+            <rect class="barrier" id="vlan" x="192" y="244" width="528" height="12" />
+            <text x="700" y="232" text-anchor="end">VLAN boundary</text>
+            <text x="210" y="300">IoT network</text>
+            <rect x="420" y="340" width="140" height="60" /><text x="490" y="377" text-anchor="middle">Smart bulb</text>
+            <path class="route" id="go" d="M40 110H380V60H388" /><path class="route" id="bulb" d="M490 340V265" />
+            <circle class="dot" r="9" /><circle class="dot dot--no" r="9" />
+          </svg>
           <p class="unit" id="trip-say">The VLAN boundary stops it.</p>
         </div>
       </div></div></div>
@@ -183,6 +200,26 @@
           <li><b>0</b> <span>inbound ports open on the router</span></li>
           <li><b>6</b> <span>networks the containers are split across, each talking only to what it needs</span></li>
           <li><b>VLAN</b> <span>a compromised bulb cannot reach the containers that hold photos or passwords</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="scene f-indigo" id="ainulindale">
+      <div class="track"><div class="stage"><div class="container stage__in">
+        <h2>New music every day, with nobody at the wheel.</h2>
+        <div class="fig fig--fill" aria-hidden="true">
+          <svg class="graph" viewBox="-360 -255 720 510"></svg>
+          <p class="unit" id="ainu-say">Anyone you already play or own is dropped. The rest is fetched in lossless.</p>
+        </div>
+      </div></div></div>
+      <div class="container notes">
+        <p><a href="https://quinta0.github.io/Ainulindale/" target="_blank" rel="noopener">Ainulindale</a> is a self-hosted music discovery system that runs itself. Once a day a tick does only the work that is still missing: it imports ListenBrainz’s Weekly Exploration when one appears, builds its own mixes by walking the similar-artist graph out from what you play, downloads the picks from Soulseek through a ProtonVPN tunnel and hands them to Navidrome. Lookups are cached in SQLite and spaced a second apart, as ListenBrainz asks, and a web UI shows the tunnel, the Soulseek login and each source’s last run. Python and Docker.</p>
+        <ul class="stats">
+          <li><b>5</b> <span>discovery mixes, daily, weekly, monthly, fresh releases and deep cuts; the slower the mix, the further it wanders</span></li>
+          <li><b>1</b> <span>container for the VPN, slskd, Explo and the scheduler, installed from an Unraid template</span></li>
+          <li><b>FLAC</b> <span>preferred, 320 kbps at the least, and a slskd login check before every run so a bad night is postponed, not ripped</span></li>
+          <li><b>2</b> <span>weeks of discoveries kept; anything you starred is moved to Keepers instead of deleted</span></li>
+          <li><b>3</b> <span>failed health checks before slskd is restarted; a dropped Soulseek session is reconnected first</span></li>
         </ul>
       </div>
     </section>
@@ -201,26 +238,22 @@
       </div></div></div>
     </section>
 
-    <section class="scene f-indigo" id="whoami">
+    <section class="scene f-kaki" id="wrapped">
       <div class="track"><div class="stage"><div class="container stage__in">
-        <h2>A portfolio that changes style.</h2>
+        <h2>A year in music that designs itself.</h2>
         <div class="fig fig--fill" aria-hidden="true">
-          <canvas class="cloud"></canvas>
-          <p class="unit">Rack, knot, globe, name. Redrawn here on a plain canvas.</p>
+          <div class="slide f-ink"><p class="slide__k">Minutes listened this year</p><p class="slide__v">41,280</p><p class="slide__k">About 28 days, end to end.</p></div>
+          <p class="unit" id="seed-say">One slide, five seeds.</p>
         </div>
       </div></div></div>
       <div class="container notes">
-        <p>A single-page portfolio, <a href="https://me.quintahomelab.org" target="_blank" rel="noopener">whoami</a>, where a GPU particle cloud morphs between shapes as you scroll, and the whole CV can be re-dressed. Three.js with my own shaders, in React and TypeScript; it respects reduced motion and coarse pointers, and the three.js bundle ships as its own cached chunk.</p>
-        <ul class="vis styles" aria-label="The eight styles of whoami">
-          <li class="tile f-ink"><b>Terminal</b></li><li class="tile f-paper"><b>Swiss</b></li>
-          <li class="tile f-moss"><b>Blueprint</b></li><li class="tile f-ochre"><b>Studio</b></li>
-          <li class="tile f-paper"><b>Newsprint</b></li><li class="tile f-kaki"><b>Werkstatt</b></li>
-          <li class="tile f-ochre"><b>Arcade</b></li><li class="tile f-ink"><b>Remix</b></li>
-        </ul>
+        <p><a href="https://quinta0.github.io/navidrome-wrapped/" target="_blank" rel="noopener">navidrome-wrapped</a> builds a recap of every month and every year from ListenBrainz, Last.fm and Navidrome, and each slide plays a matching song from your own library. Every run generates its own design from a seed: a palette that always reads at WCAG AA, two of 40 variable fonts set to a random point in their design space with the axes animated, entrance animations, decorations and, for every slide, which component shows the data. The output is a static folder with the songs and covers inside and no credentials, so it can be shared as it is. One Python file, no dependencies, published on Unraid Community Apps.</p>
         <ul class="stats">
-          <li><b>4</b> <span>shapes in the cloud: a server rack, a knot, a globe and text, with hover dioramas for single projects</span></li>
-          <li><b>8</b> <span>styles for one CV: Terminal, Swiss, Blueprint, Studio, Newsprint, Werkstatt, Arcade and a Remix that holds them all</span></li>
-          <li><b>1.6 s</b> <span>count-up counters on a cubic ease-out, one quiet fade per block</span></li>
+          <li><b>CA</b> <span>listed in Unraid Community Apps; also runs on TrueNAS SCALE or plain Docker</span></li>
+          <li><b>40</b> <span>bundled variable fonts, with weight, width, slant and custom axes such as morph or bounce animated</span></li>
+          <li><b>10</b> <span>slides Spotify doesn’t make: loyalty, comebacks, the rabbit hole, the time machine, the song on a loop</span></li>
+          <li><b>6</b> <span>layouts and thirteen frames for the summary card, saved as exactly the PNG you see</span></li>
+          <li><b>0</b> <span>dependencies, one Python file shipped as a Docker image</span></li>
         </ul>
       </div>
     </section>
@@ -255,7 +288,7 @@
       <div class="track"><div class="stage"><div class="container stage__in">
         <h2>Wallpapers that move, on screens that last.</h2>
         <div class="fig fig--fill" aria-hidden="true">
-          <div class="wall"><span>Wallpaper one</span><span>Wallpaper two</span></div>
+          <div class="barrier"><span>Wallpaper one</span><span>Wallpaper two</span></div>
           <p class="unit" id="bb-say">Idle dimming: the background fades until you are back.</p>
         </div>
       </div></div></div>
@@ -300,8 +333,6 @@
         <h2>The rest of the bench.</h2>
         <div class="bench__note" aria-hidden="true"></div>
         <ul class="works">
-          <li class="works__lead"><h3><span class="works__tag">Proudest work</span><a href="https://quinta0.github.io/Ainulindale/" target="_blank" rel="noopener">Ainulindale</a></h3><p>A fully self-hosted, automated music discovery and streaming system. Every week it pulls new music from ListenBrainz and Last.fm, so one source going down doesn’t stop it, downloads it in lossless quality over a VPN and streams it through Navidrome. It keeps two weeks of discoveries plus anything you starred, and reconnects or restarts itself when something stalls. Python and Docker.</p></li>
-          <li class="works__lead"><h3><span class="works__tag">Proudest work</span><a href="https://quinta0.github.io/navidrome-wrapped/" target="_blank" rel="noopener">navidrome-wrapped</a></h3><p>A self-hosted year-in-music recap from ListenBrainz, Last.fm and Navidrome, with each slide playing a song from your own library. Every run generates its own design from a seed: a WCAG AA palette, variable fonts with animated axes, layouts and a shareable summary card. One Python file, no dependencies, shipped as a Docker image.</p></li>
           <li><h3><b>City simulator</b></h3><p>A USI group project. Coordinated a twelve-person Scrum team building a full-stack city simulation. Owned the Spring Boot backend and its integration with the web frontend. Java, Spring Boot, JavaScript.</p></li>
           <li><h3><b>Turnkey TrueNAS rack</b></h3><p>A 19-inch cabinet for a private client: patch panels, nine drive bays, every cable run dressed and labelled. ZFS RAID 10, per-user ACLs and offsite snapshots.</p></li>
           <li><h3><b>Nargothrond Watch</b></h3><p>Scheduled health checks for a home server: container status, ZFS pool health, CrowdSec events and Traefik routes, with email and Discord alerts. Python, no daemon.</p></li>
@@ -325,7 +356,7 @@
         <h2>GitHub since 2023, one turn a year.</h2>
         <div class="fig year-fig">
           <div class="year-head">
-            <div aria-hidden="true"><span class="mega" id="total">365</span><p class="unit" id="total-unit">contributions in 2026</p></div>
+            <div aria-hidden="true"><span class="mega" id="total">504</span><p class="unit" id="total-unit">contributions in 2026</p></div>
             <div class="years" role="group" aria-label="Choose a year"></div>
           </div>
           <div class="drum-box"><div class="drum" role="img" aria-label="Contribution calendars, one a year, one column a week"></div></div>
@@ -334,8 +365,9 @@
       <div class="container notes notes--works">
         <ul class="works">
           <li><h3><a href="https://github.com/Vysp3r/ProtonPlus/pull/1260" target="_blank" rel="noopener">ProtonPlus, PR 1260</a> <a href="https://github.com/Vysp3r/ProtonPlus/pull/1341" target="_blank" rel="noopener">and 1341</a></h3><p>Diagnostics for incomplete Steam compatibility tools, after tracing crashes in the Steam Linux Runtime to unwritten manifest files. Then about 160 fewer lines of Vala: hand-rolled copies swapped for Gee and the language, dead classes and single-use indirection removed, no change in behaviour. Both merged.</p></li>
-          <li><h3><a href="https://github.com/Recol/DLSS-Updater/pull/283" target="_blank" rel="noopener">DLSS-Updater, three PRs</a></h3><p>Version chips for DLSS, FSR and XeSS on game cards, plus button, hover and alignment fixes, all merged.</p></li>
+          <li><h3><a href="https://github.com/Recol/DLSS-Updater/pull/283" target="_blank" rel="noopener">DLSS-Updater, four PRs</a></h3><p>Version chips for DLSS, FSR and XeSS on game cards, backed by <a href="https://github.com/Recol/DLSS-Updater-DLLs/pull/3" target="_blank" rel="noopener">a version manifest</a> in the DLL repository, plus button, hover and alignment fixes, all merged. Two bug reports there as well, one <a href="https://github.com/Recol/DLSS-Updater/issues/240" target="_blank" rel="noopener">traced to a Windows-only os.O_BINARY</a> that broke every update on Linux; both fixed.</p></li>
           <li><h3><a href="https://github.com/Sultech/simple-taskbar/pull/41" target="_blank" rel="noopener">Simple Taskbar, PR 41</a></h3><p>Italian and German translations for the GNOME Shell taskbar, merged.</p></li>
+          <li><h3><a href="https://github.com/optiscaler/OptiScaler/issues/882" target="_blank" rel="noopener">OptiScaler, issue 882</a></h3><p>FSR on Vulkan failing in DOOM: The Dark Ages on an RX 9070 XT under RADV, reported down to a queue-family mismatch; closed once it was traced to extensions Wine and Proton do not have yet.</p></li>
           <li><h3><a href="https://github.com/wllclngn/PANDEMONIUM/issues/18" target="_blank" rel="noopener">scx_pandemonium, issue 18</a></h3><p>A whole-system hang under a sched_ext scheduler, reported down to the starved per-CPU kworkers.</p></li>
         </ul>
       </div>
@@ -354,7 +386,7 @@
           <li><a href="https://codeberg.org/Quinta" target="_blank" rel="noopener">Codeberg</a></li>
         </ul>
         <p class="tools">Linux, Proxmox VE, TrueNAS, ZFS, Unraid, Kubernetes, Docker, Ansible, GitHub Actions, Bash, Python, C, C++, Rust, WireGuard, Tailscale, Cloudflare, Prometheus, Grafana.</p>
-        <p class="tools">React, TypeScript, Three.js and custom shaders, CSS and SVG, Next.js, C++, OpenGL, Python, GStreamer and GNOME Shell extensions.</p>
+        <p class="tools">React, TypeScript, CSS and SVG, Next.js, C++, OpenGL, Python, GStreamer and GNOME Shell extensions.</p>
         <p class="tools">Off the clock: CachyOS on the desktop, the modern Doom trilogy, The Lord of the Rings, 3D printing and anime.</p>
         <footer class="foot"><p>Built on CachyOS, btw. Set in Archivo and Hanken Grotesk.</p></footer>
       </div>

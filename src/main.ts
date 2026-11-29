@@ -47,17 +47,10 @@ const yearBtns = years.map((y, i) => {
 })
 $$('.years')[0].append(...yearBtns)
 
-// whoami: a point cloud that morphs rack, knot, globe, name as p runs, turning once on the way
-const cv = $$<HTMLCanvasElement>('.cloud')[0], N = 1400
+// the point clouds: a rack, a flower and a mouse, each n points, deterministic so every visit draws the same shape
+const N = 1400
 const rnd = (i: number, k = 1) => { const x = Math.sin(i * 12.9898 * k + 78.233) * 43758.5453; return x - Math.floor(x) }
 const shape = (f: (i: number) => number[]) => Array.from({ length: N }, (_, i) => f(i))
-const shapes = [
-  shape(i => { const u = rnd(i) * 4, s = u % 1 * 2 - 1, y = Math.round(rnd(i, 2) * 8) / 4 - 1; return u < 1 ? [s * .55, y, .35] : u < 2 ? [.55, y, s * .35] : u < 3 ? [s * .55, y, -.35] : [-.55, y, s * .35] }),
-  shape(i => { const t = i / N * Math.PI * 2, j = (rnd(i) - .5) * .1; return [(Math.sin(t) + 2 * Math.sin(2 * t)) / 3 + j, (Math.cos(t) - 2 * Math.cos(2 * t)) / 3 + j, -Math.sin(3 * t) / 3 + j] }),
-  shape(i => { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [r * Math.cos(a) * .9, y * .9, r * Math.sin(a) * .9] }),
-]
-shapes[3] = shapes[2] // until the display face has loaded and the name can be sampled from it
-let cloudP = 1
 // one renderer for every cloud: n points from at(i), turned by a about the vertical, tipped by tilt, fitted to ex units across
 function paint(el: HTMLCanvasElement, n: number, at: (i: number) => number[], a: number, tilt = 0, ex = 1.6) {
   const g = el.getContext('2d')!, w = el.clientWidth, h = el.clientHeight, dpr = devicePixelRatio
@@ -71,24 +64,9 @@ function paint(el: HTMLCanvasElement, n: number, at: (i: number) => number[], a:
     g.fillRect(w / 2 + (x * c + z * s) * sc, h / 2 - Y * sc, d, d)
   }
 }
-function cloud(p: number) {
-  cloudP = p
-  const f = Math.min(2.999, p * 3), k = Math.floor(f), t = seg(f - k, .2, .85), e = t * t * (3 - 2 * t), A = shapes[k], B = shapes[k + 1]
-  paint(cv, N, i => [A[i][0] + (B[i][0] - A[i][0]) * e, A[i][1] + (B[i][1] - A[i][1]) * e, A[i][2] + (B[i][2] - A[i][2]) * e], (1 - p) * Math.PI * 2)
-}
-document.fonts.ready.then(() => {
-  const c = document.createElement('canvas'), x = c.getContext('2d')!, lit: number[][] = []
-  c.width = 600; c.height = 160
-  x.font = `800 120px ${getComputedStyle(root).getPropertyValue('--font-display')}`; x.textAlign = 'center'; x.textBaseline = 'middle'
-  x.fillText('whoami', 300, 80)
-  const d = x.getImageData(0, 0, 600, 160).data
-  for (let y = 0; y < 160; y += 2) for (let px = 0; px < 600; px += 2) if (d[(y * 600 + px) * 4 + 3] > 128) lit.push([(px - 300) / 200, (80 - y) / 200, 0])
-  if (lit.length) shapes[3] = shape(i => lit[Math.floor(rnd(i, 3) * lit.length)])
-  cloud(cloudP)
-})
-// the small clouds under the homelab, benthicbloom and hitscan: a rack, a flower and a mouse, turning as they pass through the viewport
+// the clouds under the homelab, benthicbloom and hitscan, turning as they pass through the viewport
 const minis: Record<string, number[][]> = {
-  rack: shapes[0],
+  rack: shape(i => { const u = rnd(i) * 4, s = u % 1 * 2 - 1, y = Math.round(rnd(i, 2) * 8) / 4 - 1; return u < 1 ? [s * .55, y, .35] : u < 2 ? [.55, y, s * .35] : u < 3 ? [s * .55, y, -.35] : [-.55, y, s * .35] }),
   bloom: shape(i => { const a = rnd(i) * Math.PI * 2, r = Math.sqrt(rnd(i, 2)), m = .5 + .5 * Math.abs(Math.cos(2.5 * a)); return [r * m * Math.cos(a), .7 * r * r - .35, r * m * Math.sin(a)] }),
   mouse: shape(i => {
     const a = rnd(i) * Math.PI * 2, t = rnd(i, 2), m = i % 12
@@ -110,7 +88,7 @@ const spin = () => $$<HTMLCanvasElement>('.mini').forEach(el => {
 })
 spin()
 if (motion) addEventListener('scroll', spin, { passive: true })
-addEventListener('resize', () => { cloud(cloudP); spin() })
+addEventListener('resize', spin)
 
 // the drawing in the contact section: a river coming down between conifers, set in characters. t is seconds: the water runs, the trees sway
 const art = $$('.ascii pre')[0], COLS = 88, ROWS = 40, HZ = 11
@@ -189,12 +167,54 @@ function bench(p: number) {
   if (motion) card.animate([{ opacity: 0, translate: '0 1.5rem' }, { opacity: 1, translate: '0 0' }], { duration: 450, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' })
 }
 
-const bbSay = $$('#bb-say')[0], tripSay = $$('#trip-say')[0]
+// ainulindale: the similar-artist graph, one ring per step out from your artists; the slower mixes reach the outer rings.
+// Each new artist hangs off the nearest one a ring in; about a third are already known and fade when the mix drops them
+const NS = 'http://www.w3.org/2000/svg', graph = $$('.graph')[0]
+const svg = (tag: string, at: Record<string, string | number>, to: Element) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, String(at[k])); to.append(e); return e }
+svg('circle', { r: 16, class: 'node' }, graph)
+svg('text', { y: 40 }, graph).textContent = 'your artists'
+let inner = [{ x: 0, y: 0, a: 0 }]
+;[[90, 7, '1 step: daily'], [165, 13, '2 steps: weekly'], [240, 21, '3 steps: monthly']].forEach(([r, n, label], k) => {
+  const g = svg('g', { class: 'ring', style: `--k:${k}` }, graph), R = r as number, ring = []
+  svg('circle', { r: R, class: 'guide' }, g)
+  svg('text', { y: -R + 6 }, g).textContent = label as string
+  for (let i = 0; i < (n as number); i++) {
+    const a = -Math.PI / 2 + .45 + (i + .2 + rnd(i, k + 20) * .6) / (n as number) * (Math.PI * 2 - .9), rr = R + (rnd(i, k + 40) - .5) * 18
+    const pt = { x: Math.cos(a) * rr, y: Math.sin(a) * rr, a }, up = inner.reduce((m, q) => Math.abs(q.a - a) < Math.abs(m.a - a) ? q : m)
+    g.prepend(svg('line', { x1: up.x, y1: up.y, x2: pt.x, y2: pt.y }, g))
+    svg('circle', { cx: pt.x, cy: pt.y, r: 8 - k, class: rnd(i, k + 30) < .35 ? 'node known' : 'node' }, g)
+    ring.push(pt)
+  }
+  inner = ring
+})
+
+// wrapped: one slide, re-dressed by five seeds as the scroll runs: a field, a width on the Archivo axis, an alignment and a number style
+const slide = $$('.slide')[0], seedSay = $$('#seed-say')[0]
+const looks = [['4f1a', 'ink', 62, 'start', 'solid'], ['b83c', 'ochre', 125, 'center', 'outline'], ['e051', 'paper', 88, 'end', 'echo'], ['97d2', 'indigo', 110, 'start', 'outline'], ['2c6e', 'moss', 74, 'center', 'solid']] as const
+function seed(p: number) {
+  const [id, field, w, al, fx] = looks[Math.min(looks.length - 1, Math.floor(seg(p, .05, .95) * looks.length))]
+  slide.className = `slide f-${field}`; slide.dataset.fx = fx; slide.style.cssText = `--w:${w};--al:${al}`
+  seedSay.textContent = `Seed ${id}: ${field}, width ${w}, ${fx} figures.`
+}
+
+// nargothrond: a dot rides each route on the plan. The request reaches Immich; the bulb meets the VLAN boundary and turns back
+const [goPath, bulbPath] = ['#go', '#bulb'].map(q => $$(q)[0] as unknown as SVGPathElement), [goDot, bulbDot] = $$('.plan .dot')
+const ride = (dot: Element, path: SVGPathElement, t: number) => { const q = path.getPointAtLength(t * path.getTotalLength()); dot.setAttribute('cx', String(q.x)); dot.setAttribute('cy', String(q.y)) }
+const tripSay = $$('#trip-say')[0], immich = $$('#immich')[0], vlan = $$('#vlan')[0]
+function trip(p: number) {
+  const t = seg(p, .06, .54), u = seg(p, .6, .96)
+  ride(goDot, goPath, t); ride(bulbDot, bulbPath, Math.min(u, 1 - u) * 2)
+  immich.classList.toggle('hit', t > .98); vlan.classList.toggle('hit', u >= .5)
+  tell(tripSay, p, [[.1, 'A phone outside the house asks for a photo backup.'], [.24, 'The request enters the Cloudflare or Pangolin tunnel.'], [.4, 'Traefik reads the hostname and picks the container.'], [.6, 'Immich answers. The router never opened a port.'], [.78, 'A compromised smart bulb tries for the photos and passwords.'], [1, 'The VLAN boundary stops it.']])
+}
+
+const bbSay = $$('#bb-say')[0], ainuSay = $$('#ainu-say')[0]
 const on: Record<string, (p: number) => void> = {
-  whoami: cloud,
+  ainulindale: p => tell(ainuSay, p, [[.24, 'Seeds: the artists in your own ListenBrainz stats.'], [.48, 'Daily mix: one step out, the hits. 15 tracks.'], [.72, 'Weekly: up to two steps, 30 tracks and a whole album.'], [.86, 'Monthly: up to three steps out, deep cuts. 40 tracks.'], [1, 'Anyone you already play or own is dropped. The rest is fetched in lossless.']]),
+  wrapped: seed,
   valgo: sort,
   benthic: p => tell(bbSay, p, [[.38, 'Crossfade to the next wallpaper.'], [.74, 'Pixel shifting: a slow drift, exaggerated here.'], [1, 'Idle dimming: the background fades until you are back.']]),
-  nargothrond: p => tell(tripSay, p, [[.1, 'A phone outside the house asks for a photo backup.'], [.24, 'The request enters the Cloudflare or Pangolin tunnel.'], [.4, 'Traefik reads the hostname and picks the container.'], [.6, 'Immich answers. The router never opened a port.'], [.78, 'A compromised smart bulb tries for the photos and passwords.'], [1, 'The VLAN boundary stops it.']]),
+  nargothrond: trip,
   labs: bench,
   github: p => { const x = seg(p, YEAR_A, YEAR_B) * last, k = Math.floor(x), f = seg(x - k, .25, .75); showYear(Math.min(last, k + f * f * (3 - 2 * f))) }, // each year rests a moment, then the drum turns on
 }

@@ -1,5 +1,5 @@
 /* Hallmark · shape: a reel of pinned scenes, one piece of work each, a number moved or a miniature played, facts under every scene · genre: playful · theme: custom · job: hire · idea: "systems that hold and screens that move: the numbers move to scale, the motion work plays as a working miniature" · vibe: "Swiss poster in Japandi earth pigments, cut like a title sequence"
- * paper: oklch(94% 0.018 85) · accent: oklch(35% 0.075 256) · display: Archivo (variable width) · body: Hanken Grotesk · hero: the claim at poster size over an index of five pieces, each row a way in · nav: wordmark and one text link, fixed, taking the colour of the scene under it · footer: one line closing the contact field · imagery: working miniatures of the real projects, each with a drawn companion (tiles, a chart, point clouds) · signature: a point cloud that morphs rack, knot, globe and name as you scroll
+ * paper: oklch(94% 0.018 85) · accent: oklch(35% 0.075 256) · display: Archivo (variable width) · body: Hanken Grotesk · hero: the claim at poster size over an index of five pieces, each row a way in · nav: wordmark and one text link, fixed, taking the colour of the scene under it · footer: one line closing the contact field · imagery: working miniatures of the real projects, each with a drawn companion (tiles, a chart, point clouds) · signature: each scene scrubs one working miniature of the real project
  * axes: light/grotesk-heavy/cool · posture: full palette (indigo, ochre, persimmon and moss fields, on washi and sumi) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R3 V5 · weakest: R, the motion budget is spent on purpose; every scene plays one miniature and nothing else, and the prose never moves */
 /* Hallmark · dismissed 58 · the copy is Pietro's own record of the work, carried over; no pinned screen holds more than 40 words */
@@ -84,8 +84,22 @@ h1 .line { display: block; white-space: nowrap; }
 /* figures that fill the stage: the drawing takes the room, its narration line sits under it */
 .fig--fill { align-self: stretch; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--space-sm); }
 
-/* whoami: the point cloud, drawn by main.ts in the field's own ink */
-.cloud { display: block; width: 100%; height: 100%; min-height: 14rem; contain: size; }
+/* ainulindale: the similar-artist graph; each ring of artists comes in with the scroll, then the ones you already know fade */
+.graph { display: block; width: 100%; height: 100%; min-height: 14rem; contain: size; overflow: visible; }
+.graph .ring { opacity: clamp(0, calc((var(--p) - 0.12 - var(--k) * 0.24) * 8), 1); }
+.graph line, .graph .guide { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: 0.45; }
+.graph .guide { stroke-dasharray: 2 7; }
+.graph .node { fill: var(--color-ochre); }
+.graph .known { fill: var(--bg); stroke: currentColor; stroke-width: 2; opacity: calc(1 - 0.75 * clamp(0, calc((var(--p) - 0.86) * 10), 1)); }
+.graph text { fill: currentColor; font: 600 17px var(--font-body); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 6px; }
+
+/* wrapped: one recap slide; main.ts swaps its field, width, alignment and figure style per seed, and the change eases in */
+.slide { container-type: inline-size; display: grid; align-content: center; justify-items: var(--al, start); gap: var(--space-sm); min-height: 14rem; padding: clamp(var(--space-md), 4cqi, var(--space-2xl)); background: var(--bg); color: var(--fg); text-align: var(--al, start); transition: background-color var(--dur-long) var(--ease-out), color var(--dur-long) var(--ease-out); }
+.slide__k { font-size: var(--text-lg); font-weight: 600; }
+.slide__v { font: 800 min(17cqi, 30svh)/0.9 var(--font-display); font-variation-settings: "wdth" var(--w, 100), "wght" 800; letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums lining-nums; transition: font-variation-settings 0.6s var(--ease-out); }
+.slide[data-fx="outline"] .slide__v { color: transparent; -webkit-text-stroke: 2px var(--fg); }
+.slide[data-fx="echo"] .slide__v { text-shadow: 0.05em 0.05em 0 color-mix(in oklab, var(--fg) 35%, transparent), 0.1em 0.1em 0 color-mix(in oklab, var(--fg) 15%, transparent); }
+@media (prefers-reduced-motion: reduce) { .slide, .slide__v { transition: none; } }
 
 /* valgo: 24 bars, each scaled to its value; the pair being compared takes the accent */
 .sort { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-2xs); min-height: 12rem; border-bottom: 2px solid var(--fg); }
@@ -107,13 +121,19 @@ h1 .line { display: block; white-space: nowrap; }
 .fields li { opacity: clamp(0, calc((var(--p) - 0.5) * 12 - (var(--i) - 17)), 1); }
 .fields b { font-family: var(--font-outlier); margin-right: var(--space-sm); }
 
-/* nargothrond: a dot rides each line. The first request arrives; the second meets the VLAN boundary and turns back */
-.trip { display: grid; gap: var(--space-2xl); }
-.hop { --t: clamp(0, calc((var(--p) - 0.06) / 0.48), 1); position: relative; container-type: inline-size; display: flex; justify-content: space-between; gap: var(--space-sm); padding-bottom: var(--space-lg); border-bottom: 2px solid var(--fg); font-size: clamp(var(--text-xs), 2.6vw, var(--text-lg)); font-weight: 600; }
-.hop i { position: absolute; left: 0; bottom: calc(var(--space-xs) * -1 - 1px); width: var(--space-md); height: var(--space-md); border-radius: var(--radius-pill); background: var(--color-ochre); transform: translateX(calc(var(--t) * (100cqi - var(--space-md)))); }
-.hop--no { --u: clamp(0, calc((var(--p) - 0.6) / 0.36), 1); --t: calc(min(var(--u), 1 - var(--u)) * 0.9); }
-.hop--no i { background: var(--color-kaki); }
-.vlan { padding-inline: var(--space-sm); border-inline: 2px solid var(--fg); }
+/* nargothrond: the plan of the house. A solid wall with no port in it, a tunnel laid across it, and a VLAN wall under the apps */
+.plan { display: block; width: 100%; height: 100%; min-height: 14rem; contain: size; }
+.plan rect { fill: none; stroke: currentColor; stroke-width: 2; }
+.plan .barrier { fill: currentColor; stroke: none; transition: fill var(--dur-short) var(--ease-out); }
+.plan .barrier.hit { fill: var(--color-kaki); }
+.plan .app rect { transition: fill var(--dur-short) var(--ease-out); }
+.plan .app.hit rect { fill: var(--color-ochre); }
+.plan .app.hit text { fill: var(--color-ink); }
+.plan text { fill: currentColor; font: 600 18px var(--font-body); }
+.plan .tube { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 6 6; }
+.plan .route { fill: none; stroke: none; }
+.plan .dot { fill: var(--color-ochre); }
+.plan .dot--no { fill: var(--color-kaki); stroke: currentColor; stroke-width: 2; }
 
 /* ports: an odometer, each wheel rolling down to zero a beat after the one before */
 .odo { display: flex; line-height: 1; }
@@ -172,9 +192,6 @@ html:not(.motion) .race__ctl { display: none; }
 .works li { padding-block: var(--space-md) var(--space-lg); border-top: 2px solid var(--fg); }
 .works li > p { margin-top: var(--space-2xs); }
 .works h3 > a, .works h3 > b { font: 600 var(--text-xl)/1.2 var(--font-body); }
-.works li.works__lead { border-top-width: 6px; padding-bottom: var(--space-xl); }
-.works__lead h3 > a { font: 800 var(--text-3xl)/1.05 var(--font-display); letter-spacing: var(--tracking-display); }
-.works__tag { display: block; margin-bottom: var(--space-xs); font: 600 var(--text-sm)/1 var(--font-body); }
 #labs .stage__in { padding-top: var(--section-gap); }
 .bench__note { display: none; }
 
@@ -187,11 +204,10 @@ html:not(.motion) .race__ctl { display: none; }
   .motion .bench__note { display: block; grid-column: 2; align-self: end; max-width: 40rem; }
   .motion .bench .works { display: block; grid-column: 1; grid-row: 1 / -1; align-self: center; counter-reset: bench; }
   .motion .bench .works li { counter-increment: bench; padding: var(--space-3xs) 0; border: 0; }
-  .motion .bench .works li > p, .motion .bench .works__tag { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* still read out, just not drawn twice */
+  .motion .bench .works li > p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* still read out, just not drawn twice */
   .motion .bench .works h3 { display: flex; align-items: baseline; gap: var(--space-sm); opacity: 0.32; transition: opacity 0.35s var(--ease-out), translate 0.5s var(--ease-out); }
   .motion .bench .works h3::before { content: counter(bench, decimal-leading-zero); width: 2ch; font: 600 var(--text-xs)/1 var(--font-body); font-variant-numeric: tabular-nums; }
   .motion .bench .works h3 > a, .motion .bench .works h3 > b { font: 600 var(--text-lg)/1.25 var(--font-body); letter-spacing: 0; }
-  .motion .bench .works__lead h3 > a { font: 800 var(--text-xl)/1.15 var(--font-display); letter-spacing: var(--tracking-display); }
   .motion .bench .works li.is-on h3 { opacity: 1; translate: var(--space-lg) 0; }
   .motion .bench .works li.is-on h3::after { content: ""; order: -1; align-self: center; width: var(--space-md); height: 3px; margin-left: calc(var(--space-lg) * -1); background: var(--fg); }
   .bench__note .num { display: block; font: 800 var(--text-mega-s)/0.86 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
@@ -208,7 +224,6 @@ html:not(.motion) .race__ctl { display: none; }
 .vis path { fill: none; stroke: currentColor; stroke-width: 4; }
 .vis .axis { stroke-width: 2; }
 .vis text { fill: currentColor; font: 600 var(--text-sm)/1 var(--font-body); }
-.styles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: var(--space-2xs); }
 .stats { grid-row: 1 / span 2; align-self: start; }
 
 /* ---------- contact ---------- */
