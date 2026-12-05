@@ -47,7 +47,7 @@
             <tr><th scope="row"><a href="#watts">Idle power</a></th><td>One server, from 85 watts to 17</td></tr>
             <tr><th scope="row"><a href="#ainulindale">Ainulindale</a></th><td>Music discovery that runs itself: five mixes, fetched in lossless, one container</td></tr>
             <tr><th scope="row"><a href="#wrapped">navidrome-wrapped</a></th><td>A year-in-music recap that designs itself, on Unraid Community Apps</td></tr>
-            <tr><th scope="row"><a href="#hitscan">Hitscan Hyperlight</a></th><td>A USB capture, decoded into a Linux driver</td></tr>
+            <tr><th scope="row"><a href="#hitscan">Hitscan Hyperlight</a></th><td>A USB capture, decoded into a Linux driver and merged into OpenMouse</td></tr>
           </tbody>
         </table>
       </div>
@@ -319,12 +319,14 @@
         </div>
       </div></div></div>
       <div class="container notes">
-        <p>The Hitscan Hyperlight is a gaming mouse with no Linux support. I took it from request to a working driver and a drawn device image. The driver and the drawing are submitted and under review.</p>
+        <p>The Hitscan Hyperlight is a gaming mouse with no Linux support. I took it from request to a working driver and a drawn device image, then made it work in OpenMouse, a browser-based control panel for gaming mice, tested on the real mouse wired and through its 2.4 GHz receiver. The libratbag driver and drawing are under review; the OpenMouse support is merged.</p>
         <figure class="vis"><canvas class="mini" data-shape="mouse" role="img" aria-label="A gaming mouse drawn as a cloud of points, turning as the page scrolls"></canvas></figure>
         <ol class="stats">
           <li><b>1</b> <span>Opened the support requests, <a href="https://github.com/libratbag/libratbag/issues/1744" target="_blank" rel="noopener">libratbag 1744</a> and <a href="https://github.com/libratbag/piper/issues/1056" target="_blank" rel="noopener">Piper 1056</a></span></li>
           <li><b>2</b> <span>Rebuilt the undocumented USB protocol from Wireshark captures and wrote the driver in C, <a href="https://github.com/libratbag/libratbag/pull/1873" target="_blank" rel="noopener">libratbag PR 1873</a></span></li>
           <li><b>3</b> <span>Drew the SVG of the mouse for the Piper configuration app, <a href="https://github.com/libratbag/piper/pull/1121" target="_blank" rel="noopener">Piper PR 1121</a></span></li>
+          <li><b>4</b> <span>Checked OpenMouse’s Hitscan driver, recovered from the vendor utility and never run on hardware, against the mouse: Forward and Back were swapped, auto sleep counts in 10-second units and the battery answers on the cable too. Fixed all three and enabled the sleep card, <a href="https://github.com/OpenMouse-Project/openmouse/pull/1831" target="_blank" rel="noopener">OpenMouse PR 1831</a>, merged</span></li>
+          <li><b>5</b> <span>The fixes moved upstream into the protocol package, with the wired and receiver models marked hardware-tested, <a href="https://github.com/OpenMouse-Project/mouse-protocol/pull/362" target="_blank" rel="noopener">mouse-protocol PR 362</a>, merged with me as co-author</span></li>
         </ol>
       </div>
     </section>
