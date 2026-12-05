@@ -47,7 +47,7 @@ const yearBtns = years.map((y, i) => {
 })
 $$('.years')[0].append(...yearBtns)
 
-// the point clouds: a rack, a flower and a mouse, each n points, deterministic so every visit draws the same shape
+// the point clouds: a rack and a flower, each n points, deterministic so every visit draws the same shape
 const N = 1400
 const rnd = (i: number, k = 1) => { const x = Math.sin(i * 12.9898 * k + 78.233) * 43758.5453; return x - Math.floor(x) }
 const shape = (f: (i: number) => number[]) => Array.from({ length: N }, (_, i) => f(i))
@@ -64,23 +64,10 @@ function paint(el: HTMLCanvasElement, n: number, at: (i: number) => number[], a:
     g.fillRect(w / 2 + (x * c + z * s) * sc, h / 2 - Y * sc, d, d)
   }
 }
-// the clouds under the homelab, benthicbloom and openmouse, turning as they pass through the viewport
+// the clouds under the homelab and benthicbloom, turning as they pass through the viewport
 const minis: Record<string, number[][]> = {
   rack: shape(i => { const u = rnd(i) * 4, s = u % 1 * 2 - 1, y = Math.round(rnd(i, 2) * 8) / 4 - 1; return u < 1 ? [s * .55, y, .35] : u < 2 ? [.55, y, s * .35] : u < 3 ? [s * .55, y, -.35] : [-.55, y, s * .35] }),
   bloom: shape(i => { const a = rnd(i) * Math.PI * 2, r = Math.sqrt(rnd(i, 2)), m = .5 + .5 * Math.abs(Math.cos(2.5 * a)); return [r * m * Math.cos(a), .7 * r * r - .35, r * m * Math.sin(a)] }),
-  mouse: shape(i => {
-    const a = rnd(i) * Math.PI * 2, t = rnd(i, 2), m = i % 12
-    const hw = (z: number) => { const c = z / .95; return .47 * (c < -.5 ? Math.sqrt(1 - (2 * c + 1) ** 2) : c > .7 ? (1 - ((c - .7) / .3) ** 4) ** .25 : 1) } // half the width at z: a round palm, straight flanks, a square nose
-    const on = (s: number, z: number) => { const c = z / .95; return [s * hw(z), .42 * Math.sqrt((1 - s * s) * (1 - Math.abs(c) ** (c > 0 ? 4 : 2))) * (1 - .3 * c), z] } // a point on the shell, s from flank to flank
-    if (m === 0) return [(t - .5) * .08, .33 + Math.sin(a) * .07, .58 + Math.cos(a) * .13] // the wheel
-    if (m === 1) return [-.49, .05 + rnd(i, 3) * .1, (i % 24 < 12 ? .11 : -.19) + t * .27] // two side buttons under the thumb
-    if (i % 4 === 2) { // the seams: the wheel channel, the split between the buttons, the arc where they end, the line down each flank
-      const u = rnd(i, 3), e = i % 8 < 4 ? 1 : -1, z = .43 + t * .5
-      return u < .3 ? on(e * .07 / hw(z), z) : u < .45 ? on(0, .13 + t * .3) : u < .8 ? on(e * t * .92, .19 - .06 * (1 - t * t)) : on(e * .92, .19 + t * .62)
-    }
-    const r = i % 5 === 0 ? 1 : Math.sqrt(t), c = r * Math.sin(a)
-    return on(r * Math.cos(a) / Math.sqrt(1 - c * c + 1e-9), c * .95)
-  }),
 }
 const spin = () => $$<HTMLCanvasElement>('.mini').forEach(el => {
   const r = el.getBoundingClientRect(), pts = minis[el.dataset.shape!]
@@ -146,10 +133,6 @@ function sort(p: number) {
 
 // skills: every tile gets its turn, and a corner of its own to fly in from
 $$('.mosaic .tile').forEach((el, i) => { el.style.cssText += `--i:${i};--dx:${(rnd(i, 5) - .5) * 90}vw;--dy:${(rnd(i, 7) - .5) * 90}vh;--rot:${(rnd(i, 9) - .5) * 180}deg` })
-
-// openmouse: each byte and each decoded field needs its place in the queue
-$$('.bytes b, .fields li').forEach((el, i) => el.style.setProperty('--i', String(i)))
-$$('.packet').forEach(el => el.style.setProperty('--n', String(el.querySelectorAll('.bytes b').length)))
 
 // labs: the marker walks the index; the card on the right is rebuilt as text for the piece under it (the list itself stays the readable copy)
 const benchItems = $$('#labs .works li'), benchNote = $$('.bench__note')[0]

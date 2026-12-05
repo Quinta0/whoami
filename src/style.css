@@ -114,15 +114,49 @@ h1 .line { display: block; white-space: nowrap; }
 .wall span { grid-area: 1 / 1; font: 400 clamp(2.25rem, 10vw, 10rem)/0.95 var(--font-display); letter-spacing: var(--tracking-display); opacity: calc(1 - var(--x)); }
 .wall span + span { opacity: var(--x); }
 
-/* openmouse: the reply bytes arrive one at a time, then each field is named */
-.packet { display: grid; gap: var(--space-lg); }
-.bytes { display: flex; flex-wrap: wrap; gap: 0.15em 0.5em; font: 400 clamp(1.25rem, 3.1vw, 3rem)/1.2 var(--font-outlier); }
-.bytes b, .fields b { font-weight: 400; }
-.bytes b { opacity: calc(clamp(0, calc(var(--p) * 40 - var(--i)), 1) * (1 - 0.55 * clamp(0, calc((var(--p) - 0.5) * 10), 1))); }
-.bytes .k { color: var(--paint); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; opacity: clamp(0, calc(var(--p) * 40 - var(--i)), 1); }
-.fields { display: grid; gap: var(--space-xs); font-size: var(--text-lg); }
-.fields li { opacity: clamp(0, calc((var(--p) - 0.5) * 12 - (var(--i) - var(--n, 0))), 1); }
-.fields b { font-family: var(--font-outlier); margin-right: var(--space-sm); color: var(--paint); }
+/* openmouse: a spec sheet. The drawing inks itself in, then the leaders reach out to what the hardware corrected: the side buttons swap names, the battery and the sleep timer get read */
+.spec { align-self: stretch; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--space-sm); min-height: 0; }
+.spec__sheet { --g: clamp(0, calc((var(--p) - 0.02) / 0.3), 1); position: relative; align-self: center; justify-self: center; width: min(100%, calc((100svh - 20rem) * 2)); aspect-ratio: 2 / 1; container-type: inline-size;
+  background: radial-gradient(circle, var(--line-strong) 0.75px, transparent 1.25px) center / 24px 24px; }
+.spec__sheet::before { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, transparent 55%, var(--bg)); pointer-events: none; }
+.spec__mouse { position: absolute; left: 38.8%; top: 7.87%; width: 22.4%; height: 85.87%; overflow: visible; }
+.spec__mouse :is(path, rect) { fill: none; stroke: var(--fg); stroke-width: 5.5; stroke-dasharray: 1 1; /* user units of the drawing: about 1.25 px at desktop size */
+  stroke-dashoffset: calc(1 - clamp(0, calc(var(--g) * 1.6 - var(--i) * 0.05), 1)); }
+.spec__mouse path:first-child { fill: var(--bg); stroke-width: 7.5; }
+.spec__leaders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* each callout has its moment, --at: the side buttons, then the battery, then the sleep record */
+.spec__leaders g, .spec__notes li { --t: clamp(0, calc((var(--p) - var(--at)) / 0.1), 1); }
+.spec__leaders path { fill: none; stroke: var(--paint); stroke-width: 1.25; stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--t)); }
+.spec__leaders rect { fill: var(--paint); opacity: var(--t); }
+.spec__notes li { position: absolute; top: var(--y); display: grid; gap: 2px; width: 24%; transform: translateY(-50%); opacity: var(--t); }
+.spec__l { right: calc(100% - var(--x)); justify-items: end; text-align: right; padding-right: 0.75cqi; }
+.spec__r { left: var(--x); padding-left: 0.75cqi; }
+.spec__notes code { font: 400 max(11px, 0.95cqi)/1.3 var(--font-outlier); color: var(--paint); }
+.spec__r span { font-size: max(var(--text-sm), 1.2cqi); line-height: 1.35; color: var(--muted); }
+/* the swap: the old name is struck and steps back, the hardware's name arrives beside it */
+.spec__swap { --s: clamp(0, calc((var(--p) - 0.46) / 0.12), 1); display: inline-flex; gap: 0.35em; align-items: baseline; font: 400 max(1.25rem, 2.6cqi)/1 var(--font-display); letter-spacing: var(--tracking-display); }
+.spec__swap del { text-decoration: none; color: var(--muted); opacity: calc(1 - 0.55 * var(--s)); background: linear-gradient(var(--paint) 0 0) left 55% / calc(var(--s) * 100%) 1.5px no-repeat; }
+.spec__swap ins { text-decoration: none; color: var(--paint); opacity: var(--s); }
+.spec figcaption { justify-self: center; }
+/* the two merges: the pull request numbers set large, like plate numbers */
+.merges { grid-column: 7 / -1; grid-row: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); align-self: start; }
+.merges a { display: grid; align-content: start; gap: var(--space-xs); height: 100%; padding-top: var(--space-md); border-top: 1px solid var(--fg); text-decoration: none; }
+.merges__n { font: 400 clamp(3.5rem, 7.5vw, 7rem)/0.9 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums lining-nums; }
+.merges__n::before { content: "#"; color: var(--paint); }
+.merges__repo { font: 500 11px/16px var(--font-body); letter-spacing: 0.14em; text-transform: uppercase; }
+.merges__what { color: var(--muted); }
+.merges a:hover .merges__n { text-decoration: underline 2px var(--paint); text-underline-offset: 0.08em; }
+@media (max-width: 60rem) {
+  .spec__sheet { width: 100%; aspect-ratio: auto; display: grid; gap: var(--space-md); background: none; }
+  .spec__sheet::before, .spec__leaders { display: none; }
+  .spec__mouse { position: static; justify-self: center; width: auto; height: 34svh; }
+  .spec__notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--gap-columns); }
+  .spec__notes li { position: static; width: auto; transform: none; padding: 0; justify-items: start; text-align: left; }
+  .spec__notes code { font-size: 11px; }
+  .spec__swap { flex-wrap: wrap; column-gap: 0.3em; font-size: var(--text-2xl); }
+  .merges { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (max-width: 40rem) { .merges { grid-template-columns: minmax(0, 1fr); } }
 
 /* nargothrond: the plan of the house. A solid wall with no port in it, a tunnel laid across it, and a VLAN wall under the apps */
 .plan { display: block; width: 100%; height: 100%; min-height: 14rem; contain: size; }
