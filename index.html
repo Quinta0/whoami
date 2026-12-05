@@ -47,7 +47,7 @@
             <tr><th scope="row"><a href="#watts">Idle power</a></th><td>One server, from 85 watts to 17</td></tr>
             <tr><th scope="row"><a href="#ainulindale">Ainulindale</a></th><td>Music discovery that runs itself: five mixes, fetched in lossless, one container</td></tr>
             <tr><th scope="row"><a href="#wrapped">navidrome-wrapped</a></th><td>A year-in-music recap that designs itself, on Unraid Community Apps</td></tr>
-            <tr><th scope="row"><a href="#hitscan">Hitscan Hyperlight</a></th><td>A USB capture, decoded into a Linux driver and merged into OpenMouse</td></tr>
+            <tr><th scope="row"><a href="#openmouse">OpenMouse</a></th><td>Hitscan Hyperlight support, checked on the mouse and merged</td></tr>
           </tbody>
         </table>
       </div>
@@ -304,30 +304,28 @@
       </div>
     </section>
 
-    <section class="scene f-paper p-infrared" id="hitscan">
+    <section class="scene f-paper p-infrared" id="openmouse">
       <div class="track"><div class="stage"><div class="container stage__in">
-        <h2>From a USB capture to a Linux driver.</h2>
+        <h2>Read from a utility, checked on the mouse.</h2>
         <div class="fig packet" aria-hidden="true">
-          <p class="bytes"><b class="k">08</b><b class="k">01</b><b>00</b><b>00</b><b>00</b><b class="k">08</b><b>00</b><b>00</b><b>00</b><b>00</b><b>00</b><b>00</b><b>00</b><b>00</b><b>00</b><b>00</b><b class="k">44</b></p>
+          <p class="bytes"><b class="k">3c</b><b class="k">01</b><b class="k">0f</b><b class="k">a3</b></p>
           <ol class="fields">
-            <li><b>08</b> report id</li>
-            <li><b>01</b> opcode, firmware version</li>
-            <li><b>08</b> constant for this opcode</li>
-            <li><b>44</b> checksum: all 17 bytes sum to 0x55</li>
+            <li><b>3c</b> battery, 60 percent</li>
+            <li><b>01</b> charging: the mouse answers on the cable too</li>
+            <li><b>0f a3</b> 4003 millivolts</li>
           </ol>
-          <p class="unit">The firmware-version request, as the driver sends it.</p>
+          <p class="unit">The Hyperlight’s battery reply, over the cable.</p>
         </div>
       </div></div></div>
       <div class="container notes">
-        <p>The Hitscan Hyperlight is a gaming mouse with no Linux support. I took it from request to a working driver and a drawn device image, then made it work in OpenMouse, a browser-based control panel for gaming mice, tested on the real mouse wired and through its 2.4 GHz receiver. The libratbag driver and drawing are under review; the OpenMouse support is merged.</p>
+        <p><a href="https://github.com/OpenMouse-Project/openmouse" target="_blank" rel="noopener">OpenMouse</a> is a browser-based control panel for gaming mice. Its Hitscan driver had been recovered from the vendor utility and had never run on a real mouse. I tested it on a Hitscan Hyperlight, wired and through its 2.4 GHz receiver, fixed what the hardware disagreed with, and the support is now merged.</p>
         <figure class="vis"><canvas class="mini" data-shape="mouse" role="img" aria-label="A gaming mouse drawn as a cloud of points, turning as the page scrolls"></canvas></figure>
-        <ol class="stats">
-          <li><b>1</b> <span>Opened the support requests, <a href="https://github.com/libratbag/libratbag/issues/1744" target="_blank" rel="noopener">libratbag 1744</a> and <a href="https://github.com/libratbag/piper/issues/1056" target="_blank" rel="noopener">Piper 1056</a></span></li>
-          <li><b>2</b> <span>Rebuilt the undocumented USB protocol from Wireshark captures and wrote the driver in C, <a href="https://github.com/libratbag/libratbag/pull/1873" target="_blank" rel="noopener">libratbag PR 1873</a></span></li>
-          <li><b>3</b> <span>Drew the SVG of the mouse for the Piper configuration app, <a href="https://github.com/libratbag/piper/pull/1121" target="_blank" rel="noopener">Piper PR 1121</a></span></li>
-          <li><b>4</b> <span>Checked OpenMouse’s Hitscan driver, recovered from the vendor utility and never run on hardware, against the mouse: Forward and Back were swapped, auto sleep counts in 10-second units and the battery answers on the cable too. Fixed all three and enabled the sleep card, <a href="https://github.com/OpenMouse-Project/openmouse/pull/1831" target="_blank" rel="noopener">OpenMouse PR 1831</a>, merged</span></li>
-          <li><b>5</b> <span>The fixes moved upstream into the protocol package, with the wired and receiver models marked hardware-tested, <a href="https://github.com/OpenMouse-Project/mouse-protocol/pull/362" target="_blank" rel="noopener">mouse-protocol PR 362</a>, merged with me as co-author</span></li>
-        </ol>
+        <ul class="stats">
+          <li><b>Swap</b> <span>Forward and Back were reversed: the factory flash holds Forward at 0x6c and Back at 0x70</span></li>
+          <li><b>Sleep</b> <span>the auto-sleep record counts in 10-second units, so the sleep card now shows, with the utility’s own menu from 10 seconds to 30 minutes</span></li>
+          <li><b>Battery</b> <span>read on the cable as well as wireless; a wired mouse that stays silent is not asked again</span></li>
+          <li><b>Merged</b> <span><a href="https://github.com/OpenMouse-Project/openmouse/pull/1831" target="_blank" rel="noopener">OpenMouse PR 1831</a>, then moved upstream into the protocol package with me as co-author, <a href="https://github.com/OpenMouse-Project/mouse-protocol/pull/362" target="_blank" rel="noopener">mouse-protocol PR 362</a></span></li>
+        </ul>
       </div>
     </section>
 
@@ -369,6 +367,7 @@
         <ul class="works">
           <li class="lb"><h3><a href="https://github.com/Vysp3r/ProtonPlus/pull/1260" target="_blank" rel="noopener">ProtonPlus, PR 1260</a> <a href="https://github.com/Vysp3r/ProtonPlus/pull/1341" target="_blank" rel="noopener">and 1341</a></h3><p>Diagnostics for incomplete Steam compatibility tools, after tracing crashes in the Steam Linux Runtime to unwritten manifest files. Then about 160 fewer lines of Vala: hand-rolled copies swapped for Gee and the language, dead classes and single-use indirection removed, no change in behaviour. Both merged.</p></li>
           <li class="lb"><h3><a href="https://github.com/Recol/DLSS-Updater/pull/283" target="_blank" rel="noopener">DLSS-Updater, four PRs</a></h3><p>Version chips for DLSS, FSR and XeSS on game cards, backed by <a href="https://github.com/Recol/DLSS-Updater-DLLs/pull/3" target="_blank" rel="noopener">a version manifest</a> in the DLL repository, plus button, hover and alignment fixes, all merged. Two bug reports there as well, one <a href="https://github.com/Recol/DLSS-Updater/issues/240" target="_blank" rel="noopener">traced to a Windows-only os.O_BINARY</a> that broke every update on Linux; both fixed.</p></li>
+          <li class="lb"><h3><a href="https://github.com/libratbag/libratbag/pull/1873" target="_blank" rel="noopener">libratbag, PR 1873</a> <a href="https://github.com/libratbag/piper/pull/1121" target="_blank" rel="noopener">and Piper, PR 1121</a></h3><p>Linux support for the Hitscan Hyperlight, which had none. Opened the requests (<a href="https://github.com/libratbag/libratbag/issues/1744" target="_blank" rel="noopener">libratbag 1744</a>, <a href="https://github.com/libratbag/piper/issues/1056" target="_blank" rel="noopener">Piper 1056</a>), rebuilt the undocumented USB protocol from Wireshark captures, wrote the driver in C and drew the mouse’s SVG for Piper. Under review.</p></li>
           <li class="lb"><h3><a href="https://github.com/Sultech/simple-taskbar/pull/41" target="_blank" rel="noopener">Simple Taskbar, PR 41</a></h3><p>Italian and German translations for the GNOME Shell taskbar, merged.</p></li>
           <li class="lb"><h3><a href="https://github.com/optiscaler/OptiScaler/issues/882" target="_blank" rel="noopener">OptiScaler, issue 882</a></h3><p>FSR on Vulkan failing in DOOM: The Dark Ages on an RX 9070 XT under RADV, reported down to a queue-family mismatch; closed once it was traced to extensions Wine and Proton do not have yet.</p></li>
           <li class="lb"><h3><a href="https://github.com/wllclngn/PANDEMONIUM/issues/18" target="_blank" rel="noopener">scx_pandemonium, issue 18</a></h3><p>A whole-system hang under a sched_ext scheduler, reported down to the starved per-CPU kworkers.</p></li>

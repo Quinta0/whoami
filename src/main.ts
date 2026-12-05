@@ -64,7 +64,7 @@ function paint(el: HTMLCanvasElement, n: number, at: (i: number) => number[], a:
     g.fillRect(w / 2 + (x * c + z * s) * sc, h / 2 - Y * sc, d, d)
   }
 }
-// the clouds under the homelab, benthicbloom and hitscan, turning as they pass through the viewport
+// the clouds under the homelab, benthicbloom and openmouse, turning as they pass through the viewport
 const minis: Record<string, number[][]> = {
   rack: shape(i => { const u = rnd(i) * 4, s = u % 1 * 2 - 1, y = Math.round(rnd(i, 2) * 8) / 4 - 1; return u < 1 ? [s * .55, y, .35] : u < 2 ? [.55, y, s * .35] : u < 3 ? [s * .55, y, -.35] : [-.55, y, s * .35] }),
   bloom: shape(i => { const a = rnd(i) * Math.PI * 2, r = Math.sqrt(rnd(i, 2)), m = .5 + .5 * Math.abs(Math.cos(2.5 * a)); return [r * m * Math.cos(a), .7 * r * r - .35, r * m * Math.sin(a)] }),
@@ -147,8 +147,9 @@ function sort(p: number) {
 // skills: every tile gets its turn, and a corner of its own to fly in from
 $$('.mosaic .tile').forEach((el, i) => { el.style.cssText += `--i:${i};--dx:${(rnd(i, 5) - .5) * 90}vw;--dy:${(rnd(i, 7) - .5) * 90}vh;--rot:${(rnd(i, 9) - .5) * 180}deg` })
 
-// hitscan: each byte and each decoded field needs its place in the queue
+// openmouse: each byte and each decoded field needs its place in the queue
 $$('.bytes b, .fields li').forEach((el, i) => el.style.setProperty('--i', String(i)))
+$$('.packet').forEach(el => el.style.setProperty('--n', String(el.querySelectorAll('.bytes b').length)))
 
 // labs: the marker walks the index; the card on the right is rebuilt as text for the piece under it (the list itself stays the readable copy)
 const benchItems = $$('#labs .works li'), benchNote = $$('.bench__note')[0]

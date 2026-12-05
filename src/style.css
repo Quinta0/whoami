@@ -114,14 +114,14 @@ h1 .line { display: block; white-space: nowrap; }
 .wall span { grid-area: 1 / 1; font: 400 clamp(2.25rem, 10vw, 10rem)/0.95 var(--font-display); letter-spacing: var(--tracking-display); opacity: calc(1 - var(--x)); }
 .wall span + span { opacity: var(--x); }
 
-/* hitscan: the 17 bytes arrive one at a time, then the four the driver cares about are named */
+/* openmouse: the reply bytes arrive one at a time, then each field is named */
 .packet { display: grid; gap: var(--space-lg); }
 .bytes { display: flex; flex-wrap: wrap; gap: 0.15em 0.5em; font: 400 clamp(1.25rem, 3.1vw, 3rem)/1.2 var(--font-outlier); }
 .bytes b, .fields b { font-weight: 400; }
 .bytes b { opacity: calc(clamp(0, calc(var(--p) * 40 - var(--i)), 1) * (1 - 0.55 * clamp(0, calc((var(--p) - 0.5) * 10), 1))); }
 .bytes .k { color: var(--paint); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; opacity: clamp(0, calc(var(--p) * 40 - var(--i)), 1); }
 .fields { display: grid; gap: var(--space-xs); font-size: var(--text-lg); }
-.fields li { opacity: clamp(0, calc((var(--p) - 0.5) * 12 - (var(--i) - 17)), 1); }
+.fields li { opacity: clamp(0, calc((var(--p) - 0.5) * 12 - (var(--i) - var(--n, 0))), 1); }
 .fields b { font-family: var(--font-outlier); margin-right: var(--space-sm); color: var(--paint); }
 
 /* nargothrond: the plan of the house. A solid wall with no port in it, a tunnel laid across it, and a VLAN wall under the apps */
