@@ -339,3 +339,5 @@ html:not(.js) .ascii { display: none; }
 .notes > .key { grid-column: 1 / span 5; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); font-size: var(--text-sm); color: var(--muted); }
 .key li { display: inline-flex; align-items: center; gap: var(--space-xs); }
 @media (max-width: 60rem) { .notes > .key { grid-column: 1 / -1; } }
+/* get: the install button, with the image's live download count beside it */
+.notes > .get { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); font-size: var(--text-sm); color: var(--muted); }

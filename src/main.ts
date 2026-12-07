@@ -258,3 +258,11 @@ if (motion) {
   seen.observe($$('.race')[0])
 
 }
+
+// download counts come from the worker's /downloads; without it (vite dev) the counts stay hidden
+fetch('/downloads').then(r => r.json()).then((n: Record<string, number | null>) => {
+  for (const el of $$('[data-dl]')) {
+    const v = n[el.dataset.dl!]
+    if (v) { el.textContent = `${v.toLocaleString('en')} downloads`; el.hidden = false }
+  }
+}).catch(() => {})

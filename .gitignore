@@ -31,3 +31,6 @@ yarn-error.log*
 
 # CVs and reference letter carry a phone number and third-party details
 /cv
+
+# wrangler dev local state
+/.wrangler
