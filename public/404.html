@@ -3,72 +3,125 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 — Pietro Quintavalle</title>
+  <title>404, Pietro Quintavalle</title>
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#120e0a" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141821'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%23eef0f3'%3EPQ%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0F2420" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@400;500&family=Martian+Mono:wdth,wght@75..87,400..600&family=Noto+Sans+Runic&display=swap" rel="stylesheet" />
+  <!-- One file answers every missing address, so it holds both styles and shows the one last used; the mountain if none.
+       It is served as it is, outside the build, so its few colours are copied from index.html and src/tokens.css -->
+  <script>
+    { let look; try { look = localStorage.getItem('look') } catch {}
+      if (look ? look === 'paper' : /^\/classic/.test(location.pathname)) document.documentElement.className = 'paper' }
+  </script>
   <style>
-    :root{
-      --bg:#120e0a; --fg:#efe3c8; --muted:#a39679; --amber:#ee5230; --line:rgba(239,227,200,.18);
-      --display:'Syne',"Helvetica Neue",Arial,sans-serif;
-      --body:'IBM Plex Sans',"Segoe UI",system-ui,sans-serif;
-    }
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-decoration:none}
-    ::selection{background:var(--amber);color:#fff}
-    :focus-visible{outline:2px solid var(--amber);outline-offset:4px}
-
-    .grain{position:fixed;inset:-100%;z-index:1;pointer-events:none;opacity:.05;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      animation:grain 1.2s steps(6) infinite}
-    @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
-
-    nav{position:fixed;top:0;left:0;right:0;z-index:20;padding:22px clamp(20px,4vw,56px);font-size:14px;font-weight:500}
-    nav a{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:17px}
-
-    main{position:relative;z-index:2;min-height:100vh;padding:20vh clamp(20px,6vw,120px) 12vh;display:flex;flex-direction:column;justify-content:center}
-    .wrap{max-width:1180px;width:100%;margin:0 auto}
-    .intro{font-size:15px;color:var(--muted);margin-bottom:2.2em;max-width:44ch}
-    h1{font-family:var(--display);font-size:clamp(96px,22vw,320px);font-weight:800;line-height:.86;letter-spacing:-.05em;overflow:hidden;padding-bottom:.06em}
-    h1 span{display:inline-block;transform-origin:0 100%;animation:rise 1.1s cubic-bezier(.16,1,.3,1) both}
-    h1 span:nth-child(2){animation-delay:.08s;color:var(--amber)}
-    h1 span:nth-child(3){animation-delay:.16s}
-    @keyframes rise{from{transform:translateY(115%) rotate(6deg);opacity:0}}
-    .lead{font-family:var(--display);font-weight:700;font-size:clamp(24px,3vw,40px);letter-spacing:-.02em;line-height:1.1;margin-top:5vh;max-width:22ch}
-    .dim{color:var(--muted);max-width:52ch;margin-top:18px}
-    .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:48px}
-    .links a{padding:14px 22px;border:1px solid var(--line);border-radius:999px;font-size:15px;font-weight:500;transition:border-color .3s,background .3s}
-    .links a:hover,.links a:focus-visible{border-color:var(--fg);background:rgba(20,24,33,.05)}
-    .links a:first-child{border-color:var(--fg)}
-
-    .status{position:fixed;left:clamp(20px,4vw,56px);bottom:26px;z-index:20;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:12px}
-    .status i{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px rgba(200,106,0,.6);animation:blink 2.4s infinite}
-    @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-
-    @media (prefers-reduced-motion:reduce){ .grain,.status i,h1 span{animation:none} }
+    :root { --bg: #0F2420; --fg: #F6EBD3; --soft: #B9C4B4; --line: #47706A; --gold: #E0AE55; --stone: #17342E; --rock: #23524A; --lit: #4C8E7D; --fire: #FFB23E; --focus: #F2D55C; --mono: "Martian Mono", ui-monospace, monospace; --serif: "Instrument Serif", Georgia, serif; --sans: Jost, system-ui, sans-serif; --rune: "Noto Sans Runic", "Segoe UI Historic", serif; }
+    .paper { --bg: #FDFBF2; --fg: #111314; --soft: #34454C; --line: #848E8E; --lit: #1C4286; --rock: #B6BFC1; --focus: #1C4286; }
+    * { box-sizing: border-box; margin: 0; }
+    html { background: var(--bg); } html, body { overflow-x: clip; }
+    body { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; gap: 32px; padding: 20px max(20px, calc((100% - 1200px) / 2)) 28px; color: var(--fg); font: 400 .9375rem/1.65 var(--mono); font-stretch: 87%; }
+    .paper body { font: 400 1.0625rem/1.55 var(--sans); }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+    a { color: inherit; text-underline-offset: .25em; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .home { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; } .paper .home { font-weight: 500; }
+    main { align-self: center; } .paper main.p { align-self: end; }
+    html:not(.paper) .p, .paper .m { display: none !important; }
+    p { max-width: 46ch; color: var(--soft); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 2px solid var(--fg); border-radius: 0; background: none; color: var(--fg); font: 500 .875rem/1 var(--mono); font-stretch: 87%; text-decoration: none; cursor: pointer; transition: transform 120ms; }
+    .btn:hover { transform: translateY(-3px); } .btn:active { transform: none; }
+    .btn.full { background: var(--fg); color: var(--bg); }
+    .paper .btn { min-height: 44px; border: 1px solid var(--line); border-radius: 999px; font: 500 .8125rem/1 var(--sans); } .paper .btn.full { border-color: var(--fg); }
+    footer { font-size: .8125rem; } footer button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--soft); font: inherit; text-decoration: underline 1px; text-underline-offset: .25em; cursor: pointer; }
+    /* the mountain: the doors, and nothing behind them */
+    .m.in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px 72px; align-items: center; }
+    .words { display: grid; gap: 24px; justify-items: start; }
+    .m h1 { font-size: clamp(2rem, 4.6vw, 3.75rem); font-weight: 600; font-stretch: 75%; line-height: 1.08; letter-spacing: -.045em; text-wrap: balance; }
+    input { width: 10rem; min-height: 48px; padding: 0 12px; border: 2px solid var(--line); border-radius: 0; background: var(--bg); color: var(--fg); font: 500 1rem var(--mono); }
+    .said { min-height: 3.3em; color: var(--fg); }
+    svg { display: block; width: 100%; max-height: 66svh; overflow: visible; }
+    svg :is(path, polygon) { fill: none; stroke: var(--gold); stroke-width: 2; } svg .st { fill: var(--stone); } svg .solid { fill: var(--gold); stroke: none; } svg text { font-family: var(--rune); fill: var(--gold); }
+    .behind path { fill: var(--bg); stroke: none; } svg .behind text { font: 600 76px var(--mono); font-stretch: 75%; letter-spacing: -4px; fill: var(--fire); opacity: 0; transition: opacity 900ms 500ms; } .open .behind text { opacity: 1; }
+    .leaf { transition: transform 1400ms cubic-bezier(.6, 0, .2, 1); } .leaf.l { transform-origin: 56px 0; } .leaf.r { transform-origin: 244px 0; } .open .leaf { transform: scaleX(.14); }
+    .inlay { opacity: .5; } .open .inlay { opacity: 1; }
+    /* paper and ink: the number, large */
+    .p.in { display: grid; gap: 24px; justify-items: start; }
+    .n { font: 400 clamp(9rem, min(46vw, 56svh), 30rem)/.8 var(--serif); letter-spacing: -.02em; margin-left: -.03em; }
+    .p h1 { font: 400 clamp(2rem, 4.6vw, 4.5rem)/1 var(--serif); letter-spacing: -.02em; }
+    @media (max-width: 760px) { .m.in { grid-template-columns: minmax(0, 1fr); } svg { max-height: 30svh; } .doors { order: -1; } .m.in { gap: 24px; } .words { gap: 16px; } body { gap: 16px; padding-top: 8px; } }
+    @media (prefers-reduced-motion: reduce) { .btn, .leaf, svg .behind text { transition: none; } .btn:hover { transform: none; } }
   </style>
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
-  <nav><a href="/" aria-label="Home">PQ</a></nav>
+  <canvas aria-hidden="true"></canvas>
+  <a class="home m" href="/">Pietro Quintavalle</a>
+  <a class="home p" href="/classic">Pietro Quintavalle</a>
 
-  <main>
-    <div class="wrap">
-      <p class="intro">Error 404. Nothing is mounted at this path.</p>
-      <h1 aria-label="404"><span aria-hidden="true">4</span><span aria-hidden="true">0</span><span aria-hidden="true">4</span></h1>
-      <p class="lead">Empty slot in the rack.</p>
-      <p class="dim">The page you asked for doesn't exist, or it moved when the site did. Everything that matters is one click away.</p>
-      <div class="links">
-        <a href="/">Back to the portfolio</a>
-        <a href="/#contact">Get in touch</a>
-      </div>
+  <main class="m in">
+    <div class="words">
+      <h1>404. This road does not go through the mountain.</h1>
+      <p>The page does not exist, or it moved when the site did.</p>
+      <div class="row"><a class="btn full" href="/">Back to the mountain</a><a class="btn" href="/#lake">Get in touch</a></div>
+      <form class="row"><label for="word">Try the password</label><input id="word" type="text" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" required /><button class="btn">Speak</button></form>
+      <p class="said" role="status">It is the Elvish word for friend.</p>
     </div>
+    <div class="doors"><svg viewBox="0 0 300 340" aria-hidden="true">
+      <path class="st" fill-rule="evenodd" d="M8 340V116L52 52L106 12H194L248 52L292 116V340H244V132L214 84L176 58H124L86 84L56 132V340Z"/><path d="M56 340V132L86 84L124 58H176L214 84L244 132V340"/><path id="arch" class="thin" style="stroke:none" d="M28 336V124L66 68L112 34H188L234 68L272 124V336"/>
+      <text font-size="19" letter-spacing="3"><textPath href="#arch" startOffset="50%" text-anchor="middle" >ᚾᚩ᛫ᚱᚩᚪᛞ᛫ᚻᛖᚱᛖ ᛭ ᚷᚩ᛫ᛒᚪᚳᚳ ᛭ ᚾᚩ᛫ᚱᚩᚪᛞ᛫ᚻᛖᚱᛖ</textPath></text>
+      <g class="behind"><path d="M56 340V132L86 84L124 58H176L214 84L244 132V340Z"/><text x="150" y="225" text-anchor="middle">404</text></g>
+      <g class="leaf l"><path class="st" d="M56 340V132L86 84L124 58H150V340Z"/><path class="inlay" d="M100 320V150M100 300L76 272M100 300L124 272M100 268L76 236M100 268L124 236M100 234L76 200M100 234L124 200M100 200L82 174M100 200L118 174M100 150L92 162L100 138L108 162Z"/><g class="inlay"><polygon class="solid" points="143.0,96.0 136.0,96.8 137.9,99.9 134.8,98.0 134.0,105.0 133.2,98.0 130.1,99.9 132.0,96.8 125.0,96.0 132.0,95.2 130.1,92.1 133.2,94.0 134.0,87.0 134.8,94.0 137.9,92.1 136.0,95.2"/><polygon class="solid" points="115.0,112.0 109.6,112.6 111.1,115.1 108.6,113.6 108.0,119.0 107.4,113.6 104.9,115.1 106.4,112.6 101.0,112.0 106.4,111.4 104.9,108.9 107.4,110.4 108.0,105.0 108.6,110.4 111.1,108.9 109.6,111.4"/><polygon class="solid" points="91.0,136.0 85.6,136.6 87.1,139.1 84.6,137.6 84.0,143.0 83.4,137.6 80.9,139.1 82.4,136.6 77.0,136.0 82.4,135.4 80.9,132.9 83.4,134.4 84.0,129.0 84.6,134.4 87.1,132.9 85.6,135.4"/><path d="M150 214H128L122 224H138V240H128V250H150M150 178H130V194H150"/></g></g>
+      <g class="leaf r"><path class="st" d="M244 340V132L214 84L176 58H150V340Z"/><path class="inlay" d="M200 320V150M200 300L176 272M200 300L224 272M200 268L176 236M200 268L224 236M200 234L176 200M200 234L224 200M200 200L182 174M200 200L218 174M200 150L192 162L200 138L208 162Z"/><g class="inlay"><polygon class="solid" points="175.0,96.0 168.0,96.8 169.9,99.9 166.8,98.0 166.0,105.0 165.2,98.0 162.1,99.9 164.0,96.8 157.0,96.0 164.0,95.2 162.1,92.1 165.2,94.0 166.0,87.0 166.8,94.0 169.9,92.1 168.0,95.2"/><polygon class="solid" points="199.0,112.0 193.6,112.6 195.1,115.1 192.6,113.6 192.0,119.0 191.4,113.6 188.9,115.1 190.4,112.6 185.0,112.0 190.4,111.4 188.9,108.9 191.4,110.4 192.0,105.0 192.6,110.4 195.1,108.9 193.6,111.4"/><polygon class="solid" points="223.0,136.0 217.6,136.6 219.1,139.1 216.6,137.6 216.0,143.0 215.4,137.6 212.9,139.1 214.4,136.6 209.0,136.0 214.4,135.4 212.9,132.9 215.4,134.4 216.0,129.0 216.6,134.4 219.1,132.9 217.6,135.4"/><path d="M150 214H172L178 224H162V240H172V250H150M150 178H170V194H150M150 194V214"/></g></g>
+    </svg></div>
   </main>
 
-  <div class="status" aria-hidden="true"><i></i>No link on this port</div>
+  <main class="p in">
+    <div class="n" aria-hidden="true">404</div>
+    <h1>Nothing answers at this address.</h1>
+    <p>The page does not exist, or it moved when the site did.</p>
+    <div class="row"><a class="btn full" href="/classic">Back to the portfolio</a><a class="btn" href="/classic#contact">Get in touch</a></div>
+  </main>
+
+  <footer><button type="button"><span class="m">See this in paper and ink</span><span class="p">See this under the mountain</span></button></footer>
+
+  <script>
+  {
+    const root = document.documentElement, $ = q => document.querySelector(q), cv = $('canvas'), g = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const clamp = x => Math.min(1, Math.max(0, x)), col = n => getComputedStyle(root).getPropertyValue(n).trim()
+    const hash = (x, y) => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296 }
+    const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), s = t => t * t * (3 - 2 * t), u = s(x - i), v = s(y - j), a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v }
+    let mouse = { x: -999, y: -999 }, ripples = [], next = 1, last = 0, free = []
+    const paper = () => root.classList.contains('paper')
+    // the rock, with the pointer for a lantern; it stays clear of the words and the doors
+    const rock = () => {
+      g.font = '400 13px ' + col('--mono'); g.textBaseline = 'top'
+      const cw = g.measureText('M').width, dim = col('--rock'), lit = col('--lit')
+      for (let y = 0; y * 16 < innerHeight; y++) { const a = [], b = []; for (let x = 0; x * cw < innerWidth; x++) {
+        const px = x * cw, py = y * 16, v = noise(x / 11, y / 5) * .65 + noise(x / 3 + 9, y / 2) * .35, c = free.some(r => px > r.left - 28 && px < r.right + 20 && py > r.top - 28 && py < r.bottom + 14) ? ' ' : ' ..::--=+*%'[Math.min(10, Math.floor(v * 12))]
+        const near = Math.hypot(px - mouse.x, py - mouse.y) < 170; a.push(near ? ' ' : c); b.push(near ? c : ' ')
+      } g.fillStyle = dim; g.fillText(a.join(''), 0, y * 16); g.fillStyle = lit; g.fillText(b.join(''), 0, y * 16) }
+    }
+    // the lattice of the paper style's opening: strokes that turn as a ripple passes
+    const lattice = t => {
+      if (!still && t > next) { ripples.push({ x: innerWidth * (.4 + Math.random() * .6), y: innerHeight * Math.random() * .6, t }); next = t + 4 }
+      ripples = ripples.filter(r => (t - r.t) * 300 < innerWidth + innerHeight).slice(-6); const ink = col('--rock'), lit = col('--lit'); g.lineWidth = 1.25
+      for (let y = 88; y < innerHeight * .72; y += 16) for (let x = innerWidth * .42; x < innerWidth - 20; x += 16) {
+        if (free.some(r => x > r.left - 12 && x < r.right + 12 && y > r.top - 12 && y < r.bottom + 12)) continue
+        let p = clamp(1 - Math.hypot(x - mouse.x, y - mouse.y) / 110); for (const r of ripples) { const d = Math.abs(Math.hypot(x - r.x, y - r.y) - (t - r.t) * 300); if (d < 70) p += .5 + .5 * Math.cos(d / 70 * Math.PI) }
+        p = Math.min(1, p); const a = p * Math.PI, c = Math.cos(a) * 3, s = Math.sin(a) * 3
+        g.globalAlpha = Math.max(.15 + .75 * (x / innerWidth - .42) / .58, p); g.strokeStyle = p > .15 ? lit : ink; g.beginPath(); g.moveTo(x - c + s, y - s - c); g.lineTo(x - c - s, y - s + c); g.lineTo(x + c - s, y + s + c); g.stroke()
+      } g.globalAlpha = 1
+    }
+    const paint = now => { const k = Math.min(2, devicePixelRatio); if (cv.width !== Math.round(innerWidth * k) || cv.height !== Math.round(innerHeight * k)) { cv.width = Math.round(innerWidth * k); cv.height = Math.round(innerHeight * k) } g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, innerWidth, innerHeight); free = [...document.querySelectorAll('.home, .words, .doors, .n, main.p > :not(.n), footer button')].map(e => e.getBoundingClientRect()).filter(r => r.width); paper() ? lattice(now / 1000) : rock() }
+    const loop = now => { requestAnimationFrame(loop); if (now - last > 32) { last = now; paint(now) } }
+    if (still) { const once = () => requestAnimationFrame(paint); once(); addEventListener('resize', once); addEventListener('scroll', once, { passive: true }); document.fonts.ready.then(once) } else requestAnimationFrame(loop)
+    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse = { x: e.clientX, y: e.clientY }; if (still) requestAnimationFrame(paint) } }, { passive: true })
+    addEventListener('pointerdown', e => { if (!still) ripples.push({ x: e.clientX, y: e.clientY, t: performance.now() / 1000 }) })
+    $('form').onsubmit = e => { e.preventDefault(); const w = $('#word').value.trim().toLowerCase(), ok = w === 'mellon'; $('.doors').classList.toggle('open', ok); $('.said').textContent = ok ? 'The doors open. There is still nothing behind them.' : w === 'friend' ? 'So close. Say it in Elvish.' : 'The doors do not move.' }
+    const tint = () => { $('meta[name=theme-color]').content = col('--bg') }; tint()
+    $('footer button').onclick = () => { root.classList.toggle('paper'); try { localStorage.setItem('look', paper() ? 'paper' : 'mountain') } catch {} tint(); if (still) requestAnimationFrame(paint) }
+  }
+  </script>
 </body>
 </html>

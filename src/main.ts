@@ -13,6 +13,60 @@ const fmt = (n: number) => Math.round(n).toLocaleString('en-US')
 const pair = (s: string) => s.split(',').map(Number) as [number, number]
 const tell = (el: HTMLElement, p: number, lines: [number, string][]) => { el.textContent = lines.find(l => p <= l[0])![1] }
 
+// hands on: a control plays its miniature once in real time; the next scroll takes the timeline back
+let playing = 0
+const play = (ms: number, f: (t: number) => void) => {
+  const id = ++playing, t0 = performance.now()
+  if (!motion) return f(1)
+  const tick = () => { if (id !== playing) return; const t = clamp((performance.now() - t0) / ms); f(t); if (t < 1) requestAnimationFrame(tick) }
+  tick()
+}
+const live = (text: string) => { $$('#live')[0].textContent = text } // what a control did, for screen readers; the scrubbed captions stay silent
+
+// draws a canvas every frame while it is on screen; without motion, once
+type Draw = (g: CanvasRenderingContext2D, w: number, h: number, t: number) => void
+function onScreen(el: HTMLCanvasElement, draw: Draw) {
+  const g = el.getContext('2d')!
+  const once = () => {
+    const w = el.clientWidth, h = el.clientHeight, dpr = Math.min(2, devicePixelRatio)
+    if (el.width !== Math.round(w * dpr) || el.height !== Math.round(h * dpr)) { el.width = Math.round(w * dpr); el.height = Math.round(h * dpr) }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h)
+    draw(g, w, h, motion ? performance.now() / 1000 : 0)
+  }
+  if (!motion) { once(); addEventListener('resize', once); return }
+  let id = 0
+  const loop = () => { once(); id = requestAnimationFrame(loop) }
+  new IntersectionObserver(es => { cancelAnimationFrame(id); if (es[es.length - 1].isIntersecting) loop() }).observe(el)
+}
+
+// hero: a lattice of small L strokes. It holds still until a ripple crosses it: one every few seconds, one wherever you press, and the strokes near the pointer lean away
+{
+  const el = $$<HTMLCanvasElement>('.field')[0], hero = $$('.hero')[0], css = getComputedStyle(el), still = css.color, lit = css.getPropertyValue('--paint')
+  const CELL = 16, SPEED = 300, WIDTH = 70 // px between strokes, px a second, px from the front of a ripple to its tail
+  let ripples: { x: number; y: number; t: number }[] = [], mouse = { x: -999, y: -999 }, next = 0
+  const at = (e: PointerEvent) => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top } }
+  hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mouse = at(e) })
+  hero.addEventListener('pointerleave', () => { mouse = { x: -999, y: -999 } })
+  hero.addEventListener('pointerdown', e => { ripples.push({ ...at(e), t: performance.now() / 1000 }) })
+  onScreen(el, (g, w, h, t) => {
+    if (motion && t > next) { if (next) ripples.push({ x: w * Math.random(), y: h * Math.random(), t }); next = t + (next ? 4 : 1.2) }
+    ripples = ripples.filter(r => (t - r.t) * SPEED < w + h + WIDTH).slice(-6)
+    const cols = Math.floor(w / CELL), rows = Math.floor(h / CELL)
+    g.lineWidth = 1.25
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const x = (i + .5) * CELL, y = (j + .5) * CELL
+      let push = 0
+      for (const r of ripples) { const d = Math.abs(Math.hypot(x - r.x, y - r.y) - (t - r.t) * SPEED); if (d < WIDTH) push += .5 + .5 * Math.cos(d / WIDTH * Math.PI) }
+      const near = clamp(1 - Math.hypot(x - mouse.x, y - mouse.y) / 110)
+      push = Math.min(1, push + near)
+      const a = push * Math.PI, c = Math.cos(a) * 3, s = Math.sin(a) * 3
+      g.globalAlpha = Math.max(.15 + .75 * i / cols, push)
+      g.strokeStyle = push > .15 ? lit : still
+      g.beginPath(); g.moveTo(x - c + s, y - s - c); g.lineTo(x - c - s, y - s + c); g.lineTo(x + c - s, y + s + c); g.stroke()
+    }
+  })
+}
+
 // github: one calendar a year, each on a face of a drum; yr is the face in front, and may sit between two years while it turns
 const data = contrib.years as Record<string, { total: number; weeks: number[][] }>, years = Object.keys(data), last = years.length - 1
 const total = $$('#total')[0], totalUnit = $$('#total-unit')[0], drum = $$('.drum')[0]
@@ -111,20 +165,42 @@ if (motion) { // the water only runs while the drawing is on screen
 }
 
 // valgo: an insertion sort that runs once and records every step; p then replays the record, forwards or back
-const sorter = $$('.sort')[0], say = $$('#say')[0], steps: { a: number[]; hot: number[]; say: string }[] = []
+const sorter = $$('.sort')[0], say = $$('#say')[0]
+type Step = { a: number[]; hot: number[]; say: string }
 sorter.append(...Array.from({ length: 24 }, () => document.createElement('i')))
 const bars = $$('i', sorter)
-{
-  const a = bars.map((_, i) => (i * 7 + 3) % bars.length + 1)
-  const snap = (hot: number[], line: string) => steps.push({ a: [...a], hot, say: line })
-  for (let i = 1; i < a.length; i++) for (let j = i; j > 0; j--) {
+function record(name: string, a: number[]) {
+  const steps: Step[] = [], snap = (hot: number[], line: string) => steps.push({ a: [...a], hot, say: line })
+  const swap = (i: number, j: number, line: string) => { [a[i], a[j]] = [a[j], a[i]]; snap([i, j], line) }
+  if (name === 'quick') {
+    const part = (lo: number, hi: number) => {
+      if (lo >= hi) return
+      let k = lo
+      for (let j = lo; j < hi; j++) { snap([j, hi], `Comparing ${a[j]} with the pivot, ${a[hi]}.`); if (a[j] < a[hi]) { if (j !== k) swap(k, j, `${a[j]} is below the pivot, so it moves left.`); k++ } }
+      if (k !== hi) swap(k, hi, `The pivot, ${a[hi]}, drops into its place.`)
+      part(lo, k - 1); part(k + 1, hi)
+    }
+    part(0, a.length - 1)
+  } else for (let i = 1; i < a.length; i++) for (let j = i; j > 0; j--) {
     snap([j - 1, j], `Comparing ${a[j - 1]} and ${a[j]}.`)
     if (a[j - 1] <= a[j]) break
-    ;[a[j - 1], a[j]] = [a[j], a[j - 1]]
-    snap([j - 1, j], `${a[j]} is larger, so they swap.`)
+    swap(j - 1, j, `${a[j - 1]} is larger, so they swap.`)
   }
-  snap([], `Sorted: ${a.length} values in ${steps.length} recorded steps.`)
+  snap([], `${name === 'quick' ? 'Quicksort' : 'Insertion sort'}: ${a.length} values in ${steps.length} recorded steps.`)
+  return steps
 }
+let steps = record('insertion', bars.map((_, i) => (i * 7 + 3) % bars.length + 1))
+const shuffled = () => { const a = bars.map((_, i) => i + 1); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
+let order = shuffled() // both buttons sort the same shuffle, so their step counts compare
+const tried = new Set<string>()
+$$('[data-sort]').forEach(btn => { btn.onclick = () => {
+  const name = btn.dataset.sort!
+  if (tried.has(name)) { order = shuffled(); tried.clear() }
+  tried.add(name)
+  steps = record(name, [...order])
+  live(steps[steps.length - 1].say)
+  play(steps.length * 22, t => sort(.05 + t * .85))
+} })
 function sort(p: number) {
   const s = steps[Math.round(seg(p, .05, .9) * (steps.length - 1))]
   bars.forEach((b, i) => { b.style.transform = `scaleY(${s.a[i] / bars.length})`; b.classList.toggle('hot', s.hot.includes(i)) })
@@ -133,6 +209,25 @@ function sort(p: number) {
 
 // skills: every tile gets its turn, and a corner of its own to fly in from
 $$('.mosaic .tile').forEach((el, i) => { el.style.cssText += `--i:${i};--dx:${(rnd(i, 5) - .5) * 90}vw;--dy:${(rnd(i, 7) - .5) * 90}vh;--rot:${(rnd(i, 9) - .5) * 180}deg` })
+
+// skills: the buttons light one kind of tile; on a phone the tiles are too small for their detail, so a tap sets it under the mosaic
+$$('.key button').forEach(btn => { btn.onclick = () => {
+  const on = btn.getAttribute('aria-pressed') !== 'true'
+  $$('.key button').forEach(b => b.setAttribute('aria-pressed', String(on && b === btn)))
+  if (on) $$('.mosaic')[0].dataset.show = btn.dataset.k; else delete $$('.mosaic')[0].dataset.show
+} })
+{
+  const small = matchMedia('(max-width: 64rem), (max-height: 46rem)'), tiles = $$('.mosaic .tile'), out = $$('#skill-say')[0]
+  const reach = () => tiles.forEach(el => { if (small.matches) el.tabIndex = 0; else el.removeAttribute('tabindex') })
+  reach(); small.addEventListener('change', reach)
+  const pick = (e: Event) => {
+    const el = (e.target as Element).closest<HTMLElement>('.tile')
+    if (!el || !small.matches) return
+    tiles.forEach(x => x.classList.toggle('is-on', x === el))
+    out.textContent = `${el.querySelector('b')!.textContent}: ${el.querySelector('small')!.textContent}.`
+  }
+  $$('.mosaic')[0].addEventListener('click', pick); $$('.mosaic')[0].addEventListener('focusin', pick)
+}
 
 // labs: the marker walks the index; the card on the right is rebuilt as text for the piece under it (the list itself stays the readable copy)
 const benchItems = $$('#labs .works li'), benchNote = $$('.bench__note')[0]
@@ -172,27 +267,120 @@ let inner = [{ x: 0, y: 0, a: 0 }]
   inner = ring
 })
 
-// wrapped: one slide, re-dressed by five seeds as the scroll runs: a Wada paint, roman or italic, an alignment and a number style
+// wrapped: the whole look is read out of the seed's own digits, so a seed always gives the same slide. The scroll runs five of them; the button rolls more
 const slide = $$('.slide')[0], seedSay = $$('#seed-say')[0]
-const looks = [['4f1a', 'infrared', 'normal', 'start', 'solid'], ['b83c', 'tigereye', 'italic', 'center', 'outline'], ['e051', 'paper', 'normal', 'end', 'echo'], ['97d2', 'structural', 'italic', 'start', 'outline'], ['2c6e', 'nori', 'normal', 'center', 'solid']] as const
-const names: Record<string, string> = { infrared: 'infrared', tigereye: 'tiger eye', paper: 'washi', structural: 'structural', nori: 'nori' }
-function seed(p: number) {
-  const [id, field, fs, al, fx] = looks[Math.min(looks.length - 1, Math.floor(seg(p, .05, .95) * looks.length))]
-  slide.className = `slide f-${field}`; slide.dataset.fx = fx; slide.style.cssText = `--fs:${fs};--al:${al}`
-  seedSay.textContent = `Seed ${id}: ${names[field]}, ${fs === 'italic' ? 'italic' : 'roman'}, ${fx} figures.`
+const paints = [['infrared', 'infrared'], ['tigereye', 'tiger eye'], ['paper', 'washi'], ['structural', 'structural'], ['nori', 'nori']]
+const seeds = ['1e00', '4a93', '7c44', 'aa53', 'd844']
+let seedNow = ''
+function dress(id: string) {
+  if (id === seedNow) return
+  seedNow = id
+  const n = parseInt(id, 16), [field, name] = paints[n % 5], italic = (n >> 4) % 2, fx = ['solid', 'outline', 'echo'][(n >> 9) % 3]
+  slide.className = `slide f-${field}`; slide.dataset.fx = fx; slide.style.cssText = `--fs:${italic ? 'italic' : 'normal'};--al:${['start', 'center', 'end'][(n >> 6) % 3]}`
+  seedSay.textContent = `Seed ${id}: ${name}, ${italic ? 'italic' : 'roman'}, ${fx} figures.`
+}
+const seed = (p: number) => dress(seeds[Math.min(seeds.length - 1, Math.floor(seg(p, .05, .95) * seeds.length))])
+$$('#roll')[0].onclick = () => {
+  let id: string
+  do id = Math.floor(Math.random() * 65536).toString(16).padStart(4, '0'); while (parseInt(id, 16) % 5 === parseInt(seedNow, 16) % 5) // always a new paint
+  dress(id); live(seedSay.textContent!)
+  if (motion) $$('.slide__v')[0].animate([{ opacity: 0, translate: '0 .25em' }, { opacity: 1, translate: '0 0' }], { duration: 360, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' })
 }
 
-// nargothrond: a dot rides each route on the plan. The request reaches Immich; the bulb meets the VLAN boundary and turns back
-const [goPath, bulbPath] = ['#go', '#bulb'].map(q => $$(q)[0] as unknown as SVGPathElement), [goDot, bulbDot] = $$('.plan .dot')
+// nargothrond: a dot rides each route on the plan. The request reaches its container; the bulb meets the VLAN boundary and turns back.
+// The plan is drawn twice, wide and upright, and the CSS shows one; both are kept in step so a rotated phone is right at once
+const plans = $$('.plan').map(el => ({ paths: [...el.querySelectorAll<SVGPathElement>('.route')], dots: [...el.querySelectorAll('.dot')], apps: $$('.app', el), vlan: $$('.vlan', el)[0] }))
 const ride = (dot: Element, path: SVGPathElement, t: number) => { const q = path.getPointAtLength(t * path.getTotalLength()); dot.setAttribute('cx', String(q.x)); dot.setAttribute('cy', String(q.y)) }
-const tripSay = $$('#trip-say')[0], immich = $$('#immich')[0], vlan = $$('#vlan')[0]
+const tripSay = $$('#trip-say')[0]
+let target = ''
+function aim(app: string) {
+  if (app === target) return
+  target = app
+  for (const pl of plans) pl.paths[0].setAttribute('d', pl.apps.find(a => a.dataset.app === app)!.dataset.d!)
+}
+function draw(t: number, u: number) { // t: the request's trip, u: the bulb's
+  for (const pl of plans) {
+    ride(pl.dots[0], pl.paths[0], t); ride(pl.dots[1], pl.paths[1], Math.min(u, 1 - u) * 2)
+    pl.apps.forEach(a => a.classList.toggle('hit', t > .98 && a.dataset.app === target)); pl.vlan.classList.toggle('hit', u >= .5)
+  }
+}
 function trip(p: number) {
-  const t = seg(p, .06, .54), u = seg(p, .6, .96)
-  ride(goDot, goPath, t); ride(bulbDot, bulbPath, Math.min(u, 1 - u) * 2)
-  immich.classList.toggle('hit', t > .98); vlan.classList.toggle('hit', u >= .5)
+  aim('Immich'); draw(seg(p, .06, .54), seg(p, .6, .96))
   tell(tripSay, p, [[.1, 'A phone outside the house asks for a photo backup.'], [.24, 'The request enters the Cloudflare or Pangolin tunnel.'], [.4, 'Traefik reads the hostname and picks the container.'], [.6, 'Immich answers. The router never opened a port.'], [.78, 'A compromised smart bulb tries for the photos and passwords.'], [1, 'The VLAN boundary stops it.']])
 }
+$$('[data-send]').forEach(btn => { btn.onclick = () => {
+  const app = btn.dataset.send!
+  if (app) aim(app)
+  live(app ? `${app} answers. The router never opened a port.` : 'The VLAN boundary stops the bulb.')
+  play(app ? 1800 : 1400, t => {
+    if (app) { draw(t, 0); tell(tripSay, t, [[.4, 'Into the tunnel, past a router with nothing open.'], [.98, `Traefik reads the hostname and picks ${app}.`], [1, `${app} answers. The router never opened a port.`]]) }
+    else { draw(0, t); tell(tripSay, t, [[.5, 'The bulb tries for the photos and passwords.'], [1, 'The VLAN boundary stops it.']]) }
+  })
+} })
 
+// ports: knock on any of them
+const SERVICES: Record<number, string> = { 21: 'FTP', 22: 'SSH', 25: 'SMTP', 53: 'DNS', 80: 'HTTP', 443: 'HTTPS', 445: 'SMB', 3306: 'MySQL', 3389: 'RDP', 5432: 'PostgreSQL', 8080: 'HTTP', 32400: 'Plex' }
+$$<HTMLFormElement>('.knock')[0].onsubmit = e => {
+  e.preventDefault()
+  const n = $$<HTMLInputElement>('#port')[0].valueAsNumber
+  $$('.knock .caption')[0].textContent = `Port ${n}${SERVICES[n] ? `, ${SERVICES[n]}` : ''}: no answer.`
+  if (motion) $$('.odo')[0].animate([{ translate: '0' }, { translate: '-.03em' }, { translate: '.02em' }, { translate: '0' }], { duration: 220 })
+}
+
+// watts: 68 W less, every hour of the year, at your own price of power
+$$<HTMLInputElement>('#kwh')[0].oninput = e => {
+  const chf = (e.target as HTMLInputElement).valueAsNumber / 100
+  $$('.price output')[0].textContent = `At CHF ${chf.toFixed(2)} a kWh, 68 watts less saves about CHF ${Math.round((85 - 17) * 8.76 * chf)} a year.`
+}
+
+// contact: copy the address
+$$('#copy')[0].onclick = async e => {
+  const btn = e.currentTarget as HTMLElement
+  const ok = await navigator.clipboard.writeText($$('.mail')[0].textContent!).then(() => true, () => false)
+  btn.textContent = ok ? 'Copied' : 'Could not copy; select it above'
+  live(btn.textContent)
+  setTimeout(() => { btn.textContent = 'Copy the address' }, 2500)
+}
+
+// benthicbloom: two wallpapers that really move, a tide and a bloom
+const walls: Record<string, Draw> = {
+  tide: (g, w, h, t) => {
+    g.fillStyle = '#004F46'; g.fillRect(0, 0, w, h); g.strokeStyle = '#EBD3A2'; g.lineWidth = 1.5
+    for (let r = 0; r < 16; r++) {
+      const y0 = h * (.22 + r * .055), amp = h * (.02 + r * .004)
+      g.beginPath()
+      for (let x = -4; x <= w + 8; x += 8) { const u = x / Math.max(w, 600) * 6; g.lineTo(x, y0 - amp * (Math.sin(u * 1.7 + r * .9 + t * .7) + Math.sin(u * 3.1 - r * 1.3 - t * .5)) * (.4 + .6 * Math.sin(x / w * Math.PI))) }
+      g.stroke(); g.lineTo(w + 8, h + 8); g.lineTo(-4, h + 8); g.fill() // each ridge hides the ones behind it
+    }
+  },
+  bloom: (g, w, h, t) => {
+    g.fillStyle = '#1C4286'; g.fillRect(0, 0, w, h); g.fillStyle = '#F5ECC2'
+    const R = Math.min(w, h) * .42
+    for (let i = 0; i < 700; i++) {
+      const u = Math.sqrt(i / 700), a = i * 2.39996 + t * .12, r = R * u * (1 + .07 * Math.sin(t * .9 - u * 7)), d = 1 + 3.2 * u
+      g.beginPath(); g.arc(w / 2 + Math.cos(a) * r, h / 2 + Math.sin(a) * r, d, 0, 7); g.fill()
+    }
+  },
+}
+$$<HTMLCanvasElement>('[data-wall]').forEach(el => onScreen(el, walls[el.dataset.wall!]))
+
+// the index: built from the headings, so it cannot fall out of step with the page
+const index = $$<HTMLDialogElement>('#index')[0]
+const entries = $$('main > section[id]').filter(s => s.id !== 'top').map(s => {
+  const [of, ...title] = [...s.querySelector('h2')!.childNodes].map(n => n.textContent!.trim()).filter(Boolean)
+  const li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('b'), small = document.createElement('small')
+  a.href = `#${s.id}`; b.textContent = of; small.textContent = title.join(' '); a.append(b, ' ', small); li.append(a)
+  a.onclick = () => index.close()
+  $$('ol', index)[0].append(li)
+  return { s, a }
+})
+$$('#index-open')[0].onclick = () => {
+  const here = entries.filter(x => x.s.getBoundingClientRect().top <= innerHeight / 2).pop()
+  entries.forEach(x => { if (x === here) x.a.setAttribute('aria-current', 'location'); else x.a.removeAttribute('aria-current') })
+  index.showModal()
+}
+
+// what each scene does with its p
 const bbSay = $$('#bb-say')[0], ainuSay = $$('#ainu-say')[0]
 const on: Record<string, (p: number) => void> = {
   ainulindale: p => tell(ainuSay, p, [[.24, 'Seeds: the artists in your own ListenBrainz stats.'], [.48, 'Daily mix: one step out, the hits. 15 tracks.'], [.72, 'Weekly: up to two steps, 30 tracks and a whole album.'], [.86, 'Monthly: up to three steps out, deep cuts. 40 tracks.'], [1, 'Anyone you already play or own is dropped. The rest is fetched in lossless.']]),
@@ -214,7 +402,7 @@ if (motion) {
   })
 
   const fields = $$('main > section').map(el => ({ el, field: [...el.classList].filter(c => /^(f-|p-|night$)/.test(c)).join(' ') }))
-  const nav = $$('.nav')[0]
+  const nav = $$('.nav')[0], tint = document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!
   const scenes = $$('.hero, .track, .contact').map(box => ({ box, host: box.closest<HTMLElement>('section')!, p: -1, e: '', enter: box.classList.contains('contact'),
     counts: $$('[data-count]', box).map(el => ({ el, v: pair(el.dataset.count!), r: pair(el.dataset.range!) })),
   }))
@@ -227,17 +415,17 @@ if (motion) {
     for (const s of scenes) {
       const r = s.box.getBoundingClientRect(), span = r.height - vh
       if (!s.enter) { const e = clamp(1 - r.top / vh).toFixed(3); if (e !== s.e) s.host.style.setProperty('--e', s.e = e) } // 0..1 as the scene comes up into view
-      const to = s.enter ? clamp(1 - r.top / vh) : clamp(-r.top / (span > 50 ? span : vh))
+      const to = s.enter ? clamp(1 - r.top / vh) : s.host.classList.contains('hero') ? clamp(-r.top / vh) : span > 50 ? clamp(-r.top / span) : clamp(1 - r.top / vh) // a scene that is not pinned (phones, low windows) plays as it comes up
       const p = s.p < 0 || Math.abs(to - s.p) < .0005 ? to : s.p + (to - s.p) * .22 // a little glide, so a mouse wheel does not step
       if (p === s.p) continue
       if (p !== to) moving = true
-      s.p = p
+      s.p = p; playing++ // the scroll has the timeline again
       s.host.style.setProperty('--p', p.toFixed(4))
       for (const c of s.counts) c.el.textContent = fmt(c.v[0] + (c.v[1] - c.v[0]) * seg(p, c.r[0], c.r[1]))
       on[s.host.id]?.(p)
     }
     const under = fields.find(f => { const r = f.el.getBoundingClientRect(); return r.top <= 36 && r.bottom > 36 })
-    if (under && nav.className !== `nav ${under.field}`) nav.className = `nav ${under.field}` // the nav takes the scene's field and paint
+    if (under && nav.className !== `nav ${under.field}`) { nav.className = `nav ${under.field}`; tint.content = getComputedStyle(under.el).getPropertyValue('--bg').trim() } // the nav takes the scene's field and paint
     root.style.setProperty('--scroll', (scrollY / Math.max(1, root.scrollHeight - vh)).toFixed(4))
     if (moving) kick()
   }

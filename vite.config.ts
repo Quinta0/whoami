@@ -1,3 +1,4 @@
 import { defineConfig } from 'vite'
 
-export default defineConfig({})
+// two pages: the mountain at /, the classic style at /classic
+export default defineConfig({ base: './', build: { rolldownOptions: { input: ['index.html', 'classic.html'] } } })

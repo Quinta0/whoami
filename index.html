@@ -1,422 +1,939 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pietro Quintavalle, infrastructure and systems engineer</title>
-  <meta name="description" content="Pietro Quintavalle is an infrastructure and systems engineer in Ticino, Switzerland, and a creative developer: Linux servers, zero-trust networks, performance work on a live game server, and interactive motion built in code." />
-  <meta name="author" content="Pietro Quintavalle" />
-  <meta name="theme-color" content="#FDFBF2" />
-  <meta property="og:title" content="Pietro Quintavalle, infrastructure and systems engineer" />
-  <meta property="og:description" content="Systems that hold, screens that move: 747 milliseconds to 66 on a live game server, 85 watts to 17, and motion built in code." />
-  <meta property="og:site_name" content="Pietro Quintavalle" />
-  <meta property="og:type" content="website" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FDFBF2'/%3E%3Crect x='12' y='12' width='14' height='40' fill='%23111314'/%3E%3Crect x='38' y='48' width='14' height='4' fill='%231C4286'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet" />
-  <!-- motion only runs for people who have not asked for less of it; without this script the page is the finished, still layout -->
-  <script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pietro Quintavalle, infrastructure and systems engineer</title>
+<meta name="description" content="Pietro Quintavalle, infrastructure and systems engineer in Ticino: a portfolio drawn in characters, from the mountain down.">
+<meta name="author" content="Pietro Quintavalle">
+<meta name="theme-color" content="#EE9A60">
+<meta property="og:title" content="Pietro Quintavalle, infrastructure and systems engineer">
+<meta property="og:description" content="Under this mountain, four servers. A portfolio drawn in characters, from the peak down to the mirror lake.">
+<meta property="og:site_name" content="Pietro Quintavalle">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://me.quintahomelab.org/">
+<meta property="og:image" content="https://me.quintahomelab.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A lonely mountain in ASCII art at dusk, with a lit gate at its foot">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://me.quintahomelab.org/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23EE9A60'/%3E%3Cpath d='M2 64L34 8L62 64Z' fill='%230F2420'/%3E%3Cpath d='M26 64V48L34 40L42 48V64Z' fill='%23E0AE55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,300..700&family=Noto+Sans+Runic&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · theme: custom · idea: "the homelab is named after a hidden city of Tolkien's, so the page is a dwarf-mountain you climb down: vectors for what was built, characters for what lives in it" · vibe: "Erebor at dusk, Moria by lantern" · paper: green stone #0F2420 cooling to blue #131A33 with depth, under an amber sky · accent: gold #E0AE55, inlay · display and body: Martian Mono · hero: claim in the sky, the mountain rising beside it · posture: full palette, one colour per chamber · nav: name, a list of chambers, one action · footer: the lake at the bottom · job: hire · signature: the rock is computed around the text, and the cursor is the lantern
+ * Hallmark · pre-emit critique: P5 H4 E4 S5 R3 V5 · weakest: R, every chamber moves; each one moves only its own fact and stops off screen
+ * Hallmark · dismissed 40 · .btn.full sets amber on green stone through --ink, about 7:1; the lint read the fallback
+ * Hallmark · dismissed 58 · skills, background and the Tolkien credits were asked for; no chamber passes about 80 words
+ * Hallmark · waive 26b · no control here is ever disabled · every button and field on the page always works */
+:root {
+  --color-ground: #0F2420; --color-deep: #131A33; --color-sky: #EE9A60; --color-gold: #E0AE55; --color-text: #F6EBD3; --color-soft: #B9C4B4; --color-line: #47706A; --color-stone: #17342E; --color-stone-deep: #1C2547; --stone: var(--color-stone);
+  --color-far: #A9603F; --color-rock: #23524A; --color-rock-deep: #2D3868; --color-lit: #4C8E7D; --color-lit-deep: #6474B4; --color-fire: #FFB23E; --color-ember: #E2502E; --color-water: #86D3C6; --color-gem: #F2D55C; --color-void: #050409;
+  --color-paper: #FDFBF2; --color-ink: #111314; --color-blue: #1C4286; --color-tiger: #AE5224; --color-nori: #004F46; --font-classic: "Instrument Serif", Georgia, serif; /* the other style, for its card */
+  --font-body: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace; --font-display: var(--font-body); --font-rune: "Noto Sans Runic", "Segoe UI Historic", serif;
+  --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 72px; --space-3xl: 176px;
+  --nav: 60px; --wide: 1200px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-padding-top: calc(var(--nav) + var(--space-xl)); background: var(--color-ground); }
+body { margin: 0; position: relative; background: var(--color-ground); color: var(--color-text); font: 400 1rem/1.65 var(--font-body); font-stretch: 87%; -webkit-font-smoothing: antialiased; }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2 { font: 600 1rem/1.08 var(--font-display); font-stretch: 75%; letter-spacing: -0.045em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h1 { font-size: clamp(2.25rem, 5.4vw, 4.75rem); max-width: 14ch; }
+h2 { font-size: clamp(1.75rem, 3.6vw, 3.1rem); }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--color-gem); outline-offset: 3px; }
+canvas { position: absolute; inset: 0 auto auto 0; z-index: 0; pointer-events: none; }
+.skip { position: absolute; left: var(--space-md); top: -80px; z-index: 9; padding: var(--space-sm); background: var(--color-text); color: var(--color-ground); }
+.skip:focus { top: var(--space-md); }
+
+header { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; gap: var(--space-lg); height: var(--nav); padding-inline: max(var(--space-md), calc((100% - var(--wide)) / 2)); background: var(--color-sky); color: var(--color-ground); font-size: 0.875rem; }
+.under header { background: var(--color-ground); color: var(--color-text); border-bottom: 1px solid var(--color-line); }
+header > a, summary { display: inline-flex; align-items: center; min-height: 44px; }
+header > a:first-child { margin-right: auto; font-weight: 700; white-space: nowrap; text-decoration: none; }
+summary { cursor: pointer; list-style: none; text-decoration: underline 1px; text-underline-offset: 0.25em; }
+summary::-webkit-details-marker { display: none; }
+details { position: relative; }
+details ul { max-height: calc(100svh - var(--nav)); overflow-y: auto; margin: 0; position: absolute; right: 0; top: 100%; width: 17rem; padding: var(--space-xs) var(--space-md); background: var(--color-text); color: var(--color-ground); }
+details li a { display: block; padding: var(--space-sm) 0; text-decoration: none; }
+details li a:hover { text-decoration: underline 3px; }
+
+main { position: relative; z-index: 1; }
+.hero { position: relative; min-height: max(100svh, 38rem); padding: calc(var(--nav) + 8svh) max(var(--space-md), calc((100% - var(--wide)) / 2)) 0; background: var(--color-sky); color: var(--color-ground); }
+.js .hero { background: none; }
+.hero > div { width: fit-content; max-width: 40rem; display: grid; gap: var(--space-lg); }
+.hero p { max-width: 32ch; font-size: 1.0625rem; font-weight: 500; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: 2px solid var(--ink, var(--color-text)); border-radius: 0; background: none; color: var(--ink, var(--color-text)); font: 500 0.875rem/1 var(--font-body); font-stretch: 87%; text-decoration: none; cursor: pointer; transition: transform 120ms; }
+.hero .btn { --ink: var(--color-ground); }
+.btn.full { background: var(--ink, var(--color-text)); color: var(--color-sky); }
+.room .btn.full { color: var(--color-ground); }
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: none; }
+
+/* a room is a box; the script reads its place and cuts the rock around it */
+.room { width: min(100% - 2 * var(--space-md), var(--wide)); margin: var(--space-3xl) auto 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl) var(--space-2xl); align-items: center; padding: var(--space-md); }
+.room:first-of-type { margin-top: 112px; }
+.room.flip > .say { order: 2; } .room.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.room.tall { grid-template-columns: minmax(0, 1fr); }
+.say { display: grid; gap: var(--space-lg); align-content: center; }
+.say > p { max-width: 52ch; font-size: 0.9375rem; color: var(--color-soft); }
+.art { position: relative; height: 26rem; touch-action: pan-y; }
+/* what was built, in gold line on stone; the characters live behind and between */
+.art svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+svg :is(path, line, circle, polygon) { fill: none; stroke: var(--color-gold); stroke-width: 2; vector-effect: non-scaling-stroke; }
+svg .st { fill: var(--stone); } svg .thin { stroke-width: 1; opacity: 0.65; } svg .solid { fill: var(--color-gold); stroke: none; }
+svg text { font-family: var(--font-rune); fill: var(--color-gold); }
+#mine, #deep, #strings, #book, #openmouse, #armoury, #bench, #seam, #road, #lake { --stone: var(--color-stone-deep); }
+.lintel { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--space-md); align-items: center; font: 400 1.25rem/1 var(--font-rune); letter-spacing: 0.12em; color: var(--color-gold); }
+.lintel svg { width: 100%; height: 22px; }
+.room.flip > .lintel { order: -1; }
+#moongate { position: absolute; bottom: 0; translate: -50% 0; width: clamp(150px, 19vw, 270px); height: auto; aspect-ratio: 270 / 230; overflow: visible; }
+#moongate .st { fill: var(--color-stone); }
+html:not(.js) #moongate { display: none; }
+.leaf { transition: transform 1400ms cubic-bezier(0.6, 0, 0.2, 1); } .leaf.l { transform-origin: 56px 0; } .leaf.r { transform-origin: 244px 0; } /* the hinges, in the drawing's own units */
+.open .leaf { transform: scaleX(0.14); }
+.inlay { opacity: var(--near, 0.4); } .open .inlay { opacity: 1; }
+.bridge { height: 0; }
+.star { animation: glint 4s ease-in-out infinite; } .star:nth-of-type(2n) { animation-delay: -1.3s; } .star:nth-of-type(3n) { animation-delay: -2.6s; }
+@keyframes glint { 50% { opacity: 0.35; } }
+.ringset { display: grid; gap: var(--space-md); align-content: start; } .ringset h3 { margin: 0; font: 600 1.125rem/1.3 var(--font-body); font-stretch: 75%; } .ringset > p { font-size: 0.875rem; color: var(--color-soft); }
+.rings { display: grid; gap: var(--space-lg) var(--space-md); }
+.elves .rings, .men .rings { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dwarves .rings { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.rings svg { display: block; width: 44px; height: 52px; margin-bottom: var(--space-xs); transition: transform 200ms; } .rings li:hover svg { transform: translateY(-4px); }
+.elves { --gem: var(--color-water); } .elves li:nth-child(2) { --gem: var(--color-ember); } .elves li:nth-child(3) { --gem: var(--color-text); }
+.dwarves { --gem: var(--color-fire); } .men { --gem: var(--color-lit-deep); }
+svg .gem { fill: var(--gem); stroke: none; }
+#one { inset: auto auto 0 50%; translate: -50% 0; width: min(88%, 21rem); aspect-ratio: 8 / 5; pointer-events: auto; cursor: pointer; }
+.tall .one .art { height: 29rem; }
+input::placeholder { color: var(--color-soft); opacity: 1; }
+.rings b, .stages b { display: block; font-size: 1.25rem; font-weight: 600; font-stretch: 75%; color: var(--color-gold); }
+.rings span, .stages p { font-size: 0.8125rem; line-height: 1.5; color: var(--color-soft); }
+.stages { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
+.stages b { font-size: 1.75rem; }
+.gemhead { display: flex; align-items: center; gap: var(--space-lg); } .gemhead svg { flex: none; width: 76px; height: 76px; }
+.art[data-art=road] { height: 15rem; }
+.tall .art[data-art=balrog] { height: 29rem; }
+.works.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg) var(--space-xl); } .works b { font-weight: 600; font-size: 1.0625rem; }
+.cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-lg) var(--space-2xl); align-items: start; }
+.tall .art { height: 20rem; } .art[data-art=mine] { height: 27rem; }
+.said { min-height: 3.3em; color: var(--color-text) !important; }
+label { font-size: 0.875rem; }
+input:not([type=range]) { width: 10rem; min-height: 48px; padding: 0 var(--space-sm); border: 2px solid var(--color-line); border-radius: 0; background: var(--color-ground); color: var(--color-text); font: 500 1rem var(--font-body); }
+input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--color-fire); cursor: pointer; }
+.works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-2xl); }
+.works a { font-weight: 600; font-size: 1.0625rem; }
+.works p { font-size: 0.875rem; color: var(--color-soft); }
+dl { display: grid; gap: var(--space-sm); font-size: 0.875rem; }
+dl div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-md); }
+dt { color: var(--color-gold); } dd { color: var(--color-soft); }
+.mail { font-size: clamp(0.95rem, 2.2vw, 1.5rem); font-weight: 600; font-stretch: 75%; overflow-wrap: anywhere; }
+footer p + p { margin-top: var(--space-md); }
+footer p { max-width: 74ch; }
+footer { position: relative; z-index: 1; width: min(100% - 2 * var(--space-md), var(--wide)); margin: 0 auto; padding: var(--space-lg) var(--space-md) var(--space-2xl); font-size: 0.8125rem; color: var(--color-soft); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html:not(.js) :is(.art, form, label, input, button) { display: none; }
+
+/* the opening: loads, then asks which style. The page behind is blurred, and takes on the look of the style you point at */
+html:has(dialog[open]) { overflow: hidden; }
+#style { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden auto; display: none; background: none; color: var(--color-text); }
+#style[open] { display: grid; }
+#style::backdrop { background: none; }
+.veil, .haze { position: fixed; inset: 0; width: 100%; height: 100%; }
+.veil { background: color-mix(in srgb, var(--color-ground) 62%, transparent); }
+#style[open]:not(.lift) ~ :is(canvas, main, header) { filter: blur(14px); } /* cheap: the page rests while it is covered */
+.haze { object-fit: cover; filter: blur(28px); scale: 1.12; opacity: 0; transition: opacity 400ms, filter 400ms, scale 400ms; }
+#style:has(.paper:is(:hover, :focus-visible)) .haze, .leave .haze { opacity: 1; }
+#style:has(.paper:is(:hover, :focus-visible)) .choose, .leave .choose { color: var(--color-ink); }
+.choose { position: relative; width: min(100% - 32px, 1000px); margin: auto; padding-block: var(--space-lg); display: grid; gap: var(--space-lg); transition: color 300ms, opacity 300ms; }
+.choose h2:focus { outline: none; }
+.load { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs); font-size: 0.8125rem; } .load b { font-weight: 600; } .load i { flex: 0 0 100%; height: 3px; background: currentColor; transform: scaleX(0); transform-origin: left; }
+.styles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); transition: filter 600ms, opacity 600ms; }
+.loading .styles { filter: blur(14px); opacity: 0.6; }
+.pick { display: flex; flex-direction: column; gap: var(--space-xs); padding: 0 0 var(--space-md); border: 0; background: var(--color-ground); color: var(--color-text); font: 400 0.875rem/1.5 var(--font-body); text-align: left; text-decoration: none; cursor: pointer; transition: transform 160ms; }
+.pick > :not(img) { margin-inline: var(--space-md); }
+.pick img { width: 100%; height: auto; aspect-ratio: 16 / 10; max-height: 46svh; object-fit: cover; object-position: top; margin-bottom: var(--space-xs); }
+.pick b { font-size: 1.5rem; font-weight: 600; font-stretch: 75%; line-height: 1.15; letter-spacing: -0.03em; }
+.pick.paper { background: var(--color-paper); color: var(--color-ink); } .pick.paper b { font: 400 1.875rem/0.95 var(--font-classic); }
+.pick:hover { transform: translateY(-4px); }
+.tones { display: flex; height: 20px; margin-top: auto; box-shadow: 0 0 0 1px var(--color-line); } .tones i { flex: 1; background: var(--c); }
+.paper .tones { box-shadow: 0 0 0 1px var(--color-ink); }
+.lift { opacity: 0; transition: opacity 600ms; } .lift .choose, .leave .choose { opacity: 0; } .leave .haze { filter: none; scale: 1; }
+/* the ring takes the colour out of the world */
+canvas, main, header { transition: filter 600ms; } .ring :is(canvas, main) { filter: grayscale(1) contrast(1.15); }
+
+@media (max-width: 860px) {
+  :root { --space-2xl: 40px; --space-3xl: 120px; --space-md: 14px; }
+  .room, .room.flip { grid-template-columns: minmax(0, 1fr); width: calc(100% - 28px); padding: var(--space-xs); }
+  .room.flip > .say { order: 0; }
+  .hero { padding-top: calc(var(--nav) + var(--space-xl)); }
+  .art { height: 19rem; } .tall .art { height: 15rem; } .art[data-art=mine] { height: 22rem; }
+  .art[data-art=seam] { height: 44rem; }
+  .cols, .works.three { grid-template-columns: minmax(0, 1fr); } .tall .art[data-art=balrog] { height: 25rem; }
+  .works, .stages { grid-template-columns: minmax(0, 1fr); } .elves .rings, .men .rings, .dwarves .rings { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rings li:first-child { grid-column: 1 / -1; } .tall .one .art { height: 25rem; }
+  .gemhead svg { width: 52px; height: 52px; } .art[data-art=road] { height: 10rem; }
+  header { gap: var(--space-md); }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .styles { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } .choose { gap: var(--space-md); } .pick img { aspect-ratio: auto; height: 21svh; } .pick b { font-size: 1.25rem; } .pick.paper b { font-size: 1.5rem; }
+}
+@media (max-height: 560px) { .pick img { max-height: 34svh; } .pick > span:not(.tones) { display: none; } }
+@media (max-width: 600px) and (orientation: portrait) and (max-height: 700px) { .pick img { height: 15svh; } .pick > span:not(.tones) { font-size: 0.75rem; } .choose { padding-block: var(--space-md); } }
+@media (max-width: 480px) { header > .restyle { display: none; } } /* it is also in the chamber list */
+@media (max-width: 860px) and (max-height: 500px) { .hero { min-height: 30rem; } }
+@media (max-width: 350px) { header { gap: var(--space-sm); font-size: 0.75rem; } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } .star { animation: none; } .leaf, .rings svg, .haze, .choose, .styles, .pick, .lift, canvas, main, header { transition: none; } .pick:hover { transform: none; } }
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="nav f-paper">
-    <div class="container nav__in">
-      <a class="wordmark" href="#top" aria-label="Pietro Quintavalle, back to the top">Pietro Quintavalle</a>
-      <a class="nav__link" href="#contact">Open to work</a>
+<dialog id="style" class="loading" aria-labelledby="pick">
+  <div class="veil"></div><img class="haze" src="./src/preview-classic.webp" alt="">
+  <div class="choose">
+    <p class="load"><b>Pietro Quintavalle</b><span>Loading: <span>0</span> ms</span><i></i></p>
+    <h2 id="pick" tabindex="-1" autofocus>Choose a style</h2>
+    <div class="styles">
+      <button class="pick" type="button"><img src="./src/preview-mountain.webp" width="960" height="600" alt=""><b>Under the mountain</b><span>ASCII, runes and a Balrog. Dark, playful, a tribute to Tolkien.</span><span class="tones" aria-hidden="true"><i style="--c:var(--color-sky)"></i><i style="--c:var(--color-ground)"></i><i style="--c:var(--color-rock)"></i><i style="--c:var(--color-deep)"></i><i style="--c:var(--color-gold)"></i></span></button>
+      <a class="pick paper" href="./classic.html"><img src="./src/preview-classic.webp" width="960" height="600" alt=""><b>Paper and ink</b><span>Light, calm and to the point, with the detail behind each project.</span><span class="tones" aria-hidden="true"><i style="--c:var(--color-paper)"></i><i style="--c:var(--color-ink)"></i><i style="--c:var(--color-blue)"></i><i style="--c:var(--color-tiger)"></i><i style="--c:var(--color-nori)"></i></span></a>
     </div>
-    <div class="progress" aria-hidden="true"></div>
-  </header>
+  </div>
+</dialog>
+<script>
+// Asks once a visit, and whenever a link points at #style. A link to a part of the page skips it, and one to a part only the classic page has goes there.
+{
+  const d = document.getElementById('style'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, after = (ms, f) => setTimeout(f, still ? 0 : ms)
+  const seen = v => { try { return v ? sessionStorage.setItem('style', v) : sessionStorage.getItem('style') } catch {} }
+  const look = () => { try { localStorage.setItem('look', 'mountain') } catch {} } // the 404 page dresses in the style last used
+  const show = () => { d.classList.remove('lift', 'leave'); if (!d.open) d.showModal() }
+  const lift = () => { seen('mountain'); look(); d.classList.add('lift'); after(600, () => { d.close(); d.classList.remove('lift') }) }
+  const asked = () => { if (location.hash !== '#style') return; history.replaceState(null, '', location.pathname); show() }
+  if (location.hash === '#style') asked()
+  else if (location.hash) addEventListener('DOMContentLoaded', () => { if (!document.getElementById(location.hash.slice(1))) location.replace('./classic.html' + location.hash) })
+  else if (!seen()) show()
+  if (!d.open) look()
+  addEventListener('hashchange', asked)
+  addEventListener('pageshow', e => { if (e.persisted && d.open) show() }) // back from the classic page: the browser kept the leaving state
+  d.addEventListener('cancel', e => { e.preventDefault(); lift() })
+  d.querySelector('button').onclick = lift
+  d.querySelector('a').onclick = e => { seen('classic'); if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); d.classList.add('leave'); after(420, () => { location.href = e.target.closest('a').href }) }
+  // the count is real: it stops when the typefaces and both previews are in, or after two and a half seconds
+  const line = d.querySelector('.load span'), n = line.firstElementChild, bar = d.querySelector('.load i'); let done = !d.open
+  const tick = () => { if (done) return; const t = performance.now(); n.textContent = Math.round(t); bar.style.transform = `scaleX(${1 - Math.exp(-t / 500)})`; requestAnimationFrame(tick) }; tick()
+  const ready = Promise.all([document.fonts.load('1em "Martian Mono"'), document.fonts.load('1em "Instrument Serif"'), ...[...d.querySelectorAll('img')].map(i => i.decode())])
+  Promise.race([ready, new Promise(r => setTimeout(r, 2500))]).catch(() => {}).then(() => { done = true; line.textContent = `Ready in ${Math.round(performance.now())} ms`; bar.style.transform = 'none'; d.classList.remove('loading') })
+}
+</script>
+<a class="skip" href="#gate">Skip to the work</a>
+<header>
+  <a href="#top">Pietro Quintavalle</a>
+  <details><summary>Chambers</summary><ul>
+    <li><a href="#gate">The doors</a></li><li><a href="#hall">The pillared hall</a></li><li><a href="#forge">The forge</a></li><li><a href="#mine">The bridge</a></li><li><a href="#deep">Shadow and flame</a></li><li><a href="#strings">The harp</a></li><li><a href="#book">The book</a></li><li><a href="#armoury">The rings</a></li><li><a href="#openmouse">OpenMouse</a></li><li><a href="#bench">The workbench</a></li><li><a href="#seam">The silver vein</a></li><li><a href="#road">The road here</a></li><li><a href="#style">Change the style</a></li>
+  </ul></details>
+  <a class="restyle" href="#style">Style</a>
+  <a href="#lake">Contact</a>
+</header>
+<canvas aria-hidden="true"></canvas>
+<main>
+  <section class="hero" id="top"><div>
+    <h1>Under this mountain, four servers.</h1>
+    <p>Pietro Quintavalle, infrastructure and systems engineer in Ticino, Switzerland.</p>
+    <div class="row"><a class="btn full" href="#gate">Climb down</a><a class="btn" href="mailto:0pietroquintavalle0@gmail.com">Email Pietro</a></div>
+  </div><svg id="moongate" viewBox="0 0 270 230" aria-hidden="true">
+    <path class="st" d="M75 230V104L98 72L116 58H154L172 72L195 104V230Z"/><path d="M91 230V110L108 86L122 74H148L162 86L179 110V230"/>
+    <path class="solid" d="M103 230V116L116 96L126 88H144L154 96L167 116V230Z"/>
+    <path class="thin" d="M83 150H91M83 170H91M83 190H91M83 210H91M179 150H187M179 170H187M179 190H187M179 210H187"/>
+    <g><path class="st" d="M14 230V212H64V230ZM22 212L18 160L24 128L30 120H48L54 128L60 160L56 212ZM29 120L27 104L33 94H45L51 104L49 120L39 138Z"/><path d="M30 104H48M33 122L39 160L45 122M10 212V112M10 112L2 104V88L10 96L18 88V104ZM18 160H10M22 178H56"/></g>
+    <g transform="matrix(-1 0 0 1 270 0)"><path class="st" d="M14 230V212H64V230ZM22 212L18 160L24 128L30 120H48L54 128L60 160L56 212ZM29 120L27 104L33 94H45L51 104L49 120L39 138Z"/><path d="M30 104H48M33 122L39 160L45 122M10 212V112M10 112L2 104V88L10 96L18 88V104ZM18 160H10M22 178H56"/></g>
+  </svg></section>
 
-  <main id="main">
-    <section class="hero f-paper" id="top">
-      <div class="container hero__in">
-        <h1><span class="line">Systems that hold.</span> <span class="line">Screens that move.</span></h1>
-        <div class="hero__copy">
-          <p class="lead">Pietro Quintavalle, infrastructure and systems engineer in Ticino, and a creative developer. I build the servers, speed up the code and make the interface move.</p>
-          <div class="actions">
-            <a class="btn" href="mailto:0pietroquintavalle0@gmail.com">Email Pietro</a>
-            <a class="btn btn--quiet" href="#skills">See the work</a>
-          </div>
-        </div>
-        <table class="ledger">
-          <thead><tr><th scope="col">Work</th><th scope="col">What happened</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><a href="#latency">Brave Frontier Revival</a></th><td>A live game server: p95 latency from 747 ms to 66, then twice the capacity</td></tr>
-            <tr><th scope="row"><a href="#ports">Homelab</a></th><td>Four servers, twelve daily users, no open ports</td></tr>
-            <tr><th scope="row"><a href="#watts">Idle power</a></th><td>One server, from 85 watts to 17</td></tr>
-            <tr><th scope="row"><a href="#ainulindale">Ainulindale</a></th><td>Music discovery that runs itself: five mixes, fetched in lossless, one container</td></tr>
-            <tr><th scope="row"><a href="#wrapped">navidrome-wrapped</a></th><td>A year-in-music recap that designs itself, on Unraid Community Apps</td></tr>
-            <tr><th scope="row"><a href="#openmouse">OpenMouse</a></th><td>Hitscan Hyperlight support, checked on the mouse and merged</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+  <section class="room" id="gate" data-rune="speak friend">
+    <div class="say">
+      <h2>The doors hide 65,536 ports. None of them open.</h2>
+      <p>My homelab is reached only through Cloudflare Zero-Trust and Tailscale, behind SSO, 2FA and mutual TLS.</p>
+      <form class="row"><label for="word">Say a port, or the password</label><input id="word" type="text" maxlength="24" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="443" required><button class="btn">Speak</button></form>
+      <p class="said" role="status">The password is the Elvish word for friend. Nothing real is scanned.</p>
+    </div>
+    <div class="art" data-art="gate"><svg viewBox="0 0 300 340" aria-hidden="true">
+      <path class="st" fill-rule="evenodd" d="M8 340V116L52 52L106 12H194L248 52L292 116V340H244V132L214 84L176 58H124L86 84L56 132V340Z"/><path d="M56 340V132L86 84L124 58H176L214 84L244 132V340"/><path id="arch" class="thin" style="stroke:none" d="M28 336V124L66 68L112 34H188L234 68L272 124V336"/>
+      <text font-size="19" letter-spacing="3"><textPath href="#arch" startOffset="50%" text-anchor="middle" id="archrunes"></textPath></text>
+      <g class="leaf l"><path class="st" d="M56 340V132L86 84L124 58H150V340Z"/><path class="inlay" d="M100 320V150M100 300L76 272M100 300L124 272M100 268L76 236M100 268L124 236M100 234L76 200M100 234L124 200M100 200L82 174M100 200L118 174M100 150L92 162L100 138L108 162Z"/><g class="inlay"><polygon class="solid " points="143.0,96.0 136.0,96.8 137.9,99.9 134.8,98.0 134.0,105.0 133.2,98.0 130.1,99.9 132.0,96.8 125.0,96.0 132.0,95.2 130.1,92.1 133.2,94.0 134.0,87.0 134.8,94.0 137.9,92.1 136.0,95.2"/><polygon class="solid " points="115.0,112.0 109.6,112.6 111.1,115.1 108.6,113.6 108.0,119.0 107.4,113.6 104.9,115.1 106.4,112.6 101.0,112.0 106.4,111.4 104.9,108.9 107.4,110.4 108.0,105.0 108.6,110.4 111.1,108.9 109.6,111.4"/><polygon class="solid " points="91.0,136.0 85.6,136.6 87.1,139.1 84.6,137.6 84.0,143.0 83.4,137.6 80.9,139.1 82.4,136.6 77.0,136.0 82.4,135.4 80.9,132.9 83.4,134.4 84.0,129.0 84.6,134.4 87.1,132.9 85.6,135.4"/><path d="M150 214H128L122 224H138V240H128V250H150M150 178H130V194H150"/></g></g>
+      <g class="leaf r"><path class="st" d="M244 340V132L214 84L176 58H150V340Z"/><path class="inlay" d="M200 320V150M200 300L176 272M200 300L224 272M200 268L176 236M200 268L224 236M200 234L176 200M200 234L224 200M200 200L182 174M200 200L218 174M200 150L192 162L200 138L208 162Z"/><g class="inlay"><polygon class="solid " points="175.0,96.0 168.0,96.8 169.9,99.9 166.8,98.0 166.0,105.0 165.2,98.0 162.1,99.9 164.0,96.8 157.0,96.0 164.0,95.2 162.1,92.1 165.2,94.0 166.0,87.0 166.8,94.0 169.9,92.1 168.0,95.2"/><polygon class="solid " points="199.0,112.0 193.6,112.6 195.1,115.1 192.6,113.6 192.0,119.0 191.4,113.6 188.9,115.1 190.4,112.6 185.0,112.0 190.4,111.4 188.9,108.9 191.4,110.4 192.0,105.0 192.6,110.4 195.1,108.9 193.6,111.4"/><polygon class="solid " points="223.0,136.0 217.6,136.6 219.1,139.1 216.6,137.6 216.0,143.0 215.4,137.6 212.9,139.1 214.4,136.6 209.0,136.0 214.4,135.4 212.9,132.9 215.4,134.4 216.0,129.0 216.6,134.4 219.1,132.9 217.6,135.4"/><path d="M150 214H172L178 224H162V240H172V250H150M150 178H170V194H150M150 194V214"/></g></g>
+    </svg></div>
+  </section>
 
-    <section class="scene f-ink" id="skills">
-      <div class="track"><div class="stage"><div class="container stage__in">
-        <h2>What I know, and where I learned it.</h2>
-        <ul class="fig mosaic">
-            <li class="tile xl" data-k="sys" style="--c:4;--r:2"><b>Linux</b><small>Five years, every day: CachyOS on the desktop, four servers in production</small></li>
-            <li class="tile v" data-k="hw" style="--c:1;--r:3;--mr:2"><b>BIOS</b></li>
-            <li class="tile" data-k="code" style="--c:3;--r:1"><b>C++</b><small>A live game server, profiled and made faster</small></li>
-            <li class="tile" data-k="code" style="--c:4;--r:1;--mc:3"><b>Python</b><small>Ainulindale, navidrome-wrapped and Nargothrond Watch</small></li>
-            <li class="tile xl" data-k="hw" style="--c:4;--r:2"><b>Hardware</b><small>Six years at the bench: 25+ systems built, upgraded and repaired</small></li>
-            <li class="tile" data-k="code" style="--c:2;--r:1"><b>C</b><small>A mouse driver from USB captures</small></li>
-            <li class="tile" data-k="code" style="--c:2;--r:1"><b>Rust</b><small>riptune, a terminal music client</small></li>
-            <li class="tile" data-k="sys" style="--c:2;--r:1"><b>ZFS</b><small>TrueNAS, RAID 10, offsite snapshots</small></li>
-            <li class="tile v" data-k="hw" style="--c:1;--r:2"><b>Firmware</b></li>
-            <li class="tile" data-k="sys" style="--c:3;--r:1;--mc:4"><b>Ansible</b><small>Four hosts rebuilt from bare metal in under 30 minutes</small></li>
-            <li class="tile" data-k="sys" style="--c:4;--r:1"><b>Networking</b><small>Zero-trust: tunnels, WireGuard, Tailscale, VLANs</small></li>
-            <li class="tile" data-k="sys" style="--c:2;--r:1"><b>Docker</b><small>Nargothrond, Ainulindale and navidrome-wrapped</small></li>
-            <li class="tile" data-k="code" style="--c:3;--r:1"><b>TypeScript</b><small>This site and VALGO</small></li>
-            <li class="tile" data-k="code" style="--c:2;--r:1;--mc:3"><b>Java</b><small>Spring Boot, for the city simulator</small></li>
-            <li class="tile" data-k="code" style="--c:2;--r:1"><b>Vala</b><small>ProtonPlus, two PRs merged</small></li>
-            <li class="tile" data-k="sys" style="--c:3;--r:1;--mc:4"><b>GitHub Actions</b><small>CI from thirty minutes to one</small></li>
-            <li class="tile" data-k="sys" style="--c:3;--r:1"><b>Proxmox</b><small>Virtual machines and containers</small></li>
-            <li class="tile" data-k="code" style="--c:4;--r:1;--mc:3"><b>Bash</b><small>Ainulindale’s start-up and health checks</small></li>
-        </ul>
-      </div></div></div>
-      <div class="container notes">
-        <p>I work from the solder joint up: component-level diagnostics and BIOS tuning at one end, a profiler on someone else’s C++ at the other, and the Linux, storage and networks in between. Each tile above names where the skill was used; the scenes that follow show the work.</p>
-        <ul class="key" aria-label="Tile colours"><li data-k="sys">Systems and infrastructure</li><li data-k="hw">Hardware and firmware</li><li data-k="code">Languages</li></ul>
-        <ul class="stats">
-          <li><b>6</b> <span>years at the bench: hardware, diagnostics and repair for clients across Ticino</span></li>
-          <li><b>5</b> <span>years on Linux, on the desktop and on the servers</span></li>
-          <li><b>4</b> <span>servers in production, used by twelve people every day</span></li>
-        </ul>
-      </div>
-    </section>
+  <section class="room flip" id="hall" data-rune="nargothrond">
+    <div class="say">
+      <h2>Four machines, twelve people, every day.</h2>
+      <p>Proxmox VE, TrueNAS and Unraid on bare metal, running since 2020. Ansible rebuilds the cluster in under 30 minutes. Grafana, Prometheus and a Python checker of mine keep watch.</p>
+      <p><a href="https://github.com/Quinta0/Nargothrond" target="_blank" rel="noopener">Nargothrond on GitHub</a></p>
+    </div>
+    <div class="art" data-art="hall"><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><path class="st" style="fill:none" d="M22 214V52H78V214"/><path d="M32 214V52M68 214V52" class="thin"/><path class="st" d="M22 52L12 40V30L2 18V8H98V18L88 30V40L78 52ZM22 214L12 224V234H88V224L78 214Z"/><path class="thin" d="M12 30H88M38 46L50 36L62 46"/><path class="st" style="fill:none" d="M122 214V52H178V214"/><path d="M132 214V52M168 214V52" class="thin"/><path class="st" d="M122 52L112 40V30L102 18V8H198V18L188 30V40L178 52ZM122 214L112 224V234H188V224L178 214Z"/><path class="thin" d="M112 30H188M138 46L150 36L162 46"/><path class="st" style="fill:none" d="M222 214V52H278V214"/><path d="M232 214V52M268 214V52" class="thin"/><path class="st" d="M222 52L212 40V30L202 18V8H298V18L288 30V40L278 52ZM222 214L212 224V234H288V224L278 214Z"/><path class="thin" d="M212 30H288M238 46L250 36L262 46"/><path class="st" style="fill:none" d="M322 214V52H378V214"/><path d="M332 214V52M368 214V52" class="thin"/><path class="st" d="M322 52L312 40V30L302 18V8H398V18L388 30V40L378 52ZM322 214L312 224V234H388V224L378 214Z"/><path class="thin" d="M312 30H388M338 46L350 36L362 46"/><path d="M0 256H400"/><path class="thin" d="M98 8L100 2L102 8M198 8L200 2L202 8M298 8L300 2L302 8"/></svg></div>
+  </section>
 
-    <section class="scene f-paper p-tigereye" id="latency">
-      <div class="track"><div class="stage"><div class="container stage__in">
-        <h2>747 milliseconds, now 66.</h2>
-        <div class="fig race">
-          <div class="lane" data-ms="747"><p class="lane__label">Before</p><p class="lane__ms"><span data-out>747</span> <small>ms</small></p><div class="lane__bar" aria-hidden="true"><i></i></div></div>
-          <div class="lane" data-ms="66"><p class="lane__label">Now</p><p class="lane__ms"><span data-out>66</span> <small>ms</small></p><div class="lane__bar" aria-hidden="true"><i></i></div></div>
-          <div class="race__ctl"><button class="btn btn--quiet" type="button" id="rerun">Send both again</button><p class="caption">Both bars fill in real time.</p></div>
-        </div>
-      </div></div></div>
-      <div class="container notes">
-        <p>I volunteered on <a href="https://bfrevive.net" target="_blank" rel="noopener">Brave Frontier Revival</a>, the community-run revival of the mobile game Brave Frontier, while its players grew from 2,500 to over 14,000. I profiled the live, multi-threaded C++ server first, then worked through it in small pull requests: the arena, colosseum and friend queries, a read pool, caches and sessions; libdeflate compression; VAES and AVX2 paths that check themselves against the proven code at start-up; and a per-thread RNG in place of a global lock. The latest round, on the UserInfo and friend paths, doubled what the live server handles before it slows down. Founder’s reference available on request.</p>
-        <ul class="stats">
-          <li><b>2×</b> <span>capacity on the live server, about 550 to 1,100 requests per second</span></li>
-          <li><b>115 ms</b> <span>median wait, down from 220; the slowest 1% about 40% faster</span></li>
-          <li><b>+27%</b> <span>throughput in an earlier round, 210 to 266 requests per second</span></li>
-          <li><b>25%</b> <span>less CPU per request in the project benchmark</span></li>
-          <li><b>9.7 s</b> <span>to log in, down from 23 seconds</span></li>
-          <li><b>2.3 s</b> <span>to open the achievements screen, down from 7.2</span></li>
-          <li><b>14,000</b> <span>players and more, up from 2,500</span></li>
-          <li><b>60+</b> <span>commits in nine pull requests, reviewed by the founder</span></li>
-        </ul>
-      </div>
-    </section>
+  <section class="room" id="forge" data-rune="the forge">
+    <div class="say">
+      <h2>The forge burned 85 watts at idle. Now 17.</h2>
+      <p>One Unraid server, tuned through BIOS voltage offsets, power limits, C-states and drive spin-down. About CHF 160 saved a year.</p>
+      <div><label for="watts">Feed the fire: <output for="watts">17</output> watts</label><input id="watts" type="range" min="17" max="85" value="17"></div>
+    </div>
+    <div class="art" data-art="forge"><svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="st" fill-rule="evenodd" d="M0 300V60L40 20L70 0H330L360 20L400 60V300H352V104L322 62L290 40H110L78 62L48 104V300Z"/><path class="thin" d="M12 300V66L46 30L74 12H326L354 30L388 66V300M36 300V100L70 52L106 28H294L330 52L364 100V300"/><path d="M14 270L24 258L34 270M14 246L24 234L34 246M14 222L24 210L34 222M14 198L24 186L34 198M366 270L376 258L386 270M366 246L376 234L386 246M366 222L376 210L386 222M366 198L376 186L386 198M184 14L200 34L216 14M192 14L200 24L208 14"/></svg></div>
+  </section>
 
-    <section class="scene f-ink p-tigereye" id="ci">
-      <div class="track"><div class="stage"><div class="container stage__in">
-        <h2>Thirty minutes of CI, now one.</h2>
-        <div class="fig ci" aria-hidden="true">
-          <div class="ci__num"><span class="mega" data-count="30,1" data-range="0.1,0.8">1</span><p class="unit">min a run</p></div>
-          <div class="ci__bar"><i></i></div>
-        </div>
-      </div></div></div>
-      <div class="container notes">
-        <p>The same project’s build: ccache, vcpkg and cargo caching took every run from half an hour to a minute. The bill got the same treatment.</p>
-        <ul class="stats">
-          <li><b>~70%</b> <span>of the Cloudflare bill traced to a single Worker</span></li>
-          <li><b>&gt; 50%</b> <span>off Worker costs after moving downloads to R2</span></li>
-          <li><b>400</b> <span>responses diffed between versions to prove nothing else changed</span></li>
-        </ul>
-      </div>
-    </section>
+  <section class="room tall" id="mine" data-rune="the bridge">
+    <div class="art" data-art="mine"><svg class="bridge" viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true"><path class="st" d="M0 0H800V40H770L730 18L640 9H160L70 18L30 40H0Z"/><path class="thin" d="M0 6H800M100 6V13M200 6V9M300 6V9M400 6V9M500 6V9M600 6V9M700 6V13"/></svg><svg class="bridge" viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true"><path class="st" d="M0 0H800V40H770L730 18L640 9H160L70 18L30 40H0Z"/><path class="thin" d="M0 6H800M100 6V13M200 6V9M300 6V9M400 6V9M500 6V9M600 6V9M700 6V13"/></svg></div>
+    <div class="say">
+      <h2>747 milliseconds to cross. Now 66.</h2>
+      <p>The 95th-percentile wait on <a href="https://bfrevive.net" target="_blank" rel="noopener">Brave Frontier Revival</a>, a live C++ game server with over 14,000 players. I profiled it and sped it up in small pull requests; the latest round doubled its capacity.</p>
+      <div class="row"><button class="btn full" type="button" id="send">Send both carts</button></div>
+    </div>
+  </section>
 
-    <section class="scene f-paper" id="ports">
-      <div class="track"><div class="stage"><div class="container stage__in">
-        <h2>65,536 ports. None of them open.</h2>
-        <div class="fig odo-fig" aria-hidden="true">
-          <div class="odo mega"><span class="d" data-from="6">0</span><span class="d" data-from="5">0</span><span class="comma">,</span><span class="d" data-from="5">0</span><span class="d" data-from="3">0</span><span class="d" data-from="6">0</span></div>
-          <p class="unit">ports answering from the internet</p>
-        </div>
-      </div></div></div>
-      <div class="container notes">
-        <p>Since 2020 my homelab has run on four bare-metal servers: Proxmox VE, TrueNAS and Unraid. Traffic reaches them only through Cloudflare Zero-Trust and Tailscale, behind SSO, 2FA and mutual TLS.</p>
-        <figure class="vis"><canvas class="mini" data-shape="rack" role="img" aria-label="A server rack drawn as a cloud of points, turning as the page scrolls"></canvas></figure>
-        <ul class="stats">
-          <li><b>12+</b> <span>people use it every day</span></li>
-          <li><b>&lt; 30 min</b> <span>to rebuild the cluster from bare metal with Ansible</span></li>
-          <li><b>24/7</b> <span>watched by Grafana, Prometheus and Nargothrond Watch, my own Python checker</span></li>
-        </ul>
-      </div>
-    </section>
+  <section class="room tall" id="deep" data-rune="shadow and flame">
+    <div class="art" data-art="balrog"></div>
+    <div class="cols">
+      <div class="say"><h2>In the deep of that server sat one global lock.</h2><div class="row"><button class="btn full" type="button" id="pass">You cannot pass</button></div></div>
+      <div class="say"><p>Every thread shared it for random numbers. I gave each thread its own, then cut the build from thirty minutes to one and logins from 23 seconds to 9.7.</p><p>Moving downloads to R2 took more than half off the Worker costs.</p></div>
+    </div>
+  </section>
 
-    <section class="scene f-ink p-tigereye" id="watts">
-      <div class="track"><div class="stage"><div class="container stage__in">
-        <h2>85 watts of idle, cut to 17.</h2>
-        <div class="fig watts" aria-hidden="true">
-          <div>
-            <span class="mega squeeze" data-count="85,17" data-range="0.1,0.8">17</span>
-            <p class="unit">watts, doing nothing</p>
-          </div>
-          <div class="tower"><p class="unit">85 W</p><div class="tower__box"><i></i></div></div>
-        </div>
-      </div></div></div>
-      <div class="container notes">
-        <p>One production Unraid server (Core Ultra 5 225, 48 GB DDR5, 10GbE), before and after: BIOS voltage offsets, PL1 and PL2 power limits and C-state tuning, then ASPM, powertop and drive spin-down. Every change was benchmarked and stability-tested before it stayed.</p>
-        <ul class="stats">
-          <li><b>80%</b> <span>less idle power, drawn to scale above</span></li>
-          <li><b>CHF 160</b> <span>saved a year, roughly, from one machine</span></li>
-          <li><b>25+</b> <span>systems built, upgraded and repaired for clients across Ticino since 2020</span></li>
-        </ul>
-      </div>
-    </section>
+  <section class="room flip" id="strings" data-rune="ainulindale">
+    <div class="say">
+      <h2>Ainulindale finds new music while nobody listens.</h2>
+      <p>It walks the similar-artist graph out from what you play, fetches five mixes in lossless and files them in Navidrome. One container, installed from an Unraid template.</p>
+      <div class="row"><button class="btn" type="button" id="strum">Strum, with sound</button></div>
+      <p><a href="https://quinta0.github.io/Ainulindale/" target="_blank" rel="noopener">Get Ainulindale</a></p>
+    </div>
+    <div class="art" data-art="strings"><svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path class="st" d="M44 392V60L30 44V20L52 6L74 20L88 34L180 70L262 72L336 92L366 78L382 96L372 124L84 392Z M68 340V68L176 92L258 94L332 114Z" fill-rule="evenodd"/><path class="thin" d="M56 384V56M52 14V36M42 26H62M350 98L80 378"/><path d="M48 120L56 110L64 120M48 200L56 190L64 200M48 280L56 270L64 280"/></svg></div>
+  </section>
 
-    <section class="scene f-paper" id="nargothrond">
-      <div class="track"><div class="stage"><div class="container stage__in">
-        <h2>One request’s trip through Nargothrond.</h2>
-        <div class="fig fig--fill" aria-hidden="true">
-          <svg class="plan" viewBox="0 0 720 440">
-            <text x="20" y="80">Phone, outside</text>
-            <path class="tube" d="M110 100H250M110 120H250" />
-            <text x="20" y="160">tunnel, dialled</text><text x="20" y="182">from inside</text>
-            <rect class="barrier" x="180" y="20" width="12" height="400" />
-            <text x="20" y="410">Router: 0 ports</text>
-            <rect x="250" y="85" width="110" height="50" /><text x="305" y="117" text-anchor="middle">Traefik</text>
-            <g class="app" id="immich"><rect x="400" y="30" width="140" height="60" /><text x="470" y="67" text-anchor="middle">Immich</text></g>
-            <g class="app"><rect x="560" y="30" width="140" height="60" /><text x="630" y="67" text-anchor="middle">Vaultwarden</text></g>
-            <g class="app"><rect x="400" y="110" width="140" height="60" /><text x="470" y="147" text-anchor="middle">Jellyfin</text></g>
-            <g class="app"><rect x="560" y="110" width="140" height="60" /><text x="630" y="147" text-anchor="middle">Navidrome</text></g>
-            <rect class="barrier" id="vlan" x="192" y="244" width="528" height="12" />
-            <text x="700" y="232" text-anchor="end">VLAN boundary</text>
-            <text x="210" y="300">IoT network</text>
-            <rect x="420" y="340" width="140" height="60" /><text x="490" y="377" text-anchor="middle">Smart bulb</text>
-            <path class="route" id="go" d="M40 110H380V60H388" /><path class="route" id="bulb" d="M490 340V265" />
-            <circle class="dot" r="9" /><circle class="dot dot--no" r="9" />
-          </svg>
-          <p class="unit" id="trip-say">The VLAN boundary stops it.</p>
-        </div>
-      </div></div></div>
-      <div class="container notes">
-        <p><a href="https://github.com/Quinta0/Nargothrond" target="_blank" rel="noopener">Nargothrond</a> is the server from the last scene, drawing 17 watts in a closet. From outside, a request passes the Cloudflare or Pangolin tunnel into Traefik, which reads the hostname and routes it; the router opens no inbound port. From the couch, devices ask AdGuard Home first, then reach Traefik over the LAN. CrowdSec bans hostile addresses.</p>
-        <ul class="stats">
-          <li><b>0</b> <span>inbound ports open on the router</span></li>
-          <li><b>6</b> <span>networks the containers are split across, each talking only to what it needs</span></li>
-          <li><b>VLAN</b> <span>a compromised bulb cannot reach the containers that hold photos or passwords</span></li>
-        </ul>
-      </div>
-    </section>
+  <section class="room" id="book" data-rune="the book">
+    <div class="say">
+      <h2><span style="white-space:nowrap">navidrome-wrapped</span> writes the year into a book.</h2>
+      <p>A recap of every month and year from ListenBrainz, Last.fm and Navidrome. Each run designs itself from a seed: palette, two of 40 variable fonts, layout and motion. One Python file, on Unraid Community Apps.</p>
+      <div class="row"><button class="btn" type="button" id="turn">Turn the page</button><a class="btn" href="https://quinta0.github.io/navidrome-wrapped/" target="_blank" rel="noopener">Get it</a></div>
+      <p class="said" id="seed">Seed 1e00. The hours are a sample.</p>
+    </div>
+    <div class="art" data-art="book"><svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="st" fill-rule="evenodd" d="M4 26L196 14H204L396 26V284L204 296H196L4 284ZM22 40V270L190 280V30ZM378 40V270L210 280V30Z"/><path class="thin" d="M14 34V276L196 288M386 34V276L204 288M200 14V296"/><path d="M4 50L16 44V32M396 50L384 44V32M4 260L16 266V278M396 260L384 266V278M196 60H204M196 110H204M196 200H204M196 250H204"/></svg></div>
+  </section>
 
-    <section class="scene f-ink p-nori" id="ainulindale">
-      <div class="track"><div class="stage"><div class="container stage__in">
-        <h2>New music every day, with nobody at the wheel.</h2>
-        <div class="fig fig--fill" aria-hidden="true">
-          <svg class="graph" viewBox="-360 -255 720 510"></svg>
-          <p class="unit" id="ainu-say">Anyone you already play or own is dropped. The rest is fetched in lossless.</p>
-        </div>
-      </div></div></div>
-      <div class="container notes">
-        <p><a href="https://quinta0.github.io/Ainulindale/" target="_blank" rel="noopener">Ainulindale</a> is a self-hosted music discovery system that runs itself. Once a day a tick does only the work that is still missing: it imports ListenBrainz’s Weekly Exploration when one appears, builds its own mixes by walking the similar-artist graph out from what you play, downloads the picks from Soulseek through a ProtonVPN tunnel and hands them to Navidrome. Lookups are cached in SQLite and spaced a second apart, as ListenBrainz asks, and a web UI shows the tunnel, the Soulseek login and each source’s last run. Python and Docker.</p>
-        <p class="get"><a class="btn" href="https://quinta0.github.io/Ainulindale/" target="_blank" rel="noopener">Get Ainulindale</a><span data-dl="ainulindale" hidden></span></p>
-        <ul class="stats">
-          <li><b>5</b> <span>discovery mixes, daily, weekly, monthly, fresh releases and deep cuts; the slower the mix, the further it wanders</span></li>
-          <li><b>1</b> <span>container for the VPN, slskd, Explo and the scheduler, installed from an Unraid template</span></li>
-          <li><b>FLAC</b> <span>preferred, 320 kbps at the least, and a slskd login check before every run so a bad night is postponed, not ripped</span></li>
-          <li><b>2</b> <span>weeks of discoveries kept; anything you starred is moved to Keepers instead of deleted</span></li>
-          <li><b>3</b> <span>failed health checks before slskd is restarted; a dropped Soulseek session is reconnected first</span></li>
-        </ul>
-      </div>
-    </section>
+  <section class="room tall" id="armoury" data-rune="the rings">
+    <div class="say"><h2>Twenty tools I carry, and where I used them.</h2></div>
+    <div class="ringset elves"><h3>Three for the elves: what people see</h3><ul class="rings"><li><b>TypeScript</b><span>Support for a new mouse in OpenMouse, merged; VALGO; this site</span></li><li><b>React</b><span>Dispatch, a self-hosted RSS reader</span></li><li><b>GJS</b><span>BenthicBloom, wallpapers inside GNOME Shell</span></li></ul></div>
+    <div class="ringset dwarves"><h3>Seven for the dwarves: what holds the mountain up</h3><ul class="rings"><li><b>Hardware</b><span>Two GPU servers from bare metal, 25+ PCs built or repaired</span></li><li><b>Kubernetes</b><span>A two-node cluster for AI and app workloads, on the job</span></li><li><b>ZFS</b><span>TrueNAS in RAID 10, with offsite backups</span></li><li><b>Networking</b><span>VLANs, WireGuard, Tailscale, single sign-on</span></li><li><b>Ansible</b><span>A cluster rebuilt in under 30 minutes</span></li><li><b>Docker</b><span>Services at work, and both music tools</span></li><li><b>Prometheus</b><span>With Grafana, watching the cluster</span></li></ul></div>
+    <div class="cols throne">
+      <div class="ringset men"><h3>Nine for men: what I write it in</h3><ul class="rings"><li><b>C++</b><span>A quarter less CPU per request on a live game server, benchmarked</span></li><li><b>C</b><span>A Linux mouse driver, from USB captures</span></li><li><b>Rust</b><span>riptune, and a faster reply encoder in review</span></li><li><b>Python</b><span>Ainulindale and navidrome-wrapped</span></li><li><b>Java</b><span>A Spring Boot backend for a team of twelve</span></li><li><b>Vala</b><span>ProtonPlus, two pull requests merged</span></li><li><b>Bash</b><span>Ainulindale’s start-up and checks</span></li><li><b>PowerShell</b><span>ObsidianSetup, my most starred project</span></li><li><b>SQL</b><span>Indexes and a read-only pool for the game’s rankings and raids</span></li></ul></div>
+      <div class="ringset one"><div class="art" data-art="sauron"><canvas id="one" aria-hidden="true"></canvas></div>
+        <h3>And one for me: Linux</h3><p>Five years, every day, on desktop and servers. The other nineteen answer to it.</p></div>
+    </div>
+  </section>
 
-    <section class="scene f-paper" id="road">
-      <div class="track"><div class="stage"><div class="container stage__in">
-        <h2>From commerce school to the server rack.</h2>
-        <div class="fig rail-wrap" tabindex="0" aria-label="The road so far, 2018 to 2024">
-          <ol class="rail">
-            <li><b class="year">2018</b><h3>Bellinzona</h3><p>Four years at the school of commerce, an AFC and a commercial Maturità. It is why I count what a system costs.</p></li>
-            <li><b class="year">2020</b><h3>The homelab and the bench</h3><p>The homelab starts, and so does a bench for private clients across Ticino: hardware, networks, a turnkey TrueNAS rack.</p></li>
-            <li><b class="year">2022</b><h3>Lugano</h3><p>Computer science at Università della Svizzera italiana: 66 ECTS, and a twelve-person Scrum team building a city simulation, where I owned the Spring Boot backend.</p></li>
-            <li><b class="year">2024</b><h3>Economics</h3><p>Over to the BSc in Economics at USI, which I am still reading for.</p></li>
-          </ol>
-        </div>
-      </div></div></div>
-    </section>
+  <section class="room" id="openmouse" data-rune="openmouse">
+    <div class="say">
+      <h2>OpenMouse had the side buttons backwards.</h2>
+      <p>A browser control panel for gaming mice, with a Hitscan driver no one had run on a real one. I tested it on a Hyperlight, wired and wireless, and fixed the buttons, the sleep timer and the battery reading.</p>
+      <div class="row"><button class="btn" type="button" id="swap" aria-pressed="false">Show it before the fix</button></div>
+      <p>Merged as <a href="https://github.com/OpenMouse-Project/openmouse/pull/1831" target="_blank" rel="noopener">openmouse 1831</a> and <a href="https://github.com/OpenMouse-Project/mouse-protocol/pull/362" target="_blank" rel="noopener">mouse-protocol 362</a>. The drawing is mine, made for Piper.</p>
+    </div>
+    <div class="art" data-art="mouse"><svg viewBox="112 -90 240 570" role="img" aria-label="The Hitscan Hyperlight mouse from above"><g transform="translate(119.65,20) scale(0.2209) translate(-26,-38)">
+<path class="st" d="M 45.9721 324.525 C 45.967 323.941 45.9757 323.361 46.0443 322.736 C 52.2343 266.343 60.2975 182.774 102.588 141.72 C 110.448 134.09 136.847 120.377 147.254 115.338 C 227.936 76.273 318.612 53.9022 407.053 41.2938 C 420.434 39.3862 443.881 37.0488 456.632 38.1816 C 464.895 44.9372 458.718 55.9725 461.204 63.8731 L 461.664 63.9841 L 461.751 62.9271 C 461.892 61.3323 462.169 60.0066 462.486 58.4471 C 465.533 56.4345 469.492 56.7624 473.215 56.8778 C 517.505 58.25 565.094 54.0858 609.14 57.4935 C 609.364 53.3867 609.518 42.2749 611.395 39.371 C 624.554 35.7586 652.503 39.5465 666.912 41.6362 C 760.669 55.2339 854.266 79.3147 937.937 124.753 C 979.563 147.358 990.44 171.286 1002.74 216.423 C 1025.72 300.7 1025.33 387.47 1024.45 474.068 C 1022.9 560.534 1019.83 646.965 1015.23 733.322 C 1010.67 830.296 1009.16 927.39 1010.7 1024.46 C 1012.65 1119.71 1016.7 1214.9 1022.85 1309.97 C 1028.07 1395.34 1036.64 1480.9 1028.51 1566.42 C 1020.82 1647.42 998.172 1727.88 958.049 1798.76 C 897.403 1905.9 793.709 1978.19 675.473 2009.62 C 541.207 2045.31 396.124 2030.08 274.584 1961.56 C 162.756 1898.51 91.8518 1792.98 58.9248 1670.78 C 29.7246 1562.41 35.4945 1464.72 42.9131 1355.02 L 52.207 1208.94 C 52.4243 1207.39 47.3342 1185.02 47.0278 1178.88 L 40.0331 1008.14 C 39.1072 986.512 37.2338 956.948 37.6495 935.203 C 37.7517 929.859 52.2195 921.138 57.3155 917.756 C 56.0976 909.77 55.693 893.824 56.8154 885.984 C 54.3665 883.244 45.5259 882.863 36.1186 874.106 C 33.4982 823.997 32.4929 773.584 30.1442 723.435 C 28.6363 691.237 27.5888 658.886 26.7292 626.668 C 26.6591 624.042 26.7631 620.123 28.1515 617.822 C 31.7087 613.713 40.4513 609.515 45.7495 608.863 C 46.9058 599.027 44.2144 556.093 43.8849 543.228 C 42.6322 502.262 41.9666 461.28 41.8882 420.296 C 41.8128 392.105 41.9453 352.442 45.9721 324.525 z"/>
+<path d="M 456.632 38.1816 C 464.895 44.9372 458.718 55.9725 461.204 63.8731 L 461.664 63.9841 L 461.751 62.9271 C 461.892 61.3323 462.169 60.0066 462.486 58.4471 C 465.533 56.4345 469.492 56.7624 473.215 56.8778 C 517.505 58.25 565.094 54.0858 609.14 57.4935 C 609.364 53.3867 609.518 42.2749 611.395 39.371 C 611.535 45.0424 611.657 61.0674 610.927 66.2528 C 609.729 100.918 610.436 139.736 610.409 174.665 L 610.67 388.753 L 610.742 466.46 C 610.752 483.776 613.787 518.485 602.558 531.011 C 591.611 543.22 554.2 544.989 538.055 545.181 L 537.995 897.938 C 667.533 897.216 796.537 881.263 922.349 850.408 C 982.37 835.357 973.405 840.571 975.754 778.093 L 979.195 682.359 C 985.198 510.446 981.872 341.555 982.734 169.908 L 987.94 178.675 C 988.011 339.981 990.306 500.514 985.261 661.842 C 984.182 697.795 982.859 733.74 981.292 769.675 C 980.514 787.422 980.04 804.994 978.292 822.693 C 976.274 843.122 964.566 845.946 946.946 850.721 C 937.723 853.221 928.357 855.547 919.071 857.832 C 802.619 885.725 683.513 901.052 563.793 903.553 C 425.884 905.926 288.22 891.009 154.02 859.15 C 77.3632 840.754 88.3989 845.061 85.0853 768.859 C 83.2777 729.061 81.9758 689.241 81.1802 649.41 C 77.406 492.021 76.9767 334.571 79.8926 177.164 L 84.9308 169.983 C 85.0178 330.277 82.5108 485.678 86.3798 646.275 C 87.3724 684.809 88.6458 723.335 90.2 761.85 C 90.9356 781.348 91.2403 801.085 93.0732 820.512 C 94.9522 840.429 105.341 840.405 121.753 844.787 C 129.204 846.776 137.023 848.659 144.612 850.536 C 271.096 881.435 400.778 897.345 530.98 897.937 L 530.932 545.12 C 510.044 545.153 461.289 543.937 459.494 515.343 C 458.567 500.576 458.902 483.36 458.905 468.318 L 458.957 375.572 L 459.012 65.3596 C 457.43 57.9555 459.449 45.7951 456.632 38.1816 z"/>
+<path d="M 456.632 38.1816 C 464.895 44.9372 458.718 55.9725 461.204 63.8731 L 461.664 63.9841 L 461.751 62.9271 C 461.892 61.3323 462.169 60.0066 462.486 58.4471 C 465.533 56.4345 469.492 56.7624 473.215 56.8778 C 517.505 58.25 565.094 54.0858 609.14 57.4935 C 609.364 53.3867 609.518 42.2749 611.395 39.371 C 611.535 45.0424 611.657 61.0674 610.927 66.2528 C 609.689 66.7476 608.513 67.5583 607.371 68.2684 C 606.374 74.1129 606.952 117.862 606.961 125.994 L 607.061 262.283 C 603.893 255.89 598.407 247.227 591.087 244.377 C 562.45 233.228 513.875 233.759 484.458 241.516 C 471.841 244.843 467.827 253.06 462.716 263.021 L 462.873 128.914 C 462.936 109.786 463.448 87.7 462.594 68.4488 C 462.555 67.5611 460.041 66.0971 459.012 65.3596 C 457.43 57.9555 459.449 45.7951 456.632 38.1816 z"/>
+<rect style="fill:none;stroke:var(--color-gold);stroke-width:2;vector-effect:non-scaling-stroke" x="490" y="157" width="90" height="25" rx="12.5"/>
+<rect style="fill:none;stroke:var(--color-gold);stroke-width:2;vector-effect:non-scaling-stroke" x="470" y="250" width="130" height="280" rx="35"/>
+<rect style="fill:none;stroke:var(--color-gold);stroke-width:2;vector-effect:non-scaling-stroke" x="482.5" y="250" width="105" height="280" rx="23"/>
+<path d="M 44 608 C 49 612.328 50.151 612.262 51.0313 614.066 C 50.6407 632.944 52.0927 656.129 52.8666 675.256 C 54.4583 716.897 56.41 758.523 58.7214 800.131 C 59.3211 811.22 63.9663 879.597 61.1334 885.224 C 58.4865 886.698 59.6375 886.529 56.8154 885.984 C 54.3665 883.244 45.5259 882.863 36.1186 874.106 C 33.4982 823.997 32.4929 773.584 30.1442 723.435 C 28.6363 691.237 27.5888 658.886 26.7292 626.668 C 26.6591 624.042 26.7631 620.123 28.1515 617.822 C 31.7087 613.713 40.4513 609.515 45.7495 608.863 z"/>
+<path d="M 52.207 1208.94 C 52.4243 1207.39 47.3342 1192.02 47 1170 L 40 1008.14 C 39.1072 986.512 37 956.948 37.6495 935.203 C 37.7517 929.859 52.2195 921.138 57.3155 917.756 C 68 927 66 929 66 929 68 939 75.0209 1071.21 76 1089.12 C 77.9962 1112.31 81 1136 82 1168 82 1170 88 1210 80 1210 C 70 1210 65 1210 52 1205.49 52 1200 52 1207 52 1200 z"/>
+<path d="M 553.686 987.693 L 586.671 1021.21 L 576.777 1031.21 C 572.935 1029.62 548.176 1001.98 544.14 997.579 L 553.686 987.693 z"/>
+<path d="M 518.649 987.64 C 522.06 989.915 525.386 994.471 527.895 997.772 L 495.391 1031.35 L 485.439 1020.93 C 496.577 1009.9 507.647 998.806 518.649 987.64 z"/>
+<path d="M 575.775 929.733 L 585.743 940.605 L 553.612 972.914 C 551.453 971.213 546.154 965.674 543.947 963.49 C 554.311 952.202 565.228 940.895 575.775 929.733 z"/>
+<path d="M 497.509 929.622 C 507.983 940.248 518.52 952.245 528.594 963.367 L 519.269 972.818 L 487.771 940.249 L 497.509 929.622 z"/>
+</g></svg></div>
+  </section>
 
-    <section class="scene f-ink p-nori" id="wrapped">
-      <div class="track"><div class="stage"><div class="container stage__in">
-        <h2>A year in music that designs itself.</h2>
-        <div class="fig fig--fill" aria-hidden="true">
-          <div class="slide f-nori"><p class="slide__k">Minutes listened this year</p><p class="slide__v">41,280</p><p class="slide__k">About 28 days, end to end.</p></div>
-          <p class="unit" id="seed-say">One slide, five seeds.</p>
-        </div>
-      </div></div></div>
-      <div class="container notes">
-        <p><a href="https://quinta0.github.io/navidrome-wrapped/" target="_blank" rel="noopener">navidrome-wrapped</a> builds a recap of every month and every year from ListenBrainz, Last.fm and Navidrome, and each slide plays a matching song from your own library. Every run generates its own design from a seed: a palette that always reads at WCAG AA, two of 40 variable fonts set to a random point in their design space with the axes animated, entrance animations, decorations and, for every slide, which component shows the data. The output is a static folder with the songs and covers inside and no credentials, so it can be shared as it is. One Python file, no dependencies, published on Unraid Community Apps.</p>
-        <p class="get"><a class="btn" href="https://quinta0.github.io/navidrome-wrapped/" target="_blank" rel="noopener">Get navidrome-wrapped</a><span data-dl="wrapped" hidden></span></p>
-        <ul class="stats">
-          <li><b>CA</b> <span>listed in Unraid Community Apps; also runs on TrueNAS SCALE or plain Docker</span></li>
-          <li><b>40</b> <span>bundled variable fonts, with weight, width, slant and custom axes such as morph or bounce animated</span></li>
-          <li><b>10</b> <span>slides Spotify doesn’t make: loyalty, comebacks, the rabbit hole, the time machine, the song on a loop</span></li>
-          <li><b>6</b> <span>layouts and thirteen frames for the summary card, saved as exactly the PNG you see</span></li>
-          <li><b>0</b> <span>dependencies, one Python file shipped as a Docker image</span></li>
-        </ul>
-      </div>
-    </section>
+  <section class="room tall" id="bench" data-rune="the workbench">
+    <div class="say"><h2>On the workbench, sixteen more.</h2></div>
+    <div class="art" data-art="sort"></div>
+    <ul class="works three">
+      <li><a href="https://quinta0.github.io/valgo/" target="_blank" rel="noopener">VALGO</a><p>Sorting, narrated step by step, like the bars above.</p></li>
+      <li><a href="https://github.com/Quinta0/benthicbloom" target="_blank" rel="noopener">BenthicBloom</a><p>Moving wallpapers for GNOME that spare OLED screens.</p></li>
+      <li><b>City simulator</b><p>Owned the Spring Boot backend in a twelve-person team at USI.</p></li>
+      <li><b>Nargothrond Watch</b><p>Health checks for a home server, with email and Discord alerts.</p></li>
+      <li><b>Turnkey TrueNAS rack</b><p>Nine bays, RAID 10 and offsite snapshots for a client.</p></li>
+      <li><a href="https://github.com/Quinta0/riptune" target="_blank" rel="noopener">riptune</a><p>A terminal music client in Rust.</p></li>
+      <li><a href="https://github.com/Quinta0/ObsidianSetup" target="_blank" rel="noopener">ObsidianSetup</a><p>Cross-platform provisioning for Obsidian. PowerShell.</p></li>
+      <li><a href="https://github.com/Quinta0/gravity" target="_blank" rel="noopener">3D gravity simulator</a><p>Orbiting bodies in C++ and OpenGL.</p></li>
+      <li><a href="https://github.com/Quinta0/forestfirecpp" target="_blank" rel="noopener">Forest fire</a><p>Fire over terrain, wind and humidity. C++ and SFML.</p></li>
+      <li><a href="https://github.com/Quinta0/dispatch" target="_blank" rel="noopener">Dispatch</a><p>A self-hosted RSS reader in React.</p></li>
+      <li><a href="https://github.com/Quinta0/dots" target="_blank" rel="noopener">dots</a><p>A Wayland desktop shell on Quickshell and Niri.</p></li>
+      <li><a href="https://github.com/Quinta0/PyColors" target="_blank" rel="noopener">PyColors</a><p>Names the colours in an image, for colour-blind people.</p></li>
+      <li><a href="https://github.com/Quinta0/Aurora-Twilight" target="_blank" rel="noopener">Obsidian themes</a><p>Aurora-Twilight and Chiaroscuro Flow.</p></li>
+      <li><a href="https://github.com/Quinta0/BostonHousing" target="_blank" rel="noopener">Boston housing</a><p>A model that predicts house prices.</p></li>
+      <li><a href="https://github.com/Quinta0/Mandelbrot" target="_blank" rel="noopener">Mandelbrot</a><p>Generative visuals in NumPy.</p></li>
+      <li><b>CorrelateD</b><p>Seven markets in one correlation matrix. Private.</p></li>
+    </ul>
+  </section>
 
-    <section class="scene f-paper p-infrared" id="valgo">
-      <div class="track"><div class="stage"><div class="container stage__in">
-        <h2>Sorting, narrated step by step.</h2>
-        <div class="fig fig--fill" aria-hidden="true">
-          <div class="sort"></div>
-          <p class="unit" id="say">Insertion sort, recorded once and replayed by your scroll.</p>
-        </div>
-      </div></div></div>
-      <div class="container notes">
-        <p><a href="https://quinta0.github.io/valgo/" target="_blank" rel="noopener">VALGO</a> visualises the classic sorting algorithms on a dark, grid-lined canvas, with a commentary track that says what is happening and why. Each algorithm runs once and records every compare, swap, pivot and merge; the player replays that record like a video, so you can pause, scrub and change speed. The bars above work the same way. Next.js, React, TypeScript and Tailwind.</p>
-        <figure class="vis">
-          <svg viewBox="0 0 400 300" role="img" aria-label="Three growth curves: n squared climbs steeply, n log n less so, n plus k stays nearly flat">
-            <path class="axis" d="M30 10V270H390" />
-            <path d="M30 270Q250 270 300 10" /><path d="M30 270Q230 235 390 110" /><path d="M30 270L390 215" />
-            <text x="250" y="24">O(n²)</text><text x="300" y="118">O(n log n)</text><text x="318" y="206">O(n + k)</text>
-            <text x="30" y="292">array size</text>
-          </svg>
-        </figure>
-        <ul class="stats">
-          <li><b>10</b> <span>languages for the commentary panel</span></li>
-          <li><b>3</b> <span>growth curves side by side, O(n²), O(n log n) and O(n + k), with a live marker at the current array size</span></li>
-          <li><b>4</b> <span>colour-coded states: comparing, swapping, pivot and sorted, under a pointer that shows where the algorithm is looking</span></li>
-        </ul>
-      </div>
-    </section>
+  <section class="room tall" id="seam" data-rune="silver vein">
+    <div class="say"><div class="gemhead"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="st" d="M50 4L82 18L96 50L82 82L50 96L18 82L4 50L18 18Z"/><path d="M50 26L67 33L74 50L67 67L50 74L33 67L26 50L33 33Z"/><path class="thin" d="M50 4V26M82 18L67 33M96 50H74M82 82L67 67M50 96V74M18 82L33 67M4 50H26M18 18L33 33M50 26L74 50L50 74L26 50Z"/></svg><h2>A silver vein of contributions, 2023 to now.</h2></div><p>One mark a day; the brighter, the busier. Some of it is in other people’s projects:</p></div>
+    <div class="art" data-art="seam"></div>
+    <ul class="works three">
+      <li><a href="https://github.com/Vysp3r/ProtonPlus/pull/1260" target="_blank" rel="noopener">ProtonPlus 1260</a><p>Diagnostics for broken Steam compatibility tools. Merged.</p></li>
+      <li><a href="https://github.com/Vysp3r/ProtonPlus/pull/1341" target="_blank" rel="noopener">ProtonPlus 1341</a><p>About 160 fewer lines of Vala, same behaviour. Merged.</p></li>
+      <li><a href="https://github.com/Recol/DLSS-Updater/pull/283" target="_blank" rel="noopener">DLSS-Updater 283</a><p>One of four merged pull requests there.</p></li>
+      <li><a href="https://github.com/libratbag/libratbag/pull/1873" target="_blank" rel="noopener">libratbag 1873</a><p>A mouse driver in C from USB captures. Under review.</p></li>
+      <li><a href="https://github.com/libratbag/piper/pull/1121" target="_blank" rel="noopener">Piper 1121</a><p>The Hyperlight’s drawing, for Linux. Under review.</p></li>
+      <li><a href="https://github.com/Sultech/simple-taskbar/pull/41" target="_blank" rel="noopener">Simple Taskbar 41</a><p>Italian and German translations. Merged.</p></li>
+    </ul>
+  </section>
 
-    <section class="scene f-ink p-nori" id="benthic">
-      <div class="track"><div class="stage"><div class="container stage__in">
-        <h2>Wallpapers that move, on screens that last.</h2>
-        <div class="fig fig--fill" aria-hidden="true">
-          <div class="wall"><span>Wallpaper one</span><span>Wallpaper two</span></div>
-          <p class="unit" id="bb-say">Idle dimming: the background fades until you are back.</p>
-        </div>
-      </div></div></div>
-      <div class="container notes">
-        <p><a href="https://github.com/Quinta0/benthicbloom" target="_blank" rel="noopener">BenthicBloom</a> is a GNOME Shell 50 extension that rotates wallpapers with a crossfade, plays looping video or GIF wallpapers and protects OLED screens from burn-in. Frames are decoded with GStreamer and drawn on GNOME Shell’s own Clutter stage; playback pauses on battery power or under a fullscreen window. Written in GJS, with a top-bar indicator and a libadwaita preferences window.</p>
-        <figure class="vis"><canvas class="mini" data-shape="bloom" role="img" aria-label="A bloom drawn as a cloud of points, turning as the page scrolls"></canvas></figure>
-        <ul class="stats">
-          <li><b>Shift</b> <span>the background drifts a few pixels on a slow cycle, so the same subpixels are not lit all day</span></li>
-          <li><b>Dim</b> <span>the background fades when the system sits idle, and a change is forced after a maximum static time</span></li>
-          <li><b>Fix</b> <span>the battery lookup made asynchronous, which removed a freeze at login</span></li>
-        </ul>
-      </div>
-    </section>
+  <section class="room tall" id="road" data-rune="the road">
+    <div class="say"><h2>From commerce school to the server rack.</h2></div>
+    <div class="art" data-art="road"><svg viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path class="st" d="M146 120L180 69L214 120"/><path class="thin" d="M180 69L188 93L183 106"/><path class="st" d="M196 126L222 87L248 126"/><path class="thin" d="M222 87L228 105L225 116"/><path class="st" d="M530 96L560 51L590 96"/><path class="thin" d="M560 51L568 72L563 84"/><path class="st" d="M560 104L600 44L640 104"/><path class="thin" d="M600 44L610 72L604 88"/><path class="st" d="M624 110L650 71L676 110"/><path class="thin" d="M650 71L656 89L653 100"/><path class="st" d="M840 120L900 30L960 120"/><path class="thin" d="M900 30L915 72L906 96"/><path stroke-dasharray="10 8" d="M20 170C90 210 160 150 270 165S420 110 500 135S640 190 760 160S860 130 900 120"/><path class="st" d="M20 156L32 170L20 184L8 170Z"/><path class="st" d="M270 151L282 165L270 179L258 165Z"/><path class="st" d="M510 124L522 138L510 152L498 138Z"/><path class="st" d="M760 146L772 160L760 174L748 160Z"/></svg></div>
+    <ol class="stages">
+      <li><b>2018</b><p>Bellinzona. Four years at the school of commerce, an AFC and a commercial Maturità.</p></li>
+      <li><b>2020</b><p>The homelab starts, and so does a repair bench for clients across Ticino.</p></li>
+      <li><b>2022</b><p>Lugano. Computer science at USI, and the backend of a twelve-person city simulator.</p></li>
+      <li><b>2024</b><p>Over to economics at USI, taught in English, until 2026: 48 ECTS.</p></li>
+    </ol>
+  </section>
 
-    <section class="scene f-paper p-infrared" id="openmouse">
-      <div class="track"><div class="stage"><div class="container stage__in">
-        <h2>Read from a utility, checked on the mouse.</h2>
-        <figure class="fig spec">
-          <div class="spec__sheet">
-            <svg class="spec__mouse" viewBox="112 10 240 460" role="img" aria-label="The Hitscan Hyperlight from above, as I drew it for Piper">
-              <g transform="translate(119.65,20) scale(0.2209) translate(-26,-38)">
-            <path pathLength="1" style="--i:0" d="M 45.9721 324.525 C 45.967 323.941 45.9757 323.361 46.0443 322.736 C 52.2343 266.343 60.2975 182.774 102.588 141.72 C 110.448 134.09 136.847 120.377 147.254 115.338 C 227.936 76.273 318.612 53.9022 407.053 41.2938 C 420.434 39.3862 443.881 37.0488 456.632 38.1816 C 464.895 44.9372 458.718 55.9725 461.204 63.8731 L 461.664 63.9841 L 461.751 62.9271 C 461.892 61.3323 462.169 60.0066 462.486 58.4471 C 465.533 56.4345 469.492 56.7624 473.215 56.8778 C 517.505 58.25 565.094 54.0858 609.14 57.4935 C 609.364 53.3867 609.518 42.2749 611.395 39.371 C 624.554 35.7586 652.503 39.5465 666.912 41.6362 C 760.669 55.2339 854.266 79.3147 937.937 124.753 C 979.563 147.358 990.44 171.286 1002.74 216.423 C 1025.72 300.7 1025.33 387.47 1024.45 474.068 C 1022.9 560.534 1019.83 646.965 1015.23 733.322 C 1010.67 830.296 1009.16 927.39 1010.7 1024.46 C 1012.65 1119.71 1016.7 1214.9 1022.85 1309.97 C 1028.07 1395.34 1036.64 1480.9 1028.51 1566.42 C 1020.82 1647.42 998.172 1727.88 958.049 1798.76 C 897.403 1905.9 793.709 1978.19 675.473 2009.62 C 541.207 2045.31 396.124 2030.08 274.584 1961.56 C 162.756 1898.51 91.8518 1792.98 58.9248 1670.78 C 29.7246 1562.41 35.4945 1464.72 42.9131 1355.02 L 52.207 1208.94 C 52.4243 1207.39 47.3342 1185.02 47.0278 1178.88 L 40.0331 1008.14 C 39.1072 986.512 37.2338 956.948 37.6495 935.203 C 37.7517 929.859 52.2195 921.138 57.3155 917.756 C 56.0976 909.77 55.693 893.824 56.8154 885.984 C 54.3665 883.244 45.5259 882.863 36.1186 874.106 C 33.4982 823.997 32.4929 773.584 30.1442 723.435 C 28.6363 691.237 27.5888 658.886 26.7292 626.668 C 26.6591 624.042 26.7631 620.123 28.1515 617.822 C 31.7087 613.713 40.4513 609.515 45.7495 608.863 C 46.9058 599.027 44.2144 556.093 43.8849 543.228 C 42.6322 502.262 41.9666 461.28 41.8882 420.296 C 41.8128 392.105 41.9453 352.442 45.9721 324.525 z"/>
-            <path pathLength="1" style="--i:1" d="M 456.632 38.1816 C 464.895 44.9372 458.718 55.9725 461.204 63.8731 L 461.664 63.9841 L 461.751 62.9271 C 461.892 61.3323 462.169 60.0066 462.486 58.4471 C 465.533 56.4345 469.492 56.7624 473.215 56.8778 C 517.505 58.25 565.094 54.0858 609.14 57.4935 C 609.364 53.3867 609.518 42.2749 611.395 39.371 C 611.535 45.0424 611.657 61.0674 610.927 66.2528 C 609.729 100.918 610.436 139.736 610.409 174.665 L 610.67 388.753 L 610.742 466.46 C 610.752 483.776 613.787 518.485 602.558 531.011 C 591.611 543.22 554.2 544.989 538.055 545.181 L 537.995 897.938 C 667.533 897.216 796.537 881.263 922.349 850.408 C 982.37 835.357 973.405 840.571 975.754 778.093 L 979.195 682.359 C 985.198 510.446 981.872 341.555 982.734 169.908 L 987.94 178.675 C 988.011 339.981 990.306 500.514 985.261 661.842 C 984.182 697.795 982.859 733.74 981.292 769.675 C 980.514 787.422 980.04 804.994 978.292 822.693 C 976.274 843.122 964.566 845.946 946.946 850.721 C 937.723 853.221 928.357 855.547 919.071 857.832 C 802.619 885.725 683.513 901.052 563.793 903.553 C 425.884 905.926 288.22 891.009 154.02 859.15 C 77.3632 840.754 88.3989 845.061 85.0853 768.859 C 83.2777 729.061 81.9758 689.241 81.1802 649.41 C 77.406 492.021 76.9767 334.571 79.8926 177.164 L 84.9308 169.983 C 85.0178 330.277 82.5108 485.678 86.3798 646.275 C 87.3724 684.809 88.6458 723.335 90.2 761.85 C 90.9356 781.348 91.2403 801.085 93.0732 820.512 C 94.9522 840.429 105.341 840.405 121.753 844.787 C 129.204 846.776 137.023 848.659 144.612 850.536 C 271.096 881.435 400.778 897.345 530.98 897.937 L 530.932 545.12 C 510.044 545.153 461.289 543.937 459.494 515.343 C 458.567 500.576 458.902 483.36 458.905 468.318 L 458.957 375.572 L 459.012 65.3596 C 457.43 57.9555 459.449 45.7951 456.632 38.1816 z"/>
-            <path pathLength="1" style="--i:2" d="M 456.632 38.1816 C 464.895 44.9372 458.718 55.9725 461.204 63.8731 L 461.664 63.9841 L 461.751 62.9271 C 461.892 61.3323 462.169 60.0066 462.486 58.4471 C 465.533 56.4345 469.492 56.7624 473.215 56.8778 C 517.505 58.25 565.094 54.0858 609.14 57.4935 C 609.364 53.3867 609.518 42.2749 611.395 39.371 C 611.535 45.0424 611.657 61.0674 610.927 66.2528 C 609.689 66.7476 608.513 67.5583 607.371 68.2684 C 606.374 74.1129 606.952 117.862 606.961 125.994 L 607.061 262.283 C 603.893 255.89 598.407 247.227 591.087 244.377 C 562.45 233.228 513.875 233.759 484.458 241.516 C 471.841 244.843 467.827 253.06 462.716 263.021 L 462.873 128.914 C 462.936 109.786 463.448 87.7 462.594 68.4488 C 462.555 67.5611 460.041 66.0971 459.012 65.3596 C 457.43 57.9555 459.449 45.7951 456.632 38.1816 z"/>
-            <rect pathLength="1" style="--i:3" x="490" y="157" width="90" height="25" rx="12.5"/>
-            <rect pathLength="1" style="--i:4" x="470" y="250" width="130" height="280" rx="35"/>
-            <rect pathLength="1" style="--i:5" x="482.5" y="250" width="105" height="280" rx="23"/>
-            <path pathLength="1" style="--i:6" d="M 44 608 C 49 612.328 50.151 612.262 51.0313 614.066 C 50.6407 632.944 52.0927 656.129 52.8666 675.256 C 54.4583 716.897 56.41 758.523 58.7214 800.131 C 59.3211 811.22 63.9663 879.597 61.1334 885.224 C 58.4865 886.698 59.6375 886.529 56.8154 885.984 C 54.3665 883.244 45.5259 882.863 36.1186 874.106 C 33.4982 823.997 32.4929 773.584 30.1442 723.435 C 28.6363 691.237 27.5888 658.886 26.7292 626.668 C 26.6591 624.042 26.7631 620.123 28.1515 617.822 C 31.7087 613.713 40.4513 609.515 45.7495 608.863 z"/>
-            <path pathLength="1" style="--i:7" d="M 52.207 1208.94 C 52.4243 1207.39 47.3342 1192.02 47 1170 L 40 1008.14 C 39.1072 986.512 37 956.948 37.6495 935.203 C 37.7517 929.859 52.2195 921.138 57.3155 917.756 C 68 927 66 929 66 929 68 939 75.0209 1071.21 76 1089.12 C 77.9962 1112.31 81 1136 82 1168 82 1170 88 1210 80 1210 C 70 1210 65 1210 52 1205.49 52 1200 52 1207 52 1200 z"/>
-            <path pathLength="1" style="--i:8" d="M 553.686 987.693 L 586.671 1021.21 L 576.777 1031.21 C 572.935 1029.62 548.176 1001.98 544.14 997.579 L 553.686 987.693 z"/>
-            <path pathLength="1" style="--i:9" d="M 518.649 987.64 C 522.06 989.915 525.386 994.471 527.895 997.772 L 495.391 1031.35 L 485.439 1020.93 C 496.577 1009.9 507.647 998.806 518.649 987.64 z"/>
-            <path pathLength="1" style="--i:10" d="M 575.775 929.733 L 585.743 940.605 L 553.612 972.914 C 551.453 971.213 546.154 965.674 543.947 963.49 C 554.311 952.202 565.228 940.895 575.775 929.733 z"/>
-            <path pathLength="1" style="--i:11" d="M 497.509 929.622 C 507.983 940.248 518.52 952.245 528.594 963.367 L 519.269 972.818 L 487.771 940.249 L 497.509 929.622 z"/>
-              </g>
-            </svg>
-            <svg class="spec__leaders" viewBox="0 0 1200 600" aria-hidden="true">
-              <g style="--at:0.3"><path pathLength="1" d="M479 233H300" /><rect x="475.5" y="229.5" width="7" height="7" /></g>
-              <g style="--at:0.3"><path pathLength="1" d="M483.6 311.5H300" /><rect x="480.1" y="308" width="7" height="7" /></g>
-              <g style="--at:0.62"><path pathLength="1" d="M600 58H880" /><rect x="596.5" y="54.5" width="7" height="7" /></g>
-              <g style="--at:0.76"><path pathLength="1" d="M600 91L760 233H880" /><rect x="596.5" y="87.5" width="7" height="7" /></g>
-            </svg>
-            <ul class="spec__notes">
-              <li class="spec__l" style="--at:0.3;--x:25%;--y:38.8%"><code>0x6c</code> <span class="spec__swap"><del>Back</del> <ins>Forward</ins></span></li>
-              <li class="spec__l" style="--at:0.3;--x:25%;--y:51.9%"><code>0x70</code> <span class="spec__swap"><del>Forward</del> <ins>Back</ins></span></li>
-              <li class="spec__r" style="--at:0.62;--x:74.2%;--y:9.7%"><code>3c 01 0f a3</code> <span>Battery, read on the cable too: 60 %, charging</span></li>
-              <li class="spec__r" style="--at:0.76;--x:74.2%;--y:38.8%"><code>0xB7 = 30</code> <span>Auto sleep, in 10-second units: five minutes</span></li>
-            </ul>
-          </div>
-          <figcaption class="unit">My drawing of the Hyperlight for Piper, marked where OpenMouse had it wrong.</figcaption>
-        </figure>
-      </div></div></div>
-      <div class="container notes">
-        <p><a href="https://github.com/OpenMouse-Project/openmouse" target="_blank" rel="noopener">OpenMouse</a> is a browser-based control panel for gaming mice. Its Hitscan driver had been recovered from the vendor utility and had never run on a real mouse. I tested it on a Hitscan Hyperlight, wired and through its 2.4 GHz receiver, and fixed what the hardware disagreed with: the side buttons were swapped, the sleep timer was hidden because its units were unknown, and the battery was only read over wireless. A wired mouse that stays silent is no longer asked again, so polling stays fast.</p>
-        <ul class="merges">
-          <li><a href="https://github.com/OpenMouse-Project/openmouse/pull/1831" target="_blank" rel="noopener"><span class="merges__n">1831</span><span class="merges__repo">openmouse</span><span class="merges__what">Hitscan Hyperlight compatibility, tested wired and through the receiver. Merged.</span></a></li>
-          <li><a href="https://github.com/OpenMouse-Project/mouse-protocol/pull/362" target="_blank" rel="noopener"><span class="merges__n">362</span><span class="merges__repo">mouse-protocol</span><span class="merges__what">The same fixes moved into the driver package, wired and receiver marked hardware-tested. Merged, with me as co&#8209;author.</span></a></li>
-        </ul>
-      </div>
-    </section>
+  <section class="room" id="lake" data-rune="mirror lake">
+    <div class="say">
+      <h2>The mirror lake. Somebody should say hello.</h2>
+      <a class="mail" href="mailto:0pietroquintavalle0@gmail.com">0pietroquintavalle0@gmail.com</a>
+      <div class="row"><button class="btn full" type="button" id="copy">Copy the address</button><a class="btn" href="https://github.com/Quinta0" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://linkedin.com/in/pietro-quintavalle" target="_blank" rel="noopener">LinkedIn</a></div>
+      <dl>
+        <div><dt>Looking for</dt><dd>Infrastructure, DevOps or datacenter roles, on-site or hybrid</dd></div>
+        <div><dt>Languages</dt><dd>Italian native, English C2, German B1 to B2</dd></div>
+        <div><dt>Studies</dt><dd>At USI, Lugano: computer science (66 ECTS, 2022 to 2024) and economics (48 ECTS, 2024 to 2026)</dd></div>
+      </dl>
+    </div>
+    <div class="art" data-art="lake"><svg viewBox="0 0 510 400" preserveAspectRatio="none" aria-hidden="true"><path class="thin" d="M0 200L60 120L90 150L150 60L196 128L240 84L290 140L352 40L400 120L436 92L510 200"/><polygon class="solid star" points="121.0,340.0 112.4,341.0 114.8,344.8 111.0,342.4 110.0,351.0 109.0,342.4 105.2,344.8 107.6,341.0 99.0,340.0 107.6,339.0 105.2,335.2 109.0,337.6 110.0,329.0 111.0,337.6 114.8,335.2 112.4,339.0"/><polygon class="solid star" points="161.0,302.0 152.4,303.0 154.8,306.8 151.0,304.4 150.0,313.0 149.0,304.4 145.2,306.8 147.6,303.0 139.0,302.0 147.6,301.0 145.2,297.2 149.0,299.6 150.0,291.0 151.0,299.6 154.8,297.2 152.4,301.0"/><polygon class="solid star" points="211.0,280.0 202.4,281.0 204.8,284.8 201.0,282.4 200.0,291.0 199.0,282.4 195.2,284.8 197.6,281.0 189.0,280.0 197.6,279.0 195.2,275.2 199.0,277.6 200.0,269.0 201.0,277.6 204.8,275.2 202.4,279.0"/><polygon class="solid star" points="266.0,272.0 257.4,273.0 259.8,276.8 256.0,274.4 255.0,283.0 254.0,274.4 250.2,276.8 252.6,273.0 244.0,272.0 252.6,271.0 250.2,267.2 254.0,269.6 255.0,261.0 256.0,269.6 259.8,267.2 257.4,271.0"/><polygon class="solid star" points="321.0,280.0 312.4,281.0 314.8,284.8 311.0,282.4 310.0,291.0 309.0,282.4 305.2,284.8 307.6,281.0 299.0,280.0 307.6,279.0 305.2,275.2 309.0,277.6 310.0,269.0 311.0,277.6 314.8,275.2 312.4,279.0"/><polygon class="solid star" points="371.0,302.0 362.4,303.0 364.8,306.8 361.0,304.4 360.0,313.0 359.0,304.4 355.2,306.8 357.6,303.0 349.0,302.0 357.6,301.0 355.2,297.2 359.0,299.6 360.0,291.0 361.0,299.6 364.8,297.2 362.4,301.0"/><polygon class="solid star" points="411.0,340.0 402.4,341.0 404.8,344.8 401.0,342.4 400.0,351.0 399.0,342.4 395.2,344.8 397.6,341.0 389.0,340.0 397.6,339.0 395.2,335.2 399.0,337.6 400.0,329.0 401.0,337.6 404.8,335.2 402.4,339.0"/></svg></div>
+  </section>
+</main>
+<footer>
+  <p>A tribute to J.R.R. Tolkien. Erebor, Khazad-dûm, the Doors of Durin and their password, the Mirrormere and Durin’s Crown, the Company, the Bridge, the Balrog, the Book of Mazarbul and the Rings of Power come from <cite>The Hobbit</cite> and <cite>The Lord of the Rings</cite>; Nargothrond and the Ainulindalë, which my projects are named after, from <cite>The Silmarillion</cite>. The runes are Anglo-Saxon ones, as he used in <cite>The Hobbit</cite>, and can be read letter by letter.</p>
+  <p>Every drawing here is original. This is a fan’s personal site, not affiliated with or endorsed by the Tolkien Estate or Middle-earth Enterprises. The fire follows the effect in Doom for the PlayStation.</p>
+  <p><span id="found"></span> Built on CachyOS, btw. <a href="#style">Change the style</a>. <a href="#top">Climb back up</a></p>
+</footer>
+<p class="vh" role="status" id="live"></p>
 
-    <section class="scene f-ink" id="labs">
-      <div class="track"><div class="stage"><div class="container stage__in bench">
-        <h2>The rest of the bench.</h2>
-        <div class="bench__note lb" aria-hidden="true"></div>
-        <ul class="works">
-          <li class="lb"><h3><b>City simulator</b></h3><p>A USI group project. Coordinated a twelve-person Scrum team building a full-stack city simulation. Owned the Spring Boot backend and its integration with the web frontend. Java, Spring Boot, JavaScript.</p></li>
-          <li class="lb"><h3><b>Turnkey TrueNAS rack</b></h3><p>A 19-inch cabinet for a private client: patch panels, nine drive bays, every cable run dressed and labelled. ZFS RAID 10, per-user ACLs and offsite snapshots.</p></li>
-          <li class="lb"><h3><b>Nargothrond Watch</b></h3><p>Scheduled health checks for a home server: container status, ZFS pool health, CrowdSec events and Traefik routes, with email and Discord alerts. Python, no daemon.</p></li>
-          <li class="lb"><h3><a href="https://github.com/Quinta0/riptune" target="_blank" rel="noopener">riptune</a></h3><p>A terminal-native music client in Rust for Subsonic-compatible servers.</p></li>
-          <li class="lb"><h3><a href="https://github.com/Quinta0/ObsidianSetup" target="_blank" rel="noopener">ObsidianSetup, 27 stars</a></h3><p>Cross-platform provisioning for Obsidian and its plugins. PowerShell.</p></li>
-          <li class="lb"><h3><a href="https://github.com/Quinta0/gravity" target="_blank" rel="noopener">3D gravity simulator</a></h3><p>Orbiting bodies with trajectories and a grid, in real time. C++, OpenGL, GLFW.</p></li>
-          <li class="lb"><h3><a href="https://github.com/Quinta0/forestfirecpp" target="_blank" rel="noopener">Forest fire simulation</a></h3><p>Fire spreading over a grid of forest, with vegetation types, elevation, wind, humidity and spontaneous ignition; zoom and pan. C++ and SFML, after <a href="https://github.com/Quinta0/ForestFire" target="_blank" rel="noopener">a Python version</a> for Probability and Statistics at USI.</p></li>
-          <li class="lb"><h3><a href="https://github.com/Quinta0/BostonHousing" target="_blank" rel="noopener">Boston housing</a></h3><p>A machine-learning model that predicts housing prices in Boston, for the same course at USI. Python, Jupyter.</p></li>
-          <li class="lb"><h3><a href="https://github.com/Quinta0/Mandelbrot" target="_blank" rel="noopener">Mandelbrot</a> <a href="https://github.com/Quinta0/MonteCarlo" target="_blank" rel="noopener">and Monte Carlo π</a></h3><p>Generative visuals and a random-sampling estimate of pi. Python, NumPy, Matplotlib.</p></li>
-          <li class="lb"><h3><a href="https://github.com/Quinta0/dispatch" target="_blank" rel="noopener">Dispatch</a></h3><p>A self-hosted RSS reader: three panes on desktop, a stacked view to swipe on mobile. React.</p></li>
-          <li class="lb"><h3><a href="https://github.com/Quinta0/PyColors" target="_blank" rel="noopener">PyColors</a></h3><p>Helps people with colour blindness recognise the colours in an image. Python.</p></li>
-          <li class="lb"><h3><a href="https://github.com/Quinta0/Aurora-Twilight" target="_blank" rel="noopener">Obsidian themes</a></h3><p>Light and dark themes with their own type and colour: Aurora-Twilight and Chiaroscuro Flow. CSS.</p></li>
-          <li class="lb"><h3><a href="https://github.com/Quinta0/dots" target="_blank" rel="noopener">dots</a></h3><p>A Wayland desktop shell that mixes GNOME’s ease with KDE’s customisation. Quickshell and Niri.</p></li>
-          <li class="lb"><h3><b>CorrelateD</b></h3><p>Seven markets and a drill-down correlation matrix, with loading, empty and error states. Private; a screen recording on request.</p></li>
-        </ul>
-      </div></div></div>
-    </section>
+<script type="module">
+import { years as CONTRIB } from './src/contrib.json'
+{
+const $ = q => document.querySelector(q), root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), live = s => { $('#live').textContent = s };
+const hash = (x, y) => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296 };
+const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), s = t => t * t * (3 - 2 * t), u = s(x - i), v = s(y - j), a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v };
 
-    <section class="scene f-paper" id="github">
-      <div class="track"><div class="stage"><div class="container stage__in">
-        <h2>GitHub since 2023, one turn a year.</h2>
-        <div class="fig year-fig">
-          <div class="year-head">
-            <div aria-hidden="true"><span class="mega" id="total">504</span><p class="unit" id="total-unit">contributions in 2026</p></div>
-            <div class="years" role="group" aria-label="Choose a year"></div>
-          </div>
-          <div class="drum-box"><div class="drum" role="img" aria-label="Contribution calendars, one a year, one column a week"></div></div>
-        </div>
-      </div></div></div>
-      <div class="container notes notes--works">
-        <ul class="works">
-          <li class="lb"><h3><a href="https://github.com/Vysp3r/ProtonPlus/pull/1260" target="_blank" rel="noopener">ProtonPlus, PR 1260</a> <a href="https://github.com/Vysp3r/ProtonPlus/pull/1341" target="_blank" rel="noopener">and 1341</a></h3><p>Diagnostics for incomplete Steam compatibility tools, after tracing crashes in the Steam Linux Runtime to unwritten manifest files. Then about 160 fewer lines of Vala: hand-rolled copies swapped for Gee and the language, dead classes and single-use indirection removed, no change in behaviour. Both merged.</p></li>
-          <li class="lb"><h3><a href="https://github.com/Recol/DLSS-Updater/pull/283" target="_blank" rel="noopener">DLSS-Updater, four PRs</a></h3><p>Version chips for DLSS, FSR and XeSS on game cards, backed by <a href="https://github.com/Recol/DLSS-Updater-DLLs/pull/3" target="_blank" rel="noopener">a version manifest</a> in the DLL repository, plus button, hover and alignment fixes, all merged. Two bug reports there as well, one <a href="https://github.com/Recol/DLSS-Updater/issues/240" target="_blank" rel="noopener">traced to a Windows-only os.O_BINARY</a> that broke every update on Linux; both fixed.</p></li>
-          <li class="lb"><h3><a href="https://github.com/libratbag/libratbag/pull/1873" target="_blank" rel="noopener">libratbag, PR 1873</a> <a href="https://github.com/libratbag/piper/pull/1121" target="_blank" rel="noopener">and Piper, PR 1121</a></h3><p>Linux support for the Hitscan Hyperlight, which had none. Opened the requests (<a href="https://github.com/libratbag/libratbag/issues/1744" target="_blank" rel="noopener">libratbag 1744</a>, <a href="https://github.com/libratbag/piper/issues/1056" target="_blank" rel="noopener">Piper 1056</a>), rebuilt the undocumented USB protocol from Wireshark captures, wrote the driver in C and drew the mouse’s SVG for Piper. Under review.</p></li>
-          <li class="lb"><h3><a href="https://github.com/Sultech/simple-taskbar/pull/41" target="_blank" rel="noopener">Simple Taskbar, PR 41</a></h3><p>Italian and German translations for the GNOME Shell taskbar, merged.</p></li>
-          <li class="lb"><h3><a href="https://github.com/optiscaler/OptiScaler/issues/882" target="_blank" rel="noopener">OptiScaler, issue 882</a></h3><p>FSR on Vulkan failing in DOOM: The Dark Ages on an RX 9070 XT under RADV, reported down to a queue-family mismatch; closed once it was traced to extensions Wine and Proton do not have yet.</p></li>
-          <li class="lb"><h3><a href="https://github.com/wllclngn/PANDEMONIUM/issues/18" target="_blank" rel="noopener">scx_pandemonium, issue 18</a></h3><p>A whole-system hang under a sched_ext scheduler, reported down to the starved per-CPU kworkers.</p></li>
-        </ul>
-      </div>
-    </section>
+// ---------- the map: one grid of characters over the whole document. Cells are addressed from the top of the page, so the map scrolls with it
+const cv = $('canvas'), g = cv.getContext('2d'), css = getComputedStyle(root), col = n => css.getPropertyValue('--color-' + n).trim();
+const PAINT = Object.fromEntries(['ground', 'deep', 'sky', 'gold', 'rock-deep', 'lit-deep', 'text', 'soft', 'line', 'far', 'rock', 'lit', 'fire', 'ember', 'water', 'gem', 'void'].map(n => [n, col(n)]));
+// the stone cools from green to blue on the way down, over seventeen steps
+const mix = (a, b, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - f) + parseInt(b.slice(i, i + 2), 16) * f).toString(16).padStart(2, '0')).join('')
+const STEP = 16, DEPTH = Array.from({ length: STEP + 1 }, (_, i) => ({ ...PAINT, ground: mix(PAINT.ground, PAINT.deep, i / STEP), rock: mix(PAINT.rock, PAINT['rock-deep'], i / STEP), lit: mix(PAINT.lit, PAINT['lit-deep'], i / STEP) }))
+const paintAt = y => { const a = rooms[1]?.y1 ?? 0, b = rooms[3]?.y0 ?? 1; return DEPTH[Math.round(clamp((y - a) / (b - a)) * STEP)] }
+// Anglo-Saxon runes, letter for letter
+const RUNE = { th: 'ᚦ', ng: 'ᛝ', st: 'ᛥ', ea: 'ᛠ', a: 'ᚪ', b: 'ᛒ', c: 'ᚳ', d: 'ᛞ', e: 'ᛖ', f: 'ᚠ', g: 'ᚷ', h: 'ᚻ', i: 'ᛁ', j: 'ᛁ', k: 'ᚳ', l: 'ᛚ', m: 'ᛗ', n: 'ᚾ', o: 'ᚩ', p: 'ᛈ', q: 'ᚳ', r: 'ᚱ', s: 'ᛋ', t: 'ᛏ', u: 'ᚢ', v: 'ᚢ', w: 'ᚹ', x: 'ᛉ', y: 'ᚣ', z: 'ᛣ', ' ': '᛫' }
+const runes = s => s.replace(/th|ng|st|ea|[a-z ]/g, k => RUNE[k])
+document.querySelectorAll('[data-rune]').forEach(el => {
+  const side = f => `<svg viewBox="0 0 400 22" preserveAspectRatio="none"${f ? ' style="scale:-1 1"' : ''}><path d="M0 11H330L342 2H388L398 11L388 20H342L330 11"/><path class="thin" d="M0 5H322M0 17H322"/></svg>`, d = document.createElement('div')
+  d.className = 'lintel'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = side(0) + `<span>${runes(el.dataset.rune)}</span>` + side(1); el.prepend(d)
+})
+document.querySelectorAll('.rings li').forEach(el => el.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 44 52" aria-hidden="true"><path class="st" fill-rule="evenodd" d="M5 34A17 16 0 0 0 39 34A17 16 0 0 0 5 34ZM10 34A12 11 0 0 0 34 34A12 11 0 0 0 10 34Z"/><path class="gem" d="M22 2L31 9L28 18H16L13 9Z"/><path class="thin" d="M22 2L31 9L28 18H16L13 9ZM13 9H31"/></svg>'))
+$('#archrunes').textContent = runes('pietro quintavalle') + ' ᛭ ' + runes('systems that hold') + ' ᛭ ' + runes('under the mountain')
 
-    <section class="contact f-ink night" id="contact">
-      <div class="container contact__in">
-        <h2>What should move next?</h2>
-        <a class="mail" href="mailto:0pietroquintavalle0@gmail.com">0pietroquintavalle0@gmail.com</a>
-        <p class="contact__lead">I’m looking for infrastructure, DevOps or datacenter roles, on-site or hybrid, and I build interactive motion in code. Based in Ticino and open to Zurich, Zug, Lucerne, Basel, Geneva or Lausanne. Italian national with a Swiss Permit C; Italian native, English C2, German B1 to B2. BSc Economics at USI Lugano, after 66 ECTS in computer science.</p>
-        <figure class="ascii"><pre aria-hidden="true"></pre><figcaption>A river coming down through the trees, drawn in characters.</figcaption></figure>
-        <ul class="links">
-          <li><a href="https://github.com/Quinta0" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://linkedin.com/in/pietro-quintavalle" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://gitlab.com/Quinta0" target="_blank" rel="noopener">GitLab</a></li>
-          <li><a href="https://codeberg.org/Quinta" target="_blank" rel="noopener">Codeberg</a></li>
-        </ul>
-        <p class="tools">Linux, Proxmox VE, TrueNAS, ZFS, Unraid, Kubernetes, Docker, Ansible, GitHub Actions, Bash, Python, C, C++, Rust, WireGuard, Tailscale, Cloudflare, Prometheus, Grafana.</p>
-        <p class="tools">React, TypeScript, CSS and SVG, Next.js, C++, OpenGL, Python, GStreamer and GNOME Shell extensions.</p>
-        <p class="tools">Off the clock: CachyOS on the desktop, the modern Doom trilogy, The Lord of the Rings, 3D printing and anime.</p>
-        <footer class="foot"><p>Built on CachyOS, btw. Set in Archivo and Hanken Grotesk.</p></footer>
-      </div>
-    </section>
-  </main>
-  <script type="module" src="/src/main.ts"></script>
+let CW = 8, CH = 15, size = 13, cols = 0, rooms = [], shafts = [], arts = [], hero = { r: 0 }, ridge = [], far = [], docRows = 0;
+function measure() {
+  size = innerWidth < 860 ? 10 : 13; CH = Math.round(size * 1.2)
+  g.font = `400 ${size}px ${css.getPropertyValue('--font-body')}`; CW = g.measureText('M'.repeat(50)).width / 50
+  cols = Math.ceil(root.clientWidth / CW)
+  const box = el => { const q = el.getBoundingClientRect(); return { el, x0: Math.floor(q.left / CW), x1: Math.ceil(q.right / CW), y0: Math.floor((q.top + scrollY) / CH), y1: Math.ceil((q.bottom + scrollY) / CH) } };
+  rooms = [...document.querySelectorAll('.room')].map(box); rooms[rooms.length - 1].y1 = box($('footer')).y1
+  arts = [...document.querySelectorAll('.art')].map(el => { const b = box(el); return { ...b, name: el.dataset.art, W: b.x1 - b.x0, H: b.y1 - b.y0 } })
+  hero = { ...box($('.hero > div')), r: box($('.hero')).y1 }
+  docRows = Math.ceil(document.body.offsetHeight / CH)
+  const small = innerWidth < 860, peakX = cols * CW * (small ? .5 : .72)
+  $('#moongate').style.left = peakX + 'px'
+  shafts = rooms.map((b, i) => { const x = i ? Math.floor(cols * [0, .62, .4, .5, .56, .44, .52, .6, .46, .55, .42, .58, .5][i]) : Math.round(peakX / CW); return { x0: x - 3, x1: x + 3, y0: i ? rooms[i - 1].y1 : hero.r - 3, y1: b.y0 } })
+  // one lonely peak with long shoulders, beside the words on a wide screen and under them on a phone; low hills behind it
+  const under = Math.max(4, hero.r - hero.y1 - 2), top = small ? under : hero.r * .8, reach = cols * CW * (small ? .62 : .36)
+  const rough = (px, k) => noise(px / 60 + k, k) * .6 + noise(px / 22 + k, k + 4) * .4 - .5
+  ridge = Array.from({ length: cols + 1 }, (_, x) => {
+    const px = x * CW, d = Math.abs(px - peakX) / reach, up = d < 1 ? Math.pow(1 - d, 1.35) * .84 + .1 * (1 - d) : 0
+    const y = hero.r - Math.round(top * Math.max(.06 + noise(px / 90, 3) * .05, up + rough(px, 7) * .1 * Math.min(1, d * 4 + .15)))
+    return px < hero.x1 * CW + 30 ? Math.max(y, hero.y1 + 2) : y
+  })
+  far = ridge.map((_, x) => Math.max(hero.r - Math.round(Math.min(under, hero.r * .2) * (.35 + noise(x * CW / 130, 21) * .5 + rough(x * CW, 31) * .2)), 0))
+  // the two bridges stand under their rails
+  const m = arts.find(a => a.name === 'mine'), lane = m.H >> 1
+  document.querySelectorAll('.bridge').forEach((el, k) => { el.style.top = (m.y0 + k * lane + lane - 3) * CH - scrollY - m.el.getBoundingClientRect().top + 'px'; el.style.height = CH * 2.6 + 'px' })
+}
+
+// ---------- letters made of characters, sampled from the typeface
+const cut = new Map(), off = document.createElement('canvas'), og = off.getContext('2d', { willReadFrequently: true });
+function raster(text, W, H) {
+  const key = text + W + 'x' + H; if (cut.has(key)) return cut.get(key)
+  off.width = W * 4; off.height = H * 8
+  og.font = `700 100px ${css.getPropertyValue('--font-body')}`; const m = og.measureText(text), up = m.actualBoundingBoxAscent
+  og.setTransform(W * 4 / m.width, 0, 0, H * 8 / up, 0, H * 8); og.fillText(text, 0, 0); og.setTransform(1, 0, 0, 1, 0, 0)
+  const d = og.getImageData(0, 0, off.width, off.height).data, out = []
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let n = 0; for (let j = 0; j < 8; j++) for (let i = 0; i < 4; i++) n += d[((y * 8 + j) * off.width + x * 4 + i) * 4 + 3]; out.push(n / 8160) }
+  if (cut.size > 200) cut.clear()
+  cut.set(key, out); return out
+}
+const solid = v => v > .8 ? '#' : v > .55 ? '%' : v > .3 ? '+' : v > .12 ? '.' : '';
+
+// ---------- what each chamber draws: called once a frame with its size, returns a function from a cell to [character, colour]
+let fell = -99, ran = -99, hot = 0, heatOne = 0, turn = 0, flick = 0, forged = 0, oneAt = 0, lord = null, seedNow = 0x1e00, wrong = false, beast = null;
+let knocked = -1, watts = 17, shown = 17, heat = [], heatW = 0, carts = null, plucks = [], sorter = null;
+const PORTS = 65536, doors = a => { const n = Math.floor(a.W / 4), m = Math.floor(a.H / 3); return { n, m, per: PORTS / (n * m) } };
+// a shape of mine, drawn in halves around x = 100 on a field 200 high, then cut into character cells: how much of each is covered
+const carve = (W, H, k) => draw => {
+  const cw = 4, chh = 4 * CH / CW, n = Math.floor(chh), out = new Float32Array(W * H); k *= H * chh / 200
+  off.width = W * cw; off.height = Math.ceil(H * chh); og.setTransform(k, 0, 0, k, W * cw / 2 - 100 * k, 0); og.fillStyle = '#000'
+  draw(pts => { for (const f of [1, -1]) { og.beginPath(); pts.forEach(([x, y]) => og.lineTo(100 + f * (x - 100), y)); og.closePath(); og.fill() } }); og.setTransform(1, 0, 0, 1, 0, 0)
+  const d = og.getImageData(0, 0, off.width, off.height).data
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let s = 0; for (let j = 0; j < n; j++) for (let i = 0; i < cw; i++) s += d[(Math.floor(y * chh + j) * off.width + x * cw + i) * 4 + 3]; out[y * W + x] = s / (255 * n * cw) }
+  return out
+}
+// the Bridge: a span of loose stones and nine figures on it. r counts from the start of the run, s from the blow of the staff
+const RUN = 4.4, BACK = 8.4;
+function bridge(W, H, t, r, s) {
+  const mid = W / 2, deck = Math.round(H * .8), cells = new Map(), put = (x, y, str, c) => { for (let i = 0; i < str.length; i++) if (str[i] !== ' ') cells.set((Math.round(y) + 9) * 1024 + Math.round(x) + i + 99, [str[i], c]) }
+  if (r >= 0) for (let i = 0; i < 9; i++) {
+    const last = i === 8, stop = last ? mid - 1 : W - Math.floor(W * .18) + (7 - i) * 3, far = -5 - i * 5 - (last ? 5 : 0) + r * (W / 2 + 50) / 4.2, x = Math.min(stop, far) + (!last && s > 5.5 ? (s - 5.5) * 22 : 0)
+    const going = far < stop || !last && s > 5.5, step = going && Math.floor(r * 9 + i) % 2, y = deck - 1 + (last && s > 2.4 ? (s - 2.4) ** 2 * H * .5 : 0)
+    if (last) { if (s < 6) { put(x, y - 3, ' ^ ', 'text'); put(x, y - 2, ' o' + (s > 0 && s < 1 ? '*' : '+'), s > 0 && s < 1 ? 'gem' : 'text'); put(x, y - 1, '/A|', 'text'); put(x, y, step ? '/ |' : '| |', 'text') } continue }
+    if (i > 1 && i < 6) { put(x, y - 1, ' o ', 'gem'); put(x, y, step ? ' A ' : ' n ', 'gem') } // four hobbits
+    else { put(x, y - 2, i === 0 ? '   ' : ' o ', 'text'); put(x, y - 1, ['oP ', '/|)', '', '', '', '', '0|\\', '/|/'][i], i ? 'text' : 'gold'); put(x, y, step ? '/ \\' : ' | ', i ? 'text' : 'gold') } // a dwarf, an elf, two men
+  }
+  return (x, y) => {
+    const c = cells.get((y + 9) * 1024 + x + 99); if (c) return [c[0], c[1], 1]
+    if (y < deck) return
+    const u = Math.abs(x - mid) / mid, thick = 2 + Math.round(u * u * H * .16), loose = s > 0 && u < .6 + hash(x >> 1, 3) * .08
+    if (loose && s > 6.4 && u < .7 * (1 - (s - 6.4) / 1.6)) return // laid again from both ends
+    for (let row = deck; row <= Math.min(y, deck + thick - 1); row++) {
+      const d = !loose || s > 6.4 ? 0 : Math.abs(x - mid) <= 3 ? s - 2.4 : s - .5 - u * 1.6 - hash(x >> 2, row) * .4 // the stone he stands on goes last
+      if (row + Math.floor(d > 0 ? d * d * H * .8 : 0) === y) return row === deck ? ['=', 'gold', 1] : ['#%&8'[hash(x, row) * 4 | 0], 'lit', 1]
+    }
+  }
+}
+// the One: a band with a rounded section, turned in three dimensions. Gold is mostly what it reflects, so each facet is coloured by
+// where its reflection points: dark hall, bright horizon, fire below. The letters run round it outside and in, and light as heat passes
+const one = $('#one'), og1 = one.getContext('2d'), WORDS = [...(runes('five years every day') + '᛭').repeat(2)], RAMP = [[-1, 'gold'], [-.88, 'gem'], [-.72, 'gold'], [-.5, 'far'], [-.3, 'void'], [-.05, 'gold'], [.12, 'text'], [.3, 'gold'], [.62, 'void'], [1, 'gold']]
+const rgb = n => [1, 3, 5].map(i => parseInt(PAINT[n].slice(i, i + 2), 16)), GOLD = Array.from({ length: 257 }, (_, i) => {
+  const v = i / 128 - 1, k = Math.max(1, RAMP.findIndex(r => r[0] >= v)), [a, p] = RAMP[k - 1], [b, q] = RAMP[k], f = (v - a) / (b - a), base = rgb('gold')
+  return rgb(p).map((c, j) => (c + (rgb(q)[j] - c) * f) * .72 + base[j] * .28)
+})
+function drawOne(now) {
+  const dt = clamp((now - oneAt) / 1000, 0, .1), w = one.clientWidth, hh = one.clientHeight, dpr = Math.min(2, devicePixelRatio); oneAt = now
+  if (one.width !== Math.round(w * dpr) || one.height !== Math.round(hh * dpr)) { one.width = Math.round(w * dpr); one.height = Math.round(hh * dpr) }
+  flick *= Math.exp(-dt * 1.1); forged *= Math.exp(-dt * .5); turn += still ? 0 : dt * (.45 + flick)
+  const t = still ? 0 : now / 1000, heat = Math.min(1, heatOne + forged), U = w * .37, tilt = .5 + Math.sin(t * .7) * .09, roll = Math.sin(t * .5) * .1, ct = Math.cos(tilt), st = Math.sin(tilt), cr = Math.cos(roll), sr = Math.sin(roll), cy = hh * .5 + Math.sin(t * 1.3) * hh * .02
+  const rot = (x, y, z) => { const Y = y * ct - z * st, Z = y * st + z * ct; return [x * cr - Y * sr, x * sr + Y * cr, Z] } // y up, z to the eye
+  const spot = (x, y, z) => { const p = rot(x, y, z), k = U / (1 - p[2] * .14); return [w / 2 + p[0] * k, cy - p[1] * k, p[2]] }
+  const N = 132, M = 24, B = .1, H = .235, skin = (a, f) => { const r = 1 + B * Math.cos(f); return [Math.cos(a) * r, H * Math.sin(f), Math.sin(a) * r] }
+  const grid = []; for (let i = 0; i <= N; i++) for (let j = 0; j <= M; j++) grid.push(spot(...skin(i / N * 6.28319, j / M * 6.28319)))
+  const faces = []
+  for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) {
+    const a = (i + .5) / N * 6.28319, f = (j + .5) / M * 6.28319, c = Math.cos(f) / B, s = Math.sin(f) / H, l = Math.hypot(c, s), n = rot(Math.cos(a) * c / l, s / l, Math.sin(a) * c / l); if (n[2] < -.12) continue
+    const e = i * (M + 1) + j, q = [grid[e], grid[e + 1], grid[e + M + 2], grid[e + M + 1]], sway = Math.sin(a * 3 + turn * 2) * .07 + Math.sin(a * 7 - turn) * .03 // the hall is uneven, so the reflections crawl
+    const base = GOLD[Math.round((clamp(2 * n[2] * n[1] + sway, -1, 1) + 1) * 128)], glint = Math.max(0, n[0] * -.5 + n[1] * .62 + n[2] * .6) ** 26, inner = Math.cos(f) < 0 ? .62 : 1, k = (.42 + .58 * Math.max(0, n[2])) * inner
+    faces.push([(q[0][2] + q[2][2]) / 2, q, `rgb(${base.map((v, m) => Math.min(255, v * k * (1 + heat * [.45, -.05, -.35][m]) + glint * 210) | 0)})`])
+  }
+  faces.sort((p, q) => p[0] - q[0])
+  og1.setTransform(dpr, 0, 0, dpr, 0, 0); og1.clearRect(0, 0, w, hh); og1.lineWidth = .8; og1.lineJoin = 'round'
+  const lay = back => { for (const [z, q, c] of faces) if (z < 0 === back) { og1.beginPath(); for (const p of q) og1.lineTo(p[0], p[1]); og1.closePath(); og1.fillStyle = og1.strokeStyle = c; og1.fill(); og1.stroke() } }
+  const write = inside => {
+    og1.font = `400 100px ${css.getPropertyValue('--font-rune')}`; og1.textAlign = 'center'; og1.textBaseline = 'middle'
+    WORDS.forEach((ch, i) => {
+      const a = (inside ? 1 : -1) * i / WORDS.length * 6.28319 + turn, r = inside ? 1 - B - .003 : 1 + B + .003, sgn = inside ? -1 : 1, n = rot(Math.cos(a) * sgn, 0, Math.sin(a) * sgn); if (n[2] < .08) return
+      const p = spot(Math.cos(a) * r, 0, Math.sin(a) * r), d = inside ? 1 : -1, x = spot(Math.cos(a + d * .01) * r, 0, Math.sin(a + d * .01) * r), y = spot(Math.cos(a) * r, -.01, Math.sin(a) * r), g2 = .215 / 100
+      const wave = Math.exp(-((((i / WORDS.length * 6.28319 - t * 1.1) % 6.28319 + 6.28319) % 6.28319 - 3.14159) ** 2) * 1.4), lit = Math.min(1, .3 + wave * .7 + heat)
+      og1.setTransform(dpr * (x[0] - p[0]) * 100 * g2, dpr * (x[1] - p[1]) * 100 * g2, dpr * (y[0] - p[0]) * 100 * g2, dpr * (y[1] - p[1]) * 100 * g2, dpr * p[0], dpr * p[1])
+      og1.globalAlpha = clamp(n[2] * 2.2) * lit * (inside ? .8 : 1); og1.shadowColor = PAINT.fire; og1.shadowBlur = 16 * lit * dpr; og1.fillStyle = lit > .7 ? PAINT.text : lit > .45 ? PAINT.gem : PAINT.ember; og1.fillText(ch, 0, 0)
+      if (lit > .6) og1.fillText(ch, 0, 0)
+    })
+    og1.setTransform(dpr, 0, 0, dpr, 0, 0); og1.globalAlpha = 1; og1.shadowBlur = 0
+  }
+  lay(true); write(true); lay(false); write(false)
+}
+const DRAW = {
+  gate(a, t) { // the wall of ports; the doors stand in front of it, and light comes through when they open
+    const { n, m } = doors(a), half = a.H * CH * 300 / 340 / 2 / CW, open = $('[data-art=gate]').classList.contains('open')
+    return (x, y) => {
+      const u = x - a.W / 2
+      if (Math.abs(u) < half - .5) {
+        if (!open || Math.abs(u) > half * .62 || y < a.H * .2) return
+        const ray = Math.sin(Math.atan2(u * .6, a.H - y + 3) * 13 + t * .8), far = Math.hypot(u * .6, a.H - y) / a.H
+        return ray > far * 1.3 - .75 ? ['@#*+=-:.'[Math.min(7, Math.floor(far * 8))], far < .35 ? 'text' : 'fire'] : undefined
+      }
+      const i = x >> 2, j = Math.floor(y / 3), k = x & 3, l = y % 3; if (i >= n || j >= m || k === 3 || i * 4 + 3 > a.W / 2 - half && i * 4 < a.W / 2 + half) return
+      const on = j * n + i === knocked, ch = [' _ ', '| |', on ? '|x|' : "|'|"][l][k]
+      return [ch, on ? 'gem' : (hash(i, j) > .8 ? 'gold' : 'lit')]
+    }
+  },
+  hall(a, t) { // four machines, one in each pillar
+    const floor = Math.floor(a.H * .92), people = new Map()
+    for (let i = 0; i < 12; i++) people.set(Math.floor(((hash(i, 5) * a.W + t * (1.2 + hash(i, 6) * 2.5) * (i % 2 ? 1 : -1)) % a.W + a.W) % a.W), i)
+    return (x, y) => {
+      if (y === floor || y === floor + 1) { const i = people.get(x); return i === undefined ? undefined : [y === floor ? 'o' : 'A', i % 3 ? 'text' : 'gem'] }
+      const f = (x + .5) / a.W * 4, k = Math.floor(f), u = Math.abs(f - k - .5) / .175; if (u > 1 || y < a.H * .22 || y > a.H * .81) return
+      const row = y % 3; if (row === 0) return ['-', 'lit']
+      if (row === 1) { const on = hash(x * 31, y * 17 + Math.floor(t * (2 + hash(x, y) * 5))) > .5; return x % 2 ? [on ? 'o' : '.', on ? 'water' : 'lit'] : undefined }
+      return [':', 'rock']
+    }
+  },
+  // the fire from the 1997 console port of Doom: heat rises a cell at a time and cools at random. The flames stand as high as the watts
+  forge(a, t, moved) {
+    const { W, H } = a, big = H - 1
+    if (heatW !== W || heat.length !== W * H) { heat = new Float32Array(W * H); heatW = W; moved = 90 }
+    for (let s = 0; s < moved; s++) {
+      if (!still) shown += (watts - shown) * .08; else shown = watts
+      const cool = 2 / (big * shown / 85)
+      for (let x = 0; x < W; x++) heat[(H - 1) * W + x] = 1
+      for (let y = 0; y < H - 1; y++) for (let x = 0; x < W; x++) { const q = Math.random(), from = clamp(x + Math.floor(Math.random() * 3) - 1, 0, W - 1); heat[y * W + x] = Math.max(0, heat[(y + 1) * W + from] - q * cool) }
+    }
+    const nw = Math.min(Math.round(W * .5), 30), nh = Math.round(nw * .36), n = raster(String(Math.round(shown)), nw, nh), nx = (W - nw) >> 1
+    return (x, y) => {
+      const u = x - nx, v = y - Math.round(H * .19)
+      if (u >= 0 && u < nw && v >= 0 && v < nh) { const c = solid(n[v * nw + u]); if (c) return [c, 'text'] }
+      if (Math.min(x, W - 1 - x) < W * .1 || y < H * .1) return // behind the stone of the arch
+      const h = heat[y * W + x]; if (h > .04) return [' .:-=+*#%@'[Math.min(9, Math.ceil(h * 9))], h > .55 ? 'fire' : 'ember']
+    }
+  },
+  // the Balrog: a horned shadow, an outline of mine cut into cells, with fire that streams up from its edges
+  balrog(a, t) {
+    const { W, H } = a
+    if (!beast || beast.W !== W || beast.H !== H) {
+      const cut = carve(W, H, .84)
+      const body = cut(both => {
+        both([[99, 66], [110, 60], [122, 66], [146, 62], [168, 48], [180, 28], [176, 4], [196, 28], [198, 58], [182, 82], [152, 96], [146, 110], [136, 128], [124, 146], [112, 160], [99, 168]]) // skull and horns
+        both([[99, 136], [130, 136], [142, 150], [166, 152], [196, 162], [216, 186], [222, 201], [99, 201]]) // shoulders
+        both([[186, 160], [214, 120], [254, 84], [308, 62], [280, 92], [292, 112], [262, 122], [268, 146], [238, 150], [230, 184]]) // shadow like wings
+      })
+      const eyes = cut(both => both([[106, 110], [132, 94], [130, 104], [112, 115]])), maw = cut(both => both([[99, 139], [106, 135], [111, 140], [119, 133], [114, 146], [106, 150], [99, 147]]))
+      let glow = body.slice(); const rx = Math.max(2, Math.round(H * .11)), ry = Math.max(1, Math.round(H * .06))
+      for (let pass = 0; pass < 2; pass++) for (const [dx, dy, r] of [[1, 0, rx], [0, 1, ry]]) { const n = new Float32Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let s = 0; for (let q = -r; q <= r; q++) { const X = x + dx * q, Y = Math.min(H - 1, y + dy * q); if (X >= 0 && X < W && Y >= 0) s += glow[Y * W + X] } n[y * W + x] = s / (2 * r + 1) } glow = n }
+      beast = { W, H, body, eyes, maw, glow }
+    }
+    const { body, eyes, maw, glow } = beast, at = (m, x, y) => x < 0 || x >= W || y < 0 ? 0 : m[Math.min(H - 1, Math.round(y)) * W + Math.round(x)] || 0
+    // the Company crosses, he turns, and at the blow it all goes down; later the stones are laid again and the chase restarts
+    if (!still && fell > 0 && t - fell > BACK) { ran = t; fell = -99 }
+    const s = still ? (fell > 0 ? 4 : -1) : fell > 0 ? t - fell : -1, r = still ? RUN : ran > 0 ? t - ran : -1, drop = s < .8 ? 0 : s < 6.4 ? Math.min(H * 1.3, (s - .8) ** 2 * H * .45) : Math.max(0, H * 1.3 * (1 - (s - 6.4) / 1.8))
+    const span = bridge(W, H, t, r, s), deck = Math.round(H * .8), open = s > 1 && s < 7
+    const look = lamp.set ? Math.round(clamp((lamp.x / CW - a.x0 - W / 2) / W * 4, -1, 1)) : 0
+    return (x, y) => {
+      const c = span(x, y); if (c) return c
+      if (s > 0 && s < 1.1) { const d = Math.hypot(x - W / 2 - 1, (y - deck + 3) * 1.9); if (Math.abs(d - s * W * .5) < 2 || d < 5 * (1 - s)) return ['*', 'text'] } // the staff
+      if (y > deck) { const e = noise(x / 6, y / 3 + t * 1.6) * (y - deck + 2) / (H - deck); if (e > .4) return ['.:-=+*'[Math.min(5, Math.floor((e - .4) * 11))], e > .75 ? 'fire' : 'ember'] } // the chasm
+      const v = y - drop
+      if (v >= 0) {
+        if (at(eyes, x - look, v) > .3) return ['@', Math.sin(t * 5) > -.6 ? 'gem' : 'fire', 1]
+        if (at(maw, x, v) > .35) return [hash(x, y + Math.floor(t * 9)) > .4 ? '*' : '+', 'fire', 1]
+      }
+      const inside = v < 0 ? 0 : at(body, x, v), wx = (noise(x / 9, y / 5 + t * 1.5) - .5) * 11, wy = noise(x / 6 + 5, y / 4 + t * 2.1) * H * .24
+      const ribbon = 1 - Math.abs(2 * noise((x + wx * 1.6) / 5, y / 8 + t * 1.7) - 1)
+      if (inside > .5) {
+        const edge = Math.min(at(body, x - 1, v), at(body, x + 1, v), v < 1 ? 0 : at(body, x, v - 1), at(body, x, v + 1)) < .5
+        return edge ? [hash(x, y + Math.floor(t * 6)) > .5 ? '#' : '%', ribbon > .55 ? 'fire' : 'ember', 1] : [ribbon > .965 ? '.' : ' ', 'ember', 1]
+      }
+      const heatNow = at(glow, x + wx, v + wy) * 1.75 * (.25 + .9 * ribbon * ribbon) * clamp((H - y) / 2 + .6)
+      if (heatNow > .1) return [' .:-=+*#%@'[Math.min(9, 1 + Math.floor(heatNow * 9))], heatNow > .62 ? 'gem' : heatNow > .36 ? 'fire' : 'ember']
+      if (open) { const e = noise(x / 7, y / 5 + t * 1.8) * (.25 + 1.1 * (y / H) ** 2); if (e > .42) return ['.:-=+*'[Math.min(5, Math.floor((e - .42) * 10))], e > .72 ? 'fire' : 'ember']; if (hash(x, y + Math.floor(t * 7)) > .985) return ['.', 'fire'] } // what is left: the glow, and ash going up
+    }
+  },
+  // the recap: a page dressed from the digits of its seed
+  book(a, t) {
+    const { W, H } = a, tone = [['fire', 'ember'], ['water', 'lit'], ['gem', 'fire'], ['text', 'water'], ['gold', 'ember']][seedNow % 5], kind = (seedNow >> 4) % 5, ink = [' .:+#', ' .-=%', " '~*@", ' ./X#'][(seedNow >> 7) % 4]
+    const x0 = Math.ceil(W * .08), x1 = Math.floor(W * .46), y0 = Math.ceil(H * .18), nw = x1 - x0, nh = Math.round(nw * .42), n = raster('688', nw, nh), k = 3 + (seedNow >> 9) % 5
+    const lines = { [y0]: 'hours', [y0 + 1]: 'listened', [y0 + nh + 5]: 'about 28', [y0 + nh + 6]: 'days' }
+    return (x, y) => {
+      if (x < W * .5) { const s = lines[y], c = s && s[x - x0]; if (c && c !== ' ') return [c, 'text']; const u = x - x0, v = y - y0 - 3; if (u >= 0 && u < nw && v >= 0 && v < nh) { const m = solid(n[v * nw + u]); if (m) return [m, tone[0]] } return }
+      if (x < W * .55 || x > W * .92 || y < H * .15 || y > H * .87) return
+      const u = x - W * .735, v = (y - H * .5) * 1.8, d = Math.hypot(u, v)
+      const f = [Math.sin(u / k + Math.sin(v / 5 + t)) + Math.sin(v / k - t), Math.sin((Math.abs(u) + Math.abs(v)) / k * 1.6 - t * 1.4) * 2, Math.sin(Math.atan2(v, u) * k * 2 + t) + Math.cos(d / 3 - t), Math.sin(u * 6.283 / (k * 2)) * Math.sin(v * 6.283 / (k * 2) + t) * 2, Math.sin(d / k * 2 - t * 2) * 2][kind]
+      return [ink[clamp(Math.floor((f + 2) * 1.25), 0, 4)], tone[f > .6 ? 0 : 1]]
+    }
+  },
+  mouse(a, t) { // what the drawing cannot show: the names on the side buttons, and the radio
+    const { W, H } = a, edge = Math.floor(W / 2 - 112 / 570 * H * CH / CW), right = Math.ceil(W / 2 + 112 / 570 * H * CH / CW), rows = new Map()
+    const put = (s, x, y, c) => { for (let i = 0; i < s.length; i++) if (s[i] !== ' ') rows.set(x + i + y * W, [s[i], c]) }
+    const names = wrong ? ['Back', 'Forward'] : ['Forward', 'Back']
+    names.forEach((s, i) => { const y = Math.round(H * [.468, .59][i]); put(s + ' ' + '-'.repeat(Math.max(1, Math.min(9, edge - s.length - 2))), Math.max(0, edge - s.length - 1 - Math.max(1, Math.min(9, edge - s.length - 2))), y, wrong ? 'ember' : 'gem') })
+    put(wrong ? '- battery ?' : '- battery 60%', right + 1, Math.round(H * .42), wrong ? 'ember' : 'gem'); put(wrong ? '- sleep ?' : '- sleep 5 min', right + 1, Math.round(H * .54), wrong ? 'ember' : 'gem')
+    return (x, y) => {
+      const c = rows.get(x + y * W); if (c) return c
+      const v = (H * .2 - y) * 1.8, u = x - W / 2, d = Math.hypot(u, v)
+      if (v > 0 && d > 3 && Math.abs(u) < v * 1.6 && ((d - t * 5) % 6 + 6) % 6 < 1.1) return [d < 9 ? 'o' : '.', 'water']
+    }
+  },
+  // the maker of the One, in his helm: a crowned shadow for the pupil of an eye of fire. It warms when you point at a ring
+  sauron(a, t) {
+    const { W, H } = a
+    if (!lord || lord.W !== W || lord.H !== H) {
+      const cut = carve(W, H, 1)
+      lord = { W, H, body: cut(both => { both([[99, 6], [104, 40], [111, 18], [116, 46], [128, 28], [127, 58], [133, 78], [129, 102], [118, 120], [106, 130], [99, 132]]); both([[99, 122], [120, 122], [136, 136], [150, 114], [153, 144], [178, 126], [178, 154], [198, 170], [208, 201], [99, 201]]) }), eyes: cut(both => both([[104, 82], [125, 68], [123, 81], [108, 89]])), slit: cut(both => both([[99, 98], [103, 96], [102, 122], [99, 126]])) }
+    }
+    heatOne += (hot - heatOne) * (still ? 1 : .1); drawOne(performance.now()); const blaze = Math.min(1, heatOne + forged)
+    const { body, eyes, slit } = lord, at = (m, x, y) => x < 0 || x >= W || y < 0 || y >= H ? 0 : m[y * W + x], look = lamp.set ? Math.round(clamp((lamp.x / CW - a.x0 - W / 2) / W * 3, -1, 1)) : 0
+    return (x, y) => {
+      if (at(eyes, x - look, y) > .3) return ['@', blaze > .5 || Math.sin(t * 4) > -.7 ? 'gem' : 'fire', 1]
+      if (at(slit, x, y) > .3) return ['|', 'ember', 1]
+      if (at(body, x, y) > .5) return Math.min(at(body, x - 1, y), at(body, x + 1, y), at(body, x, y - 1)) < .5 ? ['#%'[hash(x, y) * 2 | 0], 'lit', 1] : (() => { const g = 1 - Math.hypot((x - W / 2) * CW / CH, (y - H * .8) * 1.3) / (H * .55) + blaze * .2; return g * (.5 + noise(x / 4, y / 3 - t) * .8) > .34 ? [hash(x, y) > .5 ? ':' : '.', blaze > .5 ? 'fire' : 'ember', 1] : [' ', 'lit', 1] })() // the ring's light on his armour
+      const u = (x - W / 2) / (H * CH / CW * .62), v = (y - H * .42) / (H * .44), q = Math.hypot(u, Math.abs(v) * (1 + Math.abs(u) * .5)), n = noise(Math.atan2(v, u) * 5 + 20, q * 5 - t * 1.4) // the Eye
+      const e = (1 - Math.abs(q - .84) / .3) * (.45 + n * .8) + blaze * .22 * (q < 1.15)
+      if (e > .22) return [' .:-=+*#%@'[Math.min(9, Math.ceil(e * 8))], e > .8 ? 'gem' : e > .5 ? 'fire' : 'ember']
+    }
+  },
+  mine(a) {
+    const { W, H } = a, lane = H >> 1, now = carts === null ? 747 : Math.min(747, performance.now() - carts)
+    const nh = lane - 7, two = [[747, 3], [66, 2]].map(([ms, len]) => { const e = Math.min(ms, now), w = Math.min(W - 2, Math.round(nh * 1.15 * 3)); return { e, w, n: raster(String(Math.round(e)).padStart(3, ' '), w, nh), x: Math.round(e / ms * (W - 9)) } })
+    return (x, y) => {
+      const k = y < lane ? 0 : 1, v = y - k * lane, L = two[k]; if (v >= lane) return
+      if (v < nh && x < L.w) { const c = solid(L.n[v * L.w + x]); return c ? [c, k ? 'gem' : 'gold'] : undefined }
+      const u = x - L.x, cart = ['\\ooooooo/', ' \\_____/ ', '  0   0  '][v - nh]
+      if (cart && u >= 0 && u < 9 && cart[u] !== ' ') return [cart[u], v === nh ? (k ? 'gem' : 'gold') : 'text']
+      if (v === nh + 3) return [x % 5 ? '=' : '#', 'lit']
+    }
+  },
+  strings(a, t) { // a harp: eight strings from the neck down to the sounding board
+    const { W, H } = a, map = new Map(); plucks = plucks.filter(p => t - p.t < 3)
+    for (let s = 0; s < 8; s++) {
+      const f = .235 + s * .076, y0 = Math.floor(H * (.19 + (f - .17) * .13)), y1 = Math.floor(H * (.83 - (f - .17) * .86)) - 1
+      for (let y = y0; y <= y1; y++) {
+        const v = (y - y0) / Math.max(1, y1 - y0), body = Math.sin(v * Math.PI); let dx = still ? 0 : body * Math.sin(t * 1.3 + s * 1.7) * .7, hot = 0
+        for (const p of plucks) if (p.s === s) { const age = t - p.t, e = Math.exp(-age * 1.7); hot = Math.max(hot, e); dx += Math.sin(v * Math.PI * (1 + s % 3)) * Math.cos(age * 24) * e * W * .035 }
+        map.set(Math.round(f * W + dx) + y * W, [hot > .12 ? '#' : '|', hot > .12 ? 'gem' : s % 3 ? 'water' : 'text'])
+      }
+    }
+    return (x, y) => map.get(x + y * W)
+  },
+  sort(a, t, moved) {
+    const n = Math.floor(a.W / 3)
+    const shuffle = () => { const v = Array.from({ length: n }, (_, i) => (i + 1) / n); for (let i = n - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [v[i], v[j]] = [v[j], v[i]] } return { n, v, i: 1, j: 1, rest: 0 } }
+    if (!sorter || sorter.n !== n) { sorter = shuffle(); if (still) sorter.v.sort((p, q) => p - q) }
+    const s = sorter
+    if (!still) for (let k = 0; k < moved * 3; k++) {
+      if (s.i >= n) { if (++s.rest > 200) sorter = shuffle(); break }
+      if (s.j > 0 && s.v[s.j - 1] > s.v[s.j]) { [s.v[s.j - 1], s.v[s.j]] = [s.v[s.j], s.v[s.j - 1]]; s.j-- } else s.j = ++s.i
+    }
+    return (x, y) => { const i = Math.floor(x / 3); if (i >= n || x % 3 === 2) return; const h = Math.round(s.v[i] * (a.H - 1)); if (a.H - y > h) return; const hot = s.i < n && (i === s.j || i === s.j - 1); return [a.H - y === h ? '_' : hot ? '@' : 'H', hot ? 'gem' : i < s.i ? 'gold' : 'lit'] }
+  },
+  seam(a) {
+    const ys = Object.keys(CONTRIB), down = a.W < 60, mark = v => v === 0 ? ['.', 'line'] : v < 3 ? ['+', 'ember'] : v < 6 ? ['*', 'fire'] : v < 10 ? ['%', 'gem'] : ['@', 'text']
+    const wide = down ? Math.floor(a.W / ys.length) : 0, step = down ? 0 : Math.max(1, Math.floor((a.W - 6) / 53)), high = Math.floor(a.H / ys.length)
+    return (x, y) => {
+      const k = Math.floor(down ? x / wide : y / high); if (k >= ys.length) return
+      if (down) { const d = x % wide; if (y === 0) return d < 4 ? [ys[k][d], 'text'] : undefined; const v = CONTRIB[ys[k]].weeks[Math.floor((y - 1) * 53 / (a.H - 1))]?.[d]; return v === undefined || d > 6 ? undefined : mark(v) }
+      const d = y % high; if (x < 6) return d === 0 && x < 4 ? [ys[k][x], 'text'] : undefined
+      const w = Math.floor((x - 6) / step), v = CONTRIB[ys[k]].weeks[w]?.[d]; if (v === undefined || (step > 1 && (x - 6) % step === step - 1)) return
+      return mark(v)
+    }
+  },
+  road: (a, t) => (x, y) => { const v = noise(x / 9 - t * .15, y / 2 + 60); return y < a.H * .3 && v > .72 ? ['~', 'lit'] : y > a.H * .8 && noise(x / 6, y) > .62 ? ['"', 'rock'] : undefined },
+  lake(a, t) {
+    const { W, H } = a, mid = Math.floor(H * .5), nh = Math.min(mid - 2, Math.round(W * .22)), n = raster('hello', W, nh)
+    return (x, y) => {
+      if (y < mid) { const v = y - (mid - nh); const c = v >= 0 ? solid(n[v * W + x]) : ''; return c ? [c, 'text'] : undefined }
+      const d = y - mid, v = nh - 1 - Math.floor(d * 1.05), u = x + Math.round(Math.sin(d * 1.1 + t * 2) * (.6 + d * .22)), c = v >= 0 && u >= 0 && u < W ? n[v * W + u] : 0
+      if (c > .4) return [hash(x, y + Math.floor(t * 3)) > .3 ? '=' : '~', 'water']
+      return Math.sin(x * .23 + d * 1.7 + t * 1.3) + Math.sin(x * .07 - t * .8 + d) > .9 ? ['~', 'lit'] : undefined
+    }
+  },
+};
+
+// ---------- the rock, the sky and the lantern
+const gate = $('#style'); // the style chooser: while it covers the page, the page rests
+const lamp = { x: -99, y: -99, set: false }; // in cells of the page; until a mouse moves it hangs in the middle of the screen, with the climber
+const NOTES = [['mellon', .16], ['built on cachyos, btw', .3], ['drums in the deep', .47], ['o  o', .6], ['doom', .7], ['precious  O', .82]];
+const born = performance.now();
+let notes = new Map(), ring = { x: -9, y: -9 };
+// ---------- hidden things: the pointer is a lantern, and some of the dark looks back
+const finds = new Set(), hidden = () => lamp.set || matchMedia('(hover: hover)').matches ? 7 : 5; // the ravens and the moon-letters need a pointer
+const count = () => { $('#found').textContent = `Hidden in the dark: ${finds.size} of ${hidden()} found.` }; count()
+const find = (k, s) => { if (s) live(s); if (!finds.has(k)) { finds.add(k); queueMicrotask(count) } }
+let stirred = performance.now(), idle = 0, reach = 26, holding = false, worn = false, blows = 0, drums = -99, beat = 0, sparks = [], broken = new Map(), flock = null;
+const throwSparks = (x, y, n, v) => { if (still) return; for (let i = 0; i < n; i++) sparks.push({ x, y, u: (Math.random() - .5) * v, v: -Math.random() * v, t: performance.now() }); sparks = sparks.slice(-120) };
+// eyes in pairs, only in the dark, only when you keep still; light or movement shuts them
+function eyes(x, y, t) {
+  const i = Math.floor(x / 30), j = Math.floor(y / 8), h = hash(i * 7 + 3, j * 13 + 5); if (h < .4) return
+  if (y !== j * 8 + 2 + Math.floor(hash(i + 70, j) * 4)) return
+  const u = x - i * 30 - 3 - Math.floor(hash(i, j + 70) * 21); if (u !== 0 && u !== 3) return
+  if (!(worn || t - drums < 6 || idle > 2 + h * 5) || (t * .3 + h * 9) % 1 < .04) return
+  if (idle > 2) find('eyes'); return ['o', 'fire']
+}
+// a blow on the rock: chips fly, every third one shows mithril, the seventh is heard below
+function strike(x, y) {
+  if (Math.abs(x - ring.x) <= 2 && Math.abs(y - ring.y) <= 1) return wear()
+  blows++
+  for (let j = -2; j <= 2; j++) for (let i = -4; i <= 4; i++) if (Math.hypot(i / 1.8, j) < 1.3 + hash(x + i, y + j)) broken.set((y + j) * 4096 + x + i, '')
+  throwSparks((x + .5) * CW, (y + .5) * CH, 18, 260)
+  if (blows % 3 === 0) { broken.set(y * 4096 + x, '<'); broken.set(y * 4096 + x + 1, '>'); find('mithril', 'Mithril.') }
+  if (blows % 7 === 0) { drums = performance.now() / 1000; find('drums', 'Drums, in the deep.') }
+  ask()
+}
+function wear() { if (worn) return; worn = true; root.classList.add('ring'); find('ring', 'You put it on. The colour goes, and everything in the dark sees you.'); ask(); setTimeout(() => { worn = false; root.classList.remove('ring'); ask() }, 7000) }
+function hide() { notes = new Map(); broken.clear(); NOTES.forEach(([s, f], i) => { const b = shafts[i + 1], y = Math.round((b.y0 + b.y1) / 2), x = clamp(Math.round(cols * (i % 2 ? .08 : .72)), 1, Math.max(1, cols - s.length - 1)); for (let k = 0; k < s.length; k++) notes.set((x + k) + ',' + y, s[k]); if (s.endsWith('O')) ring = { x: x + s.length - 1, y } }) }
+const boxd = (b, x, y) => { const dx = Math.max(b.x0 - x, 0, x - b.x1 + 1), dy = Math.max(b.y0 - y, 0, y - b.y1 + 1) * 2; return Math.hypot(dx, dy) };
+const TEX = ' ..::--=+*%';
+function rock(x, y, t, near, shaft, l) {
+  for (const s of shaft) if (x >= s.x0 && x < s.x1 && y >= s.y0 && y < s.y1) {
+    const k = x - s.x0
+    if (y === l.climb && (k === 2 || k === 3)) return [k === 2 ? '@' : 'i', 'gem']
+    return k === 1 || k === 4 ? ['|', 'gold'] : (k === 2 || k === 3) && y % 2 ? ['-', 'gold'] : undefined
+  }
+  let d = 99; for (const b of near) d = Math.min(d, boxd(b, x, y))
+  const rough = noise(x / 5, y / 3) * 3
+  if (d < .5 + rough * .5) return // the open room
+  const lx = (x - l.x) * CW / 8, ly = (y - l.y) * CH / 8, lit = 1 - Math.hypot(lx, ly) / reach
+  if (broken.size) { const b = broken.get(y * 4096 + x); if (b !== undefined) return b ? [b, 'text'] : undefined }
+  if (d < 1.6 + rough * .9) return ['#%&8'[hash(x, y) * 4 | 0], lit > .25 ? 'text' : 'gold']
+  const n = notes.get(x + ',' + y); if (n && n !== ' ') return lit > .1 || n === 'O' && Math.sin(t * 2) > .6 ? [n, 'gem'] : ['.', 'rock']
+  if (lit < .05) { const e = eyes(x, y, t); if (e) return e }
+  const v = noise(x / 11, y / 5) * .65 + noise(x / 3 + 9, y / 2) * .35, ch = TEX[Math.min(10, Math.floor(v * 12))]
+  if (ch !== ' ') return [ch, lit > .62 ? 'gold' : lit > .12 ? 'lit' : beat * v > .16 ? 'ember' : 'rock']
+}
+function sky(x, y, t, l) {
+  if (y >= ridge[x]) {
+    const deep = y - ridge[x]; if (deep < 1) return ['^', 'text']
+    { const q = $moon; if (Math.abs(x * CW - q.x) < q.w && y > hero.r - q.h) return } // the front gate
+    if (deep < 2 + noise(x / 4, y) * 7 && ridge[x] < ridgeTop + (hero.r - ridgeTop) * .45) return [hash(x, y) > .5 ? ':' : '*', 'soft']
+    return rock(x, y, t, [], shafts.slice(0, 1), l)
+  }
+  if (y >= far[x]) return hash(x, y) > .72 ? ['.', 'sky'] : y === far[x] ? ['^', 'ground'] : undefined
+  if (x >= hero.x0 - 1 && x <= hero.x1 && y >= hero.y0 - 1 && y <= hero.y1) return // the words
+  const phone = cols * CW < 860, r = Math.min(cols * CW * .12, hero.r * CH * .14), sx = cols * CW * (phone ? .84 : .9), sy = phone ? (hero.y1 + 5) * CH + r * .6 : hero.r * CH * .4, q = Math.hypot(x * CW - sx, y * CH - sy) / r
+  if (q < 1) return ['@#%*+=-'[Math.floor(q * 7)], 'text']
+  { const R = r * .55, mx = cols * CW * (phone ? .16 : .53), my = phone ? sy - r * .4 : hero.r * CH * .2; if (Math.hypot(x * CW - mx, y * CH - my) < R && Math.hypot(x * CW - mx + R * .5, y * CH - my + R * .18) > R * .95) return ['#', 'text']
+    if (lamp.set && y === Math.round((my + R) / CH) + 1 && Math.hypot(l.x * CW - mx, l.y * CH - my) < R * 1.7) { const c = MOON[x - Math.max(hero.x1 + 1, Math.round((mx - R) / CW))]; find('moon'); if (c) return [c, 'ground'] } } // moon-letters show when you hold the light to the moon. Durin's Day: sun and moon in the sky together
+  const c = noise(x / 16 - t * .18, y / 2.4 + 40); if (c > .74) return [c > .84 ? '=' : '-', 'text']
+}
+
+const MOON = runes('the door is below');
+let $moon = { x: 0, w: 0, h: 0 }, ridgeTop = 0;
+let last = 0, base = -1, tall = 0, wide = 0;
+function paint(now) {
+  const t = still ? 0 : now / 1000, dpr = Math.min(2, devicePixelRatio), vh = innerHeight, half = Math.ceil(vh / 2 / CH)
+  const moved = clamp(Math.round((now - last) / 33), 1, 3); last = now
+  const top = clamp(Math.floor(scrollY / CH) - half, 0, Math.max(0, docRows - 1)), rows = Math.min(Math.ceil(vh / CH) + half * 2, docRows - top)
+  const w = Math.round(cols * CW), h = rows * CH
+  if (w !== wide || h !== tall) { cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px'; wide = w; tall = h }
+  if (top !== base) { cv.style.transform = `translateY(${top * CH}px)`; base = top }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.font = `400 ${size}px ${css.getPropertyValue('--font-body')}`; g.textBaseline = 'top'
+  for (let i = 0; i < rows; i++) { g.fillStyle = paintAt(top + i).ground; g.fillRect(0, i * CH, w, CH + .6) }
+  if (top < hero.r) {
+    g.fillStyle = PAINT.sky; g.fillRect(0, 0, w, (hero.r - top) * CH)
+    for (const [line, c] of [[far, PAINT.far], [ridge, PAINT.ground]]) { g.fillStyle = c; for (let x = 0; x < cols; x++) { const y = Math.max(0, line[x] - top); if (y < hero.r - top) g.fillRect(x * CW, y * CH, CW + .6, (hero.r - top - y) * CH + 1) } }
+  }
+  idle = (now - stirred) / 1000
+  { const to = worn ? 1 : holding ? 130 : 26; reach = still ? to : reach + (to - reach) * .1; const s = now / 1000 - drums; beat = still || s > 5 ? 0 : Math.max(...[0, .45, 1.9, 2.35].map(b => s > b ? Math.exp((b - s) * 4) : 0)) }
+  const mid = Math.floor((scrollY + vh * .5) / CH), l = lamp.set ? { x: lamp.x / CW, y: (lamp.y + scrollY) / CH, climb: mid } : { x: cols / 2, y: mid, climb: mid }
+  const seen = b => b.y1 > top - 8 && b.y0 < top + rows + 8, near = rooms.filter(seen), shaft = shafts.filter(seen)
+  const inView = a => a.y1 * CH > scrollY && a.y0 * CH < scrollY + vh
+  const drawn = arts.filter(seen).map(a => ({ a, f: DRAW[a.name](a, t, inView(a) && !still ? moved : 0) }))
+  const come = still || gate.open ? 1 : (now - born) / 1100 // the opening: the page gathers out of nothing, character by character
+  for (let i = 0; i < rows; i++) {
+    const y = top + i, lines = {}, here = drawn.filter(d => y >= d.a.y0 && y < d.a.y1)
+    for (let x = 0; x < cols; x++) {
+      if (come < 1 && hash(x, y + 999) > come) continue
+      let c, inside = false
+      for (const { a, f } of here) if (x >= a.x0 && x < a.x1) { inside = true; c = f(x - a.x0, y - a.y0) }
+      if (!inside) c = y < hero.r ? sky(x, y, t, l) : rock(x, y, t, near, shaft, l)
+      if (c?.[2]) { g.fillStyle = PAINT.void; g.fillRect(x * CW - .3, i * CH, CW + .6, CH + .6) } // solid shadow behind the character
+      if (c && c[0] !== ' ') (lines[c[1]] ??= Array(cols).fill(' '))[x] = c[0]
+    }
+    const tone = paintAt(y)
+    for (const k in lines) { g.fillStyle = tone[k]; g.fillText(lines[k].join(''), 0, i * CH) }
+  }
+  sparks = sparks.filter(p => now - p.t < 800)
+  for (const p of sparks) { const s = (now - p.t) / 1000; g.fillStyle = PAINT[s < .25 ? 'gem' : s < .5 ? 'fire' : 'ember']; g.fillText(s < .25 ? '*' : s < .5 ? '+' : '.', p.x + p.u * s, p.y + p.v * s + 420 * s * s - top * CH) }
+  // ravens keep the pointer company in the open air
+  const air = lamp.set && l.y < (ridge[clamp(Math.floor(l.x), 0, cols - 1)] ?? 0) - 1
+  if (air) {
+    flock ??= { x: w + 80, y: scrollY }; const px = l.x * CW, py = l.y * CH; flock.x += (px - flock.x) * (still ? 1 : .05); flock.y += (py - flock.y) * (still ? 1 : .05); find('ravens')
+    g.fillStyle = PAINT.ground
+    for (let i = 0; i < 6; i++) { const a = t * (.7 + i * .07) + i * 1.05, x = flock.x + Math.cos(a) * (60 + i * 11), y = flock.y + Math.sin(a) * (34 + i * 5), cx = x / CW, cy = y / CH; if (cy >= (ridge[clamp(Math.floor(cx), 0, cols - 1)] ?? 0) - 1 || cx > hero.x0 - 3 && cx < hero.x1 + 1 && cy > hero.y0 - 2 && cy < hero.y1 + 1) continue; g.fillText(Math.sin(t * 9 + i * 2) > 0 ? '\\/' : '--', x, y - top * CH) }
+  } else flock = null
+}
+
+// ---------- the clock: thirty frames a second while visible; with reduced motion only when something changes
+let asked = false, prev = 0;
+const ask = () => { if (still && !asked) { asked = true; requestAnimationFrame(n => { asked = false; paint(n) }) } };
+const loop = n => { requestAnimationFrame(loop); if (gate.open && !gate.classList.contains('lift') && base >= 0) return; if (n - prev > 30 || Math.abs(scrollY / CH - base) < 2) { prev = n; paint(n) } };
+const fit = () => { measure(); hide(); const q = $('#moongate').getBoundingClientRect(); $moon = { x: q.left + q.width / 2, w: q.width / 2, h: q.height * .72 / CH }; ridgeTop = Math.min(...ridge); base = -1; ask() };
+fit(); if (!still) requestAnimationFrame(loop)
+const size0 = new ResizeObserver(fit); size0.observe(document.body)
+document.fonts.load('400 13px "Martian Mono"').then(() => { cut.clear(); fit() }).catch(() => {})
+const stir = () => { stirred = performance.now(); if (still) { clearTimeout(rest); rest = setTimeout(ask, 7500) } }; let rest, press = null, hold;
+addEventListener('scroll', stir, { passive: true })
+const solidAt = e => { if (e.button || e.target.closest('.room, .hero > div, a, button, header, footer, dialog')) return; const x = Math.floor(e.clientX / CW), y = Math.floor((e.clientY + scrollY) / CH); return y >= (ridge[x] ?? 0) ? [x, y] : undefined }
+addEventListener('pointerdown', e => { stir(); const c = solidAt(e); if (!c) return; press = { c, x: e.clientX, y: e.clientY }; hold = setTimeout(() => { holding = true; press = null; find('light', 'A little more light.'); ask() }, 450) })
+const letGo = e => { clearTimeout(hold); if (holding) { holding = false; ask() } if (press && e.type === 'pointerup' && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 8) strike(...press.c); press = null }
+addEventListener('pointerup', letGo); addEventListener('pointercancel', letGo)
+addEventListener('resize', fit); addEventListener('scroll', ask, { passive: true })
+const nav = () => root.classList.toggle('under', scrollY > hero.r * CH - 200); addEventListener('scroll', nav, { passive: true }); nav()
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { stir(); if (Math.hypot(e.clientX - lamp.x, e.clientY - lamp.y) > 26 && solidAt(e)) throwSparks(e.clientX, e.clientY + scrollY, 1, 60); lamp.x = e.clientX; lamp.y = e.clientY; lamp.set = true; ask() } }, { passive: true })
+
+// ---------- hands on
+const menu = $('details'); menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false })
+addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary').focus() } })
+document.addEventListener('pointerdown', e => { if (!menu.contains(e.target)) menu.open = false })
+
+const said = $('.said'), artOf = n => arts.find(a => a.name === n), cellIn = (a, e) => [Math.floor(e.clientX / CW) - a.x0, Math.floor((e.clientY + scrollY) / CH) - a.y0];
+const gateEl = $('[data-art=gate]'), speak = s => { said.textContent = s; ask() };
+const door = e => { const a = artOf('gate'), { n, m, per } = doors(a), [x, y] = cellIn(a, e), i = x >> 2, j = Math.floor(y / 3); if (i < 0 || i >= n || j < 0 || j >= m || Math.abs(x - a.W / 2) < a.H * CH * 300 / 340 / 2 / CW) return; const k = j * n + i; if (k === knocked) return; knocked = k; speak(`Ports ${Math.ceil(k * per).toLocaleString('en')} to ${(Math.ceil((k + 1) * per) - 1).toLocaleString('en')}: no answer.`) };
+gateEl.addEventListener('pointerdown', door); gateEl.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { said.removeAttribute('role'); door(e) } })
+$('form').onsubmit = e => {
+  e.preventDefault(); said.setAttribute('role', 'status')
+  const w = $('#word').value.trim().toLowerCase(), port = /^\d+$/.test(w) ? +w : -1
+  if (w === 'mellon') { gateEl.classList.add('open'); return speak('The doors open. Come in, friend: the only way in is to be known.') }
+  gateEl.classList.remove('open')
+  if (port >= 0 && port < PORTS) { knocked = Math.floor(port / doors(artOf('gate')).per); return speak(`Port ${port}: no answer.`) }
+  speak(port >= PORTS ? 'There are only 65,536 ports, 0 to 65535.' : w === 'friend' ? 'So close. Say it in Elvish.' : 'The doors do not move.')
+}
+// the inlay wakes as the lantern comes near, like letters that only show by moonlight
+const wake2 = (x, y) => { const q = gateEl.getBoundingClientRect(); gateEl.style.setProperty('--near', clamp(1.15 - Math.hypot(x - q.left - q.width / 2, y - q.top - q.height / 2) / 520, .3, 1).toFixed(2)) }
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') wake2(e.clientX, e.clientY) }, { passive: true })
+addEventListener('scroll', () => { if (!lamp.set) wake2(innerWidth / 2, innerHeight / 2) }, { passive: true })
+
+$('#watts').oninput = e => { watts = e.target.valueAsNumber; $('output').textContent = watts; if (still) heatW = 0; ask() }
+
+const send = () => { if (still) return live('The old cart takes 747 milliseconds, the new one 66.'); carts = performance.now() };
+$('#send').onclick = () => { send(); live('The old cart takes 747 milliseconds, the new one 66.') }
+const first = new IntersectionObserver(es => { if (es[0].isIntersecting) { send(); first.disconnect() } }, { threshold: .9 }); first.observe($('[data-art=mine]'))
+
+$('#pass').onclick = () => {
+  const now = performance.now() / 1000
+  if (still) fell = -fell
+  else { if (fell > 0) return; if (ran < 0) ran = now; fell = Math.max(now, ran + RUN) } // the blow waits until all are over but one
+  live('The Company is across. The bridge breaks, and the shadow falls. For now.'); ask()
+}
+const chase = new IntersectionObserver(es => { if (es[0].isIntersecting) { if (ran < 0) ran = performance.now() / 1000; chase.disconnect() } }, { threshold: .7 }); chase.observe($('[data-art=balrog]'))
+one.addEventListener('pointerdown', e => { flick = 9; forged = 1; live('The letters burn: five years, every day.'); ask(); throwSparks(e.clientX, e.clientY + scrollY, 24, 320) })
+one.addEventListener('pointerenter', () => { hot = 1; ask() }); one.addEventListener('pointerleave', () => { hot = 0; ask() })
+document.querySelectorAll('.rings').forEach(el => { el.addEventListener('pointerover', e => { hot = e.target.closest('li') ? 1 : 0; ask() }); el.addEventListener('pointerleave', () => { hot = 0; ask() }) })
+$('#turn').onclick = () => { let n; do n = Math.floor(Math.random() * 65536); while (n % 5 === seedNow % 5 || (n >> 4) % 5 === (seedNow >> 4) % 5); seedNow = n; $('#seed').textContent = `Seed ${n.toString(16).padStart(4, '0')}. The hours are a sample.`; live('A new design.'); ask() }
+$('#swap').onclick = e => { wrong = !wrong; e.currentTarget.setAttribute('aria-pressed', wrong); live(wrong ? 'Before: the front button said Back, the rear one Forward.' : 'After: the front button is Forward, the rear one Back.'); ask() }
+
+let audio; const TUNE = [440, 392, 329.63, 293.66, 261.63, 220, 196, 164.81];
+const pluck = (s, wait = 0) => setTimeout(() => {
+  plucks.push({ s, t: performance.now() / 1000 }); if (!audio) return
+  const o = audio.createOscillator(), v = audio.createGain(), n = audio.currentTime; o.type = 'triangle'; o.frequency.value = TUNE[s]; v.gain.setValueAtTime(.18, n); v.gain.exponentialRampToValueAtTime(.001, n + 1.6); o.connect(v).connect(audio.destination); o.start(); o.stop(n + 1.7)
+}, wait);
+const wake = () => { try { audio ??= new AudioContext(); audio.resume() } catch {} };
+$('#strum').onclick = () => { wake(); for (let s = 0; s < 8; s++) pluck(7 - s, s * 95) }
+let over = -1; const strEl = $('[data-art=strings]'), str = e => { const a = artOf('strings'), s = clamp(Math.round((cellIn(a, e)[0] / a.W - .235) / .076), 0, 7); if (s !== over) { over = s; pluck(s) } };
+strEl.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') str(e) }); strEl.addEventListener('pointerdown', e => { over = -1; wake(); str(e) }); strEl.addEventListener('pointerleave', () => { over = -1 })
+
+$('#copy').onclick = async e => { const b = e.currentTarget, ok = await navigator.clipboard.writeText($('.mail').textContent).then(() => true, () => false); b.textContent = ok ? 'Copied' : 'Select it above'; live(b.textContent); setTimeout(() => { b.textContent = 'Copy the address' }, 2500) }
+}
+</script>
 </body>
 </html>
