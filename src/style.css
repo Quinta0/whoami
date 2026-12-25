@@ -63,7 +63,8 @@ h1 .line { display: block; white-space: nowrap; }
 .stage__in { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--space-xl); padding-block: var(--space-3xl) var(--space-2xl); }
 .fig { align-self: end; min-width: 0; }
 .motion .track { height: 210svh; }
-.motion #valgo .track, .motion #road .track, .motion #github .track { height: 280svh; }
+.motion #valgo .track, .motion #github .track { height: 230svh; }
+.motion #road .track { height: 210svh; }
 .motion #latency .track { height: 150svh; }
 .motion .stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
 
@@ -235,7 +236,7 @@ html:not(.motion) .race__ctl { display: none; }
 /* labs, pinned on a wide screen: the whole bench as an index on the left, a marker that walks down it with the scroll,
    and on the right a card for the piece under the marker. Narrow screens and reduced motion keep the plain two-column list. */
 @media (min-width: 60rem) and (min-height: 34.01rem) {
-  .motion #labs .track { height: 360svh; }
+  .motion #labs .track { height: 280svh; }
   .motion #labs .stage__in { padding-top: var(--space-3xl); grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto minmax(0, 1fr); column-gap: var(--space-2xl); }
   .motion .bench > h2 { grid-column: 2; }
   .motion .bench__note { display: block; grid-column: 2; align-self: end; max-width: 40rem; }

@@ -104,7 +104,7 @@ html:not(.js) #moongate { display: none; }
 @keyframes glint { 50% { opacity: 0.35; } }
 .ringset { display: grid; gap: var(--space-md); align-content: start; } .ringset h3 { margin: 0; font: 600 1.125rem/1.3 var(--font-body); font-stretch: 75%; } .ringset > p { font-size: 0.875rem; color: var(--color-soft); }
 .rings { display: grid; gap: var(--space-lg) var(--space-md); }
-.elves .rings, .men .rings { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dwarves .rings { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.elves .rings, .men .rings { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dwarves .rings { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .rings svg { display: block; width: 44px; height: 52px; margin-bottom: var(--space-xs); transition: transform 200ms; } .rings li:hover svg { transform: translateY(-4px); }
 .elves { --gem: var(--color-water); } .elves li:nth-child(2) { --gem: var(--color-ember); } .elves li:nth-child(3) { --gem: var(--color-text); }
 .dwarves { --gem: var(--color-fire); } .men { --gem: var(--color-lit-deep); }
@@ -129,6 +129,7 @@ input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--co
 .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-2xl); }
 .works a { font-weight: 600; font-size: 1.0625rem; }
 .works p { font-size: 0.875rem; color: var(--color-soft); }
+.dl { font-size: 0.8125rem; color: var(--color-soft); }
 dl { display: grid; gap: var(--space-sm); font-size: 0.875rem; }
 dl div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-md); }
 dt { color: var(--color-gold); } dd { color: var(--color-soft); }
@@ -152,6 +153,8 @@ html:has(dialog[open]) { overflow: hidden; }
 #style:has(.paper:is(:hover, :focus-visible)) .choose, .leave .choose { color: var(--color-ink); }
 .choose { position: relative; width: min(100% - 32px, 1000px); margin: auto; padding-block: var(--space-lg); display: grid; gap: var(--space-lg); transition: color 300ms, opacity 300ms; }
 .choose h2:focus { outline: none; }
+.choose .sub { font-size: 0.9375rem; color: var(--color-soft); max-width: 52ch; transition: color 300ms; }
+#style:has(.paper:is(:hover, :focus-visible)) .choose .sub, .leave .choose .sub { color: var(--color-ink); }
 .load { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs); font-size: 0.8125rem; } .load b { font-weight: 600; } .load i { flex: 0 0 100%; height: 3px; background: currentColor; transform: scaleX(0); transform-origin: left; }
 .styles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); transition: filter 600ms, opacity 600ms; }
 .loading .styles { filter: blur(14px); opacity: 0.6; }
@@ -197,6 +200,7 @@ canvas, main, header { transition: filter 600ms; } .ring :is(canvas, main) { fil
   <div class="choose">
     <p class="load"><b>Pietro Quintavalle</b><span>Loading: <span>0</span> ms</span><i></i></p>
     <h2 id="pick" tabindex="-1" autofocus>Choose a style</h2>
+    <p class="sub">Infrastructure and systems engineer in Ticino. Open to roles in Switzerland.</p>
     <div class="styles">
       <button class="pick" type="button"><img src="./src/preview-mountain.webp" width="960" height="600" alt=""><b>Under the mountain</b><span>ASCII, runes and a Balrog. Dark, playful, a tribute to Tolkien.</span><span class="tones" aria-hidden="true"><i style="--c:var(--color-sky)"></i><i style="--c:var(--color-ground)"></i><i style="--c:var(--color-rock)"></i><i style="--c:var(--color-deep)"></i><i style="--c:var(--color-gold)"></i></span></button>
       <a class="pick paper" href="./classic.html"><img src="./src/preview-classic.webp" width="960" height="600" alt=""><b>Paper and ink</b><span>Light, calm and to the point, with the detail behind each project.</span><span class="tones" aria-hidden="true"><i style="--c:var(--color-paper)"></i><i style="--c:var(--color-ink)"></i><i style="--c:var(--color-blue)"></i><i style="--c:var(--color-tiger)"></i><i style="--c:var(--color-nori)"></i></span></a>
@@ -278,7 +282,7 @@ canvas, main, header { transition: filter 600ms; } .ring :is(canvas, main) { fil
   <section class="room" id="forge" data-rune="the forge">
     <div class="say">
       <h2>The forge burned 85 watts at idle. Now 17.</h2>
-      <p>One Unraid server, tuned through BIOS voltage offsets, power limits, C-states and drive spin-down. About CHF 160 saved a year.</p>
+      <p>One Unraid server (Core Ultra 5 225, 48 GB DDR5, 10GbE), tuned through BIOS voltage offsets, power limits, C-states, ASPM, powertop and drive spin-down. About CHF 160 saved a year.</p>
       <div><label for="watts">Feed the fire: <output for="watts">17</output> watts</label><input id="watts" type="range" min="17" max="85" value="17"></div>
     </div>
     <div class="art" data-art="forge"><svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="st" fill-rule="evenodd" d="M0 300V60L40 20L70 0H330L360 20L400 60V300H352V104L322 62L290 40H110L78 62L48 104V300Z"/><path class="thin" d="M12 300V66L46 30L74 12H326L354 30L388 66V300M36 300V100L70 52L106 28H294L330 52L364 100V300"/><path d="M14 270L24 258L34 270M14 246L24 234L34 246M14 222L24 210L34 222M14 198L24 186L34 198M366 270L376 258L386 270M366 246L376 234L386 246M366 222L376 210L386 222M366 198L376 186L386 198M184 14L200 34L216 14M192 14L200 24L208 14"/></svg></div>
@@ -288,7 +292,7 @@ canvas, main, header { transition: filter 600ms; } .ring :is(canvas, main) { fil
     <div class="art" data-art="mine"><svg class="bridge" viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true"><path class="st" d="M0 0H800V40H770L730 18L640 9H160L70 18L30 40H0Z"/><path class="thin" d="M0 6H800M100 6V13M200 6V9M300 6V9M400 6V9M500 6V9M600 6V9M700 6V13"/></svg><svg class="bridge" viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true"><path class="st" d="M0 0H800V40H770L730 18L640 9H160L70 18L30 40H0Z"/><path class="thin" d="M0 6H800M100 6V13M200 6V9M300 6V9M400 6V9M500 6V9M600 6V9M700 6V13"/></svg></div>
     <div class="say">
       <h2>747 milliseconds to cross. Now 66.</h2>
-      <p>The 95th-percentile wait on <a href="https://bfrevive.net" target="_blank" rel="noopener">Brave Frontier Revival</a>, a live C++ game server with over 14,000 players. I profiled it and sped it up in small pull requests; the latest round doubled its capacity.</p>
+      <p>The 95th-percentile wait on <a href="https://bfrevive.net" target="_blank" rel="noopener">Brave Frontier Revival</a>, a live C++ game server with over 14,000 players. I profiled it and sped it up across 60+ commits in nine pull requests; the latest round doubled capacity from 550 to 1,100 req/s.</p>
       <div class="row"><button class="btn full" type="button" id="send">Send both carts</button></div>
     </div>
   </section>
@@ -297,7 +301,7 @@ canvas, main, header { transition: filter 600ms; } .ring :is(canvas, main) { fil
     <div class="art" data-art="balrog"></div>
     <div class="cols">
       <div class="say"><h2>In the deep of that server sat one global lock.</h2><div class="row"><button class="btn full" type="button" id="pass">You cannot pass</button></div></div>
-      <div class="say"><p>Every thread shared it for random numbers. I gave each thread its own, then cut the build from thirty minutes to one and logins from 23 seconds to 9.7.</p><p>Moving downloads to R2 took more than half off the Worker costs.</p></div>
+      <div class="say"><p>Every thread shared it for random numbers. I gave each thread its own, then cut the build from thirty minutes to one and logins from 23 seconds to 9.7. 400 responses were diffed between versions to prove nothing else changed.</p><p>Tracing ~70% of the Cloudflare bill to one Worker and moving downloads to R2 took more than half off Worker costs.</p></div>
     </div>
   </section>
 
@@ -306,7 +310,7 @@ canvas, main, header { transition: filter 600ms; } .ring :is(canvas, main) { fil
       <h2>Ainulindale finds new music while nobody listens.</h2>
       <p>It walks the similar-artist graph out from what you play, fetches five mixes in lossless and files them in Navidrome. One container, installed from an Unraid template.</p>
       <div class="row"><button class="btn" type="button" id="strum">Strum, with sound</button></div>
-      <p><a href="https://quinta0.github.io/Ainulindale/" target="_blank" rel="noopener">Get Ainulindale</a></p>
+      <p class="row"><a href="https://quinta0.github.io/Ainulindale/" target="_blank" rel="noopener">Get Ainulindale</a><span class="dl" data-dl="ainulindale" hidden></span></p>
     </div>
     <div class="art" data-art="strings"><svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path class="st" d="M44 392V60L30 44V20L52 6L74 20L88 34L180 70L262 72L336 92L366 78L382 96L372 124L84 392Z M68 340V68L176 92L258 94L332 114Z" fill-rule="evenodd"/><path class="thin" d="M56 384V56M52 14V36M42 26H62M350 98L80 378"/><path d="M48 120L56 110L64 120M48 200L56 190L64 200M48 280L56 270L64 280"/></svg></div>
   </section>
@@ -315,7 +319,7 @@ canvas, main, header { transition: filter 600ms; } .ring :is(canvas, main) { fil
     <div class="say">
       <h2><span style="white-space:nowrap">navidrome-wrapped</span> writes the year into a book.</h2>
       <p>A recap of every month and year from ListenBrainz, Last.fm and Navidrome. Each run designs itself from a seed: palette, two of 40 variable fonts, layout and motion. One Python file, on Unraid Community Apps.</p>
-      <div class="row"><button class="btn" type="button" id="turn">Turn the page</button><a class="btn" href="https://quinta0.github.io/navidrome-wrapped/" target="_blank" rel="noopener">Get it</a></div>
+      <div class="row"><button class="btn" type="button" id="turn">Turn the page</button><a class="btn" href="https://quinta0.github.io/navidrome-wrapped/" target="_blank" rel="noopener">Get it</a><span class="dl" data-dl="wrapped" hidden></span></div>
       <p class="said" id="seed">Seed 1e00. The hours are a sample.</p>
     </div>
     <div class="art" data-art="book"><svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="st" fill-rule="evenodd" d="M4 26L196 14H204L396 26V284L204 296H196L4 284ZM22 40V270L190 280V30ZM378 40V270L210 280V30Z"/><path class="thin" d="M14 34V276L196 288M386 34V276L204 288M200 14V296"/><path d="M4 50L16 44V32M396 50L384 44V32M4 260L16 266V278M396 260L384 266V278M196 60H204M196 110H204M196 200H204M196 250H204"/></svg></div>
@@ -373,7 +377,7 @@ canvas, main, header { transition: filter 600ms; } .ring :is(canvas, main) { fil
       <li><a href="https://github.com/Quinta0/PyColors" target="_blank" rel="noopener">PyColors</a><p>Names the colours in an image, for colour-blind people.</p></li>
       <li><a href="https://github.com/Quinta0/Aurora-Twilight" target="_blank" rel="noopener">Obsidian themes</a><p>Aurora-Twilight and Chiaroscuro Flow.</p></li>
       <li><a href="https://github.com/Quinta0/BostonHousing" target="_blank" rel="noopener">Boston housing</a><p>A model that predicts house prices.</p></li>
-      <li><a href="https://github.com/Quinta0/Mandelbrot" target="_blank" rel="noopener">Mandelbrot</a><p>Generative visuals in NumPy.</p></li>
+      <li><a href="https://github.com/Quinta0/Mandelbrot" target="_blank" rel="noopener">Mandelbrot</a> and <a href="https://github.com/Quinta0/MonteCarlo" target="_blank" rel="noopener">Monte Carlo π</a><p>Generative visuals and a random-sampling estimate of pi in NumPy.</p></li>
       <li><b>CorrelateD</b><p>Seven markets in one correlation matrix. Private.</p></li>
     </ul>
   </section>
@@ -381,13 +385,15 @@ canvas, main, header { transition: filter 600ms; } .ring :is(canvas, main) { fil
   <section class="room tall" id="seam" data-rune="silver vein">
     <div class="say"><div class="gemhead"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="st" d="M50 4L82 18L96 50L82 82L50 96L18 82L4 50L18 18Z"/><path d="M50 26L67 33L74 50L67 67L50 74L33 67L26 50L33 33Z"/><path class="thin" d="M50 4V26M82 18L67 33M96 50H74M82 82L67 67M50 96V74M18 82L33 67M4 50H26M18 18L33 33M50 26L74 50L50 74L26 50Z"/></svg><h2>A silver vein of contributions, 2023 to now.</h2></div><p>One mark a day; the brighter, the busier. Some of it is in other people’s projects:</p></div>
     <div class="art" data-art="seam"></div>
-    <ul class="works three">
+    <ul class="works">
       <li><a href="https://github.com/Vysp3r/ProtonPlus/pull/1260" target="_blank" rel="noopener">ProtonPlus 1260</a><p>Diagnostics for broken Steam compatibility tools. Merged.</p></li>
       <li><a href="https://github.com/Vysp3r/ProtonPlus/pull/1341" target="_blank" rel="noopener">ProtonPlus 1341</a><p>About 160 fewer lines of Vala, same behaviour. Merged.</p></li>
-      <li><a href="https://github.com/Recol/DLSS-Updater/pull/283" target="_blank" rel="noopener">DLSS-Updater 283</a><p>One of four merged pull requests there.</p></li>
+      <li><a href="https://github.com/Recol/DLSS-Updater/pull/283" target="_blank" rel="noopener">DLSS-Updater 283</a><p>Four merged PRs, plus a Linux bug traced to Windows-only os.O_BINARY.</p></li>
       <li><a href="https://github.com/libratbag/libratbag/pull/1873" target="_blank" rel="noopener">libratbag 1873</a><p>A mouse driver in C from USB captures. Under review.</p></li>
       <li><a href="https://github.com/libratbag/piper/pull/1121" target="_blank" rel="noopener">Piper 1121</a><p>The Hyperlight’s drawing, for Linux. Under review.</p></li>
       <li><a href="https://github.com/Sultech/simple-taskbar/pull/41" target="_blank" rel="noopener">Simple Taskbar 41</a><p>Italian and German translations. Merged.</p></li>
+      <li><a href="https://github.com/optiscaler/OptiScaler/issues/882" target="_blank" rel="noopener">OptiScaler 882</a><p>FSR Vulkan failure traced to a queue-family mismatch under RADV.</p></li>
+      <li><a href="https://github.com/wllclngn/PANDEMONIUM/issues/18" target="_blank" rel="noopener">scx_pandemonium 18</a><p>System hang traced to starved per-CPU kworkers under sched_ext.</p></li>
     </ul>
   </section>
 
@@ -406,10 +412,12 @@ canvas, main, header { transition: filter 600ms; } .ring :is(canvas, main) { fil
     <div class="say">
       <h2>The mirror lake. Somebody should say hello.</h2>
       <a class="mail" href="mailto:0pietroquintavalle0@gmail.com">0pietroquintavalle0@gmail.com</a>
-      <div class="row"><button class="btn full" type="button" id="copy">Copy the address</button><a class="btn" href="https://github.com/Quinta0" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://linkedin.com/in/pietro-quintavalle" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div class="row"><button class="btn full" type="button" id="copy">Copy the address</button><a class="btn" href="https://github.com/Quinta0" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://linkedin.com/in/pietro-quintavalle" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://gitlab.com/Quinta0" target="_blank" rel="noopener">GitLab</a><a class="btn" href="https://codeberg.org/Quinta" target="_blank" rel="noopener">Codeberg</a></div>
       <dl>
         <div><dt>Looking for</dt><dd>Infrastructure, DevOps or datacenter roles, on-site or hybrid</dd></div>
+        <div><dt>Where</dt><dd>Ticino; open to Zurich, Zug, Lucerne, Basel, Geneva or Lausanne</dd></div>
         <div><dt>Languages</dt><dd>Italian native, English C2, German B1 to B2</dd></div>
+        <div><dt>Reference</dt><dd>Founder’s reference from Brave Frontier Revival available on request</dd></div>
         <div><dt>Studies</dt><dd>Università della Svizzera italiana (USI), Lugano: bachelor's studies in computer science (2022 to 2024) and economics (2024 to 2026)</dd></div>
       </dl>
     </div>
@@ -419,7 +427,7 @@ canvas, main, header { transition: filter 600ms; } .ring :is(canvas, main) { fil
 <footer>
   <p>A tribute to J.R.R. Tolkien. Erebor, Khazad-dûm, the Doors of Durin and their password, the Mirrormere and Durin’s Crown, the Company, the Bridge, the Balrog, the Book of Mazarbul and the Rings of Power come from <cite>The Hobbit</cite> and <cite>The Lord of the Rings</cite>; Nargothrond and the Ainulindalë, which my projects are named after, from <cite>The Silmarillion</cite>. The runes are Anglo-Saxon ones, as he used in <cite>The Hobbit</cite>, and can be read letter by letter.</p>
   <p>Every drawing here is original. This is a fan’s personal site, not affiliated with or endorsed by the Tolkien Estate or Middle-earth Enterprises. The fire follows the effect in Doom for the PlayStation.</p>
-  <p><span id="found"></span> Built on CachyOS, btw. <a href="#style">Change the style</a>. <a href="#top">Climb back up</a></p>
+  <p><span id="found"></span> Click the stone. Built on CachyOS, btw. <a href="#style">Change the style</a>. <a href="#top">Climb back up</a></p>
 </footer>
 <p class="vh" role="status" id="live"></p>
 
@@ -866,7 +874,7 @@ function paint(now) {
 // ---------- the clock: thirty frames a second while visible; with reduced motion only when something changes
 let asked = false, prev = 0;
 const ask = () => { if (still && !asked) { asked = true; requestAnimationFrame(n => { asked = false; paint(n) }) } };
-const loop = n => { requestAnimationFrame(loop); if (gate.open && !gate.classList.contains('lift') && base >= 0) return; if (n - prev > 30 || Math.abs(scrollY / CH - base) < 2) { prev = n; paint(n) } };
+const loop = n => { requestAnimationFrame(loop); if (document.hidden || gate.open && !gate.classList.contains('lift') && base >= 0) return; if (n - prev > 30 || Math.abs(scrollY / CH - base) < 2) { prev = n; paint(n) } };
 const fit = () => { measure(); hide(); const q = $('#moongate').getBoundingClientRect(); $moon = { x: q.left + q.width / 2, w: q.width / 2, h: q.height * .72 / CH }; ridgeTop = Math.min(...ridge); base = -1; ask() };
 fit(); if (!still) requestAnimationFrame(loop)
 const size0 = new ResizeObserver(fit); size0.observe(document.body)
@@ -920,7 +928,7 @@ one.addEventListener('pointerdown', e => { flick = 9; forged = 1; live('The lett
 one.addEventListener('pointerenter', () => { hot = 1; ask() }); one.addEventListener('pointerleave', () => { hot = 0; ask() })
 document.querySelectorAll('.rings').forEach(el => { el.addEventListener('pointerover', e => { hot = e.target.closest('li') ? 1 : 0; ask() }); el.addEventListener('pointerleave', () => { hot = 0; ask() }) })
 $('#turn').onclick = () => { let n; do n = Math.floor(Math.random() * 65536); while (n % 5 === seedNow % 5 || (n >> 4) % 5 === (seedNow >> 4) % 5); seedNow = n; $('#seed').textContent = `Seed ${n.toString(16).padStart(4, '0')}. The hours are a sample.`; live('A new design.'); ask() }
-$('#swap').onclick = e => { wrong = !wrong; e.currentTarget.setAttribute('aria-pressed', wrong); live(wrong ? 'Before: the front button said Back, the rear one Forward.' : 'After: the front button is Forward, the rear one Back.'); ask() }
+$('#swap').onclick = e => { wrong = !wrong; const b = e.currentTarget; b.setAttribute('aria-pressed', wrong); b.textContent = wrong ? 'Show it after the fix' : 'Show it before the fix'; live(wrong ? 'Before: the front button said Back, the rear one Forward.' : 'After: the front button is Forward, the rear one Back.'); ask() }
 
 let audio; const TUNE = [440, 392, 329.63, 293.66, 261.63, 220, 196, 164.81];
 const pluck = (s, wait = 0) => setTimeout(() => {
@@ -933,6 +941,14 @@ let over = -1; const strEl = $('[data-art=strings]'), str = e => { const a = art
 strEl.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') str(e) }); strEl.addEventListener('pointerdown', e => { over = -1; wake(); str(e) }); strEl.addEventListener('pointerleave', () => { over = -1 })
 
 $('#copy').onclick = async e => { const b = e.currentTarget, ok = await navigator.clipboard.writeText($('.mail').textContent).then(() => true, () => false); b.textContent = ok ? 'Copied' : 'Select it above'; live(b.textContent); setTimeout(() => { b.textContent = 'Copy the address' }, 2500) }
+
+// download counts come from the worker's /downloads; without it (vite dev) they stay hidden
+fetch('/downloads').then(r => r.json()).then(n => {
+  for (const el of document.querySelectorAll('[data-dl]')) {
+    const v = n[el.dataset.dl]
+    if (v) { el.textContent = `${v.toLocaleString('en')} downloads`; el.hidden = false }
+  }
+}).catch(() => {})
 }
 </script>
 </body>
