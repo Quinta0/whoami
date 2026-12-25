@@ -107,7 +107,7 @@ const rnd = (i: number, k = 1) => { const x = Math.sin(i * 12.9898 * k + 78.233)
 const shape = (f: (i: number) => number[]) => Array.from({ length: N }, (_, i) => f(i))
 // one renderer for every cloud: n points from at(i), turned by a about the vertical, tipped by tilt, fitted to ex units across
 function paint(el: HTMLCanvasElement, n: number, at: (i: number) => number[], a: number, tilt = 0, ex = 1.6) {
-  const g = el.getContext('2d')!, w = el.clientWidth, h = el.clientHeight, dpr = devicePixelRatio
+  const g = el.getContext('2d')!, w = el.clientWidth, h = el.clientHeight, dpr = Math.min(2, devicePixelRatio)
   el.width = w * dpr; el.height = h * dpr
   g.scale(dpr, dpr)
   g.fillStyle = getComputedStyle(el).color
@@ -237,11 +237,13 @@ function bench(p: number) {
   if (i === benchI) return
   benchItems[benchI]?.classList.remove('is-on')
   benchItems[benchI = i].classList.add('is-on')
-  const li = benchItems[i], tag = li.querySelector('.works__tag'), card = document.createElement('div')
+  const li = benchItems[i], card = document.createElement('div')
   const span = (cls: string, text: string) => { const el = document.createElement('span'); el.className = cls; el.textContent = text; return el }
-  const title = [...li.querySelector('h3')!.childNodes].filter(n => n !== tag).map(n => n.textContent).join('').trim()
-  card.append(span('num', String(i + 1).padStart(2, '0')), ...(tag ? [span('tag', tag.textContent!)] : []), span('ttl', title), li.querySelector('p')!.cloneNode(true))
-  card.querySelectorAll('a').forEach(a => a.replaceWith(a.textContent!)) // the card is a picture of the list item, not a second set of links
+  const h3 = li.querySelector('h3')!, links = [...h3.querySelectorAll('a')], ttl = document.createElement('span')
+  ttl.className = 'ttl'
+  if (links.length === 1) { const a = links[0].cloneNode(true) as HTMLAnchorElement; ttl.append(a) }
+  else ttl.textContent = h3.textContent!.trim()
+  card.append(span('num', String(i + 1).padStart(2, '0')), ttl, li.querySelector('p')!.cloneNode(true))
   benchNote.replaceChildren(card)
   if (motion) card.animate([{ opacity: 0, translate: '0 1.5rem' }, { opacity: 1, translate: '0 0' }], { duration: 450, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' })
 }
@@ -435,12 +437,17 @@ if (motion) {
   frame()
 
   // latency: both bars fill in real time, 747 ms against 66
-  const race = () => $$('.lane').forEach(lane => {
-    const ms = +lane.dataset.ms!, out = $$('[data-out]', lane)[0], t0 = performance.now()
-    $$('i', lane)[0].animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: ms, easing: 'linear' })
-    const tick = (now: number) => { const e = Math.min(ms, now - t0); out.textContent = fmt(e); if (e < ms) requestAnimationFrame(tick) }
-    requestAnimationFrame(tick)
-  })
+  let raceId = 0
+  const race = () => {
+    const id = ++raceId
+    $$('.lane').forEach(lane => {
+      const ms = +lane.dataset.ms!, out = $$('[data-out]', lane)[0], bar = $$('i', lane)[0], t0 = performance.now()
+      bar.getAnimations().forEach(a => a.cancel())
+      bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: ms, easing: 'linear' })
+      const tick = (now: number) => { if (id !== raceId) return; const e = Math.min(ms, now - t0); out.textContent = fmt(e); if (e < ms) requestAnimationFrame(tick) }
+      requestAnimationFrame(tick)
+    })
+  }
   $$('#rerun')[0].addEventListener('click', race)
   const seen = new IntersectionObserver(es => { if (es[0].isIntersecting) { race(); seen.disconnect() } }, { threshold: .9 })
   seen.observe($$('.race')[0])
